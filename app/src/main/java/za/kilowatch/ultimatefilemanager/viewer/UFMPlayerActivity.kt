@@ -5022,11 +5022,7 @@ class UFMPlayerActivity : AppCompatActivity() {
 
         // Keep Lock Screen, Rotate Screen, and Player Tools fixed in the top-right bar on Mobile
         val topBarFixedActions = if (!isTv) {
-            setOf(
-                PlayerButtonConfig.ACTION_QUICK_MENU,
-                PlayerButtonConfig.ACTION_SCREEN_LOCK,
-                PlayerButtonConfig.ACTION_ROTATE
-            )
+            PlayerButtonConfig.MOBILE_FIXED_TOP_BAR_ACTIONS
         } else {
             emptySet()
         }

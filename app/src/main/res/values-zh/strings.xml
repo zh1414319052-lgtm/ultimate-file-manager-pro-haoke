@@ -1,7 +1,5 @@
 <resources>
-    <string name="app_name">
-Ultimate File Manager Pro
-</string>
+    <string name="app_name">终极文件管理器专业版</string>
     <string name="settings_language">
 语言
 </string>
@@ -232,8 +230,8 @@ Ultimate File Manager Pro
     <string name="onboarding_step_format">
 %2$d 第 %1$d 步
 </string>
-    <string name="onboarding_btn_next">Next</string>
-    <string name="onboarding_btn_back">Back</string>
+    <string name="onboarding_btn_next">下一步</string>
+    <string name="onboarding_btn_back">返回</string>
     <string name="onboarding_btn_skip_defaults">
 跳过并使用默认值
 </string>
@@ -272,7 +270,7 @@ Ultimate File Manager Pro
     <string name="onboarding_list_sub">
 经典的
 </string>
-    <string name="onboarding_grid_title">Grid</string>
+    <string name="onboarding_grid_title">网格</string>
     <string name="onboarding_grid_sub">
 经典的
 </string>
@@ -604,9 +602,7 @@ Material You 动态色彩
     <string name="onboarding_diagnostics_enabled_desc">
 匿名技术崩溃跟踪有助于快速修复错误。零收集个人数据。
 </string>
-    <string name="onboarding_diagnostics_disabled">
-残疾人
-</string>
+    <string name="onboarding_diagnostics_disabled">已禁用</string>
     <string name="onboarding_diagnostics_disabled_desc">
 关闭所有自动崩溃和错误报告。
 </string>
@@ -789,9 +785,7 @@ USB
     <string name="storage">
 存储
 </string>
-    <string name="storage_title">
-Ultimate File Manager Pro
-</string>
+    <string name="storage_title">终极文件管理器专业版</string>
     <string name="storage_title_mobile">
 UFM Pro
 </string>
@@ -864,9 +858,7 @@ USB 驱动器
     <string name="settings_twin_window_startup_subtitle_on">
 启用
 </string>
-    <string name="settings_twin_window_startup_subtitle_off">
-残疾人
-</string>
+    <string name="settings_twin_window_startup_subtitle_off">已禁用</string>
     <string name="settings_side_by_side_video_title">
 并排视频
 </string>
@@ -962,9 +954,7 @@ USB 驱动器
     <string name="settings_marquee_speed_slow">
 慢的
 </string>
-    <string name="settings_marquee_speed_normal">
-Normal
-</string>
+    <string name="settings_marquee_speed_normal">正常</string>
     <string name="settings_marquee_speed_fast">
 快速地
 </string>
@@ -1310,9 +1300,7 @@ DCIM
     <string name="delete_cancel">
 取消
 </string>
-    <string name="adb_required_title">
-需要亚行
-</string>
+    <string name="adb_required_title">需要 ADB</string>
     <string name="adb_required_to_take_screenshots">
 “必须在电视上启用 USB 调试才能捕获屏幕截图。\n
 \n
@@ -2177,9 +2165,7 @@ AMOLED 黑色
     <string name="font_size_preview_title">
 实时字体预览
 </string>
-    <string name="font_size_preview_sample_heading">
-Ultimate File Manager Pro
-</string>
+    <string name="font_size_preview_sample_heading">终极文件管理器专业版</string>
     <string name="font_size_preview_sample_body">
 敏捷的棕色狐狸跳过了那只懒狗。适合 Android 和 TV 上的高级用户的双窗格文件管理器。
 </string>
@@ -2615,15 +2601,11 @@ FTP、SFTP 和 SMB 多线程
     <string name="settings_network_transfer_threads_maximum">
 %1$d 线程（最大）
 </string>
-    <string name="settings_network_transfer_threads_2">
-2 threads
-</string>
+    <string name="settings_network_transfer_threads_2">2 线程</string>
     <string name="settings_network_transfer_threads_4">
 4 线程（推荐）
 </string>
-    <string name="settings_network_transfer_threads_6">
-6 threads
-</string>
+    <string name="settings_network_transfer_threads_6">6 线程</string>
     <string name="settings_network_transfer_threads_8">
 8 个线程（最多）
 </string>
@@ -2671,9 +2653,7 @@ FTP、SFTP 和 SMB 多线程设置
     <string name="transfer_per_thread_single_format">
 单线程：%1$.1f MB/s
 </string>
-    <string name="transfer_thread_initial">
-Thread %1$d: --
-</string>
+    <string name="transfer_thread_initial">线程 %1$d：--</string>
     <string name="transfer_thread_speed_item">
 线程 %1$d：%2$.1f MB/秒
 </string>
@@ -3908,7 +3888,7 @@ Amazon 购买错误：%1$s
     <string name="badge_dialog_hint">
 注意：某些主屏幕启动器可能需要几秒钟才能刷新新图标。
 </string>
-    <string name="badge_dialog_ok">OK</string>
+    <string name="badge_dialog_ok">确定</string>
     <string name="badge_locked_need_pts">
 %1$d 分 • 还需要 %2$d 分
 </string>
@@ -5349,9 +5329,7 @@ UFM 颜色代码
 </string>
 
     <!-- ADB Terminal -->
-    <string name="adb_terminal_title">
-亚行终端
-</string>
+    <string name="adb_terminal_title">ADB 终端</string>
     <string name="adb_terminal_subtitle">
 通过ADB执行shell命令
 </string>
@@ -5406,9 +5384,7 @@ UFM 颜色代码
     <string name="adb_shell_closed">
 外壳已关闭：%1$s
 </string>
-    <string name="adb_pairing">
-亚行配对
-</string>
+    <string name="adb_pairing">ADB 配对</string>
     <string name="scanning">
 扫描...
 </string>
@@ -6086,9 +6062,7 @@ UFM 电视服务器活跃
     <string name="sort_by">
 排序方式
 </string>
-    <string name="app_name_1">
-Ultimate File Manager Pro
-</string>
+    <string name="app_name_1">终极文件管理器专业版</string>
     <string name="app_size">
 应用程序大小
 </string>
@@ -6741,9 +6715,7 @@ UFM 不支持通过系统选择器选择这些文件夹。
     <string name="recycle_bin_restored_count">
 已恢复 %d 个文件
 </string>
-    <string name="recycle_bin_restored_partial">
-已恢复 %2$d 个文件的 %1$d（%3$d 失败）
-</string>
+    <string name="recycle_bin_restored_partial">已恢复 %1$d/%2$d 个文件（%3$d 个失败）</string>
     <string name="recycle_bin_deleted_count">
 %d 个文件永久删除
 </string>
@@ -6768,9 +6740,7 @@ UFM 不支持通过系统选择器选择这些文件夹。
     <string name="recycle_bin_move_confirm">
 将 %d 文件移动到回收站吗？
 </string>
-    <string name="recycle_bin_move_success">
-%d 文件已移至回收站
-</string>
+    <string name="recycle_bin_move_success">已将 %d 个项目移至回收站</string>
     <string name="move_to_bin">
 移至垃圾箱
 </string>
@@ -6798,9 +6768,7 @@ UFM 不支持通过系统选择器选择这些文件夹。
     <string name="recycle_bin_auto_delete_duration">
 自动删除持续时间
 </string>
-    <string name="recycle_bin_auto_delete_disabled">
-残疾人
-</string>
+    <string name="recycle_bin_auto_delete_disabled">已禁用</string>
     <string name="recycle_bin_auto_delete_days">
 %d 天
 </string>
@@ -8864,9 +8832,7 @@ UFM 同步错误
     <string name="are_you_sure_you_want_to_remove_devicename_from_paired_devices">
 您确定要从配对设备中删除“%1$s”吗？
 </string>
-    <string name="ensure_your_phone_is_on_the_same_wifi_network_open_ultimate_file_manager_pro_on_your_phone_click_link_to_tv_and_enter_this_pin_pincode">
-确保您的手机处于同一 WiFi 网络。  在手机上打开 Ultimate File Manager Pro，点击“链接到电视”，然后输入此 PIN：[[​​PH_0]]
-</string>
+    <string name="ensure_your_phone_is_on_the_same_wifi_network_open_ultimate_file_manager_pro_on_your_phone_click_link_to_tv_and_enter_this_pin_pincode">确保你的手机与电视处于同一 WiFi 网络。在手机上打开终极文件管理器专业版，点击“链接到电视”，然后输入此 PIN：%1$s</string>
     <string name="link">
 关联
 </string>
@@ -9664,9 +9630,7 @@ UFM 需要授权才能执行高级文件操作。请在以下系统对话框中�
     <string name="shizuku_enabled_and_active">
 提升访问权限已启用并处于活动状态
 </string>
-    <string name="shizuku_adb_not_connected">
-亚行未连接。通过 ADB 终端连接以自动启用提升访问。
-</string>
+    <string name="shizuku_adb_not_connected">ADB 未连接。请通过 ADB 终端连接以自动启用提升访问。</string>
     <string name="shizuku_header_subtitle">
 内置 UFM、Porter、Shizuku 和 Shevery
 </string>
@@ -10473,9 +10437,7 @@ SHA-256 指纹
     <string name="about_title">
 关于
 </string>
-    <string name="about_app_name">
-Ultimate File Manager Pro
-</string>
+    <string name="about_app_name">终极文件管理器专业版</string>
     <string name="about_email">
 支持@kilowatch.co.za
 </string>
@@ -11002,9 +10964,7 @@ WiFi远程断开
     <string name="edit_tool_done">
 完毕
 </string>
-    <string name="edit_tool_undo">
-撤消
-</string>
+    <string name="edit_tool_undo">撤销</string>
     <string name="edit_tool_cancel">
 取消
 </string>
@@ -11182,9 +11142,7 @@ APK / XAPK 提取
     <string name="apk_extract_master_subtitle_on">
 已启用 — 点击以更改字段
 </string>
-    <string name="apk_extract_master_subtitle_off">
-残疾人
-</string>
+    <string name="apk_extract_master_subtitle_off">已禁用</string>
     <string name="apk_extract_icon_title">
 提取应用程序图标
 </string>
@@ -11904,9 +11862,7 @@ XML/标记
     <string name="icon_media_repeat">
 重复
 </string>
-    <string name="icon_media_repeat_one">
-Repeat One
-</string>
+    <string name="icon_media_repeat_one">单曲循环</string>
     <string name="icon_media_fullscreen">
 全屏
 </string>
@@ -11940,9 +11896,7 @@ Repeat One
     <string name="icon_action_paste">
 粘贴
 </string>
-    <string name="icon_action_undo">
-撤消
-</string>
+    <string name="icon_action_undo">撤销</string>
     <string name="icon_action_duplicate">
 复制
 </string>
@@ -12082,7 +12036,7 @@ APK/XAPK 提取
     <string name="icon_settings_hidden_files">
 隐藏文件
 </string>
-    <string name="icon_settings_index_indicator">Index Indicator Badge</string>
+    <string name="icon_settings_index_indicator">索引状态标记</string>
     <string name="icon_settings_recycle_bin">
 回收站
 </string>
@@ -12113,25 +12067,25 @@ APK/XAPK 提取
     <string name="icon_settings_analytics">
 分析
 </string>
-    <string name="icon_settings_folder_transitions">Folder Transitions</string>
-    <string name="icon_settings_default_icon_colors">Default Icon Colors</string>
-    <string name="icon_settings_search_limit">Search Results Limit</string>
-    <string name="icon_settings_saf_file_action">SAF File Open Action</string>
-    <string name="icon_settings_saf_copy_destination">SAF Copy Destination</string>
-    <string name="icon_settings_folder_sort">Folder Sort</string>
-    <string name="icon_settings_duplicate_retention">Duplicate Retention</string>
-    <string name="icon_settings_flat_view">Flat View</string>
-    <string name="icon_settings_download_manager">Download Manager</string>
-    <string name="icon_settings_autoplay_next">Autoplay Next</string>
-    <string name="icon_settings_background_video">Background Video</string>
-    <string name="icon_settings_mini_player">Mini Player</string>
-    <string name="icon_settings_resume_interruption">Resume After Interruption</string>
-    <string name="icon_settings_skip_length">Skip Length</string>
-    <string name="icon_settings_subtitle_style">Subtitle Style</string>
-    <string name="icon_settings_scrolling_text">Scrolling Text</string>
-    <string name="icon_settings_grid_indicators">Grid Indicators</string>
-    <string name="icon_settings_grid_text_position">Grid Text Position</string>
-    <string name="icon_settings_tip_jar_popup">Tip Jar Popup</string>
+    <string name="icon_settings_folder_transitions">文件夹切换动画</string>
+    <string name="icon_settings_default_icon_colors">默认图标颜色</string>
+    <string name="icon_settings_search_limit">搜索结果上限</string>
+    <string name="icon_settings_saf_file_action">SAF 文件打开方式</string>
+    <string name="icon_settings_saf_copy_destination">SAF 复制目标位置</string>
+    <string name="icon_settings_folder_sort">文件夹排序</string>
+    <string name="icon_settings_duplicate_retention">重复文件保留策略</string>
+    <string name="icon_settings_flat_view">平铺视图</string>
+    <string name="icon_settings_download_manager">下载管理器</string>
+    <string name="icon_settings_autoplay_next">自动播放下一项</string>
+    <string name="icon_settings_background_video">后台视频播放</string>
+    <string name="icon_settings_mini_player">迷你播放器</string>
+    <string name="icon_settings_resume_interruption">中断后恢复播放</string>
+    <string name="icon_settings_skip_length">快进/快退时长</string>
+    <string name="icon_settings_subtitle_style">字幕样式</string>
+    <string name="icon_settings_scrolling_text">滚动长文件名</string>
+    <string name="icon_settings_grid_indicators">网格状态标记</string>
+    <string name="icon_settings_grid_text_position">网格文字位置</string>
+    <string name="icon_settings_tip_jar_popup">赞助提示弹窗</string>
 
     <!-- Icon feature tile labels -->
     <string name="icon_tile_indexed_badge">
@@ -12504,9 +12458,7 @@ UFM 本地复制中心
     <string name="web_portal_pin">
 会话 PIN 码
 </string>
-    <string name="adb_device_badge">
-安卓电视（亚行）
-</string>
+    <string name="adb_device_badge">Android TV（ADB）</string>
     <string name="connecting_to_device">
 正在连接到 %1$s...
 </string>
@@ -12562,9 +12514,7 @@ APK 传输操作
     <string name="web_portal_html_title">
 UFM 网页共享
 </string>
-    <string name="web_portal_html_header">
-Ultimate File Manager Pro
-</string>
+    <string name="web_portal_html_header">终极文件管理器专业版</string>
     <string name="web_portal_html_subtitle">
 来自 %1$s 的共享文件
 </string>
@@ -12858,9 +12808,7 @@ UFM定制风格
     <string name="subtitle_style_preview_title">
 预览
 </string>
-    <string name="subtitle_style_preview_line1">
-Ultimate File Manager Pro
-</string>
+    <string name="subtitle_style_preview_line1">终极文件管理器专业版</string>
     <string name="subtitle_style_preview_line2">
 实时字幕预览 • 清晰的文本样式
 </string>
@@ -12876,9 +12824,7 @@ Ultimate File Manager Pro
     <string name="subtitle_style_edge_type">
 边缘效应
 </string>
-    <string name="subtitle_style_edge_none">
-None
-</string>
+    <string name="subtitle_style_edge_none">无</string>
     <string name="subtitle_style_edge_outline">
 大纲
 </string>
@@ -12918,9 +12864,7 @@ None
     <string name="subtitle_style_color_orange">
 橙子
 </string>
-    <string name="subtitle_style_bg_transparent">
-None
-</string>
+    <string name="subtitle_style_bg_transparent">无</string>
     <string name="subtitle_style_bg_25">
 25%
 </string>
@@ -14070,7 +14014,7 @@ GIF 创建者设置
 解压到当前文件夹
 </string>
     <string name="extract_current_folder_desc">
-将文件直接解压到该文件夹​​中
+将文件直接解压到该文件夹中
 </string>
     <string name="extract_to_new_folder">
 解压到新文件夹
@@ -15097,21 +15041,15 @@ SAF 存储
 </string>
 
     <!-- ADB Session & Preferences -->
-    <string name="adb_session_notification_channel_name">
-亚行会议
-</string>
+    <string name="adb_session_notification_channel_name">ADB 会话</string>
     <string name="adb_session_notification_channel_desc">
 在后台保持活动的 ADB 连接
 </string>
-    <string name="adb_session_notification_title">
-亚行连接
-</string>
+    <string name="adb_session_notification_title">ADB 连接</string>
     <string name="adb_session_notification_desc">
 已连接到 %1$s:%2$d
 </string>
-    <string name="backup_pref_adb_settings">
-亚行连接设置
-</string>
+    <string name="backup_pref_adb_settings">ADB 连接设置</string>
     <string name="invalid_ip_or_port">
 请输入有效的 IP 地址和端口 (1-65535)
 </string>
@@ -15299,9 +15237,7 @@ SAF 存储
     <string name="settings_root_access_enabled_subtitle">
 已启用 — 超级用户访问处于活动状态
 </string>
-    <string name="settings_root_access_disabled_subtitle">
-残疾人
-</string>
+    <string name="settings_root_access_disabled_subtitle">已禁用</string>
     <string name="settings_root_access_disabled_unrooted">
 此设备上未检测到 root
 </string>
@@ -16931,9 +16867,7 @@ UFM 幻灯片
     <string name="quick_access_mode_subtitle">
 选择快速访问快捷方式的呈现方式
 </string>
-    <string name="quick_access_mode_disabled">
-残疾人
-</string>
+    <string name="quick_access_mode_disabled">已禁用</string>
     <string name="quick_access_mode_bottom_bar">
 底部浮动条
 </string>
@@ -17363,9 +17297,7 @@ UFM 收藏夹
     <string name="fav_shortcut_error_body">
 找不到该文件或文件夹。它可能已被移动、删除或位于不可用的存储中。
 </string>
-    <string name="fav_shortcut_error_ok">
-OK
-</string>
+    <string name="fav_shortcut_error_ok">确定</string>
     <string name="fav_tv_custom_launcher_unsupported_toast">
 您的启动器不支持主屏幕快捷方式。请尝试长按主屏幕，或检查您的启动器设置。
 </string>
@@ -17604,9 +17536,7 @@ Torrent、Magnet 和 HTTP 下载
     <string name="download_action_start">
 开始
 </string>
-    <string name="download_action_pause">
-Pause
-</string>
+    <string name="download_action_pause">暂停</string>
     <string name="download_action_resume">
 恢复
 </string>
@@ -17960,12 +17890,8 @@ UFM 强制执行严格的零播种。下载完成（100%）后，所有群连接
     <string name="bookmark_section_auto_desc">
 从共享应用程序自动生成
 </string>
-    <string name="bookmark_group_manual_badge">
-MANUAL
-</string>
-    <string name="bookmark_group_auto_badge">
-AUTO
-</string>
+    <string name="bookmark_group_manual_badge">手动</string>
+    <string name="bookmark_group_auto_badge">自动</string>
     <string name="bookmark_vault_no_credentials">
 此设备上未设置设备安全性（PIN、图案或指纹）。
 </string>
@@ -18092,9 +18018,7 @@ AUTO
     <string name="bookmark_deleted_undo">
 书签已删除
 </string>
-    <string name="bookmark_undo">
-撤消
-</string>
+    <string name="bookmark_undo">撤销</string>
     <string name="bookmark_batch_actions">
 已选择的 %1$d 项
 </string>
@@ -18203,9 +18127,7 @@ YouTube
     <string name="bookmark_empty_filter_desc">
 找不到与所选过滤器或集合匹配的书签。
 </string>
-    <string name="icon_feature_bookmark_hub">
-Bookmark Hub
-</string>
+    <string name="icon_feature_bookmark_hub">书签中心</string>
 
     <!-- Flat View (Indexed Root Browser Mode) -->
     <string name="flat_view">
@@ -18593,8 +18515,8 @@ Tab 手势指南
     <string name="tab_guide_btn_skip">
 跳过
 </string>
-    <string name="tab_guide_btn_back">Back</string>
-    <string name="tab_guide_btn_next">Next</string>
+    <string name="tab_guide_btn_back">返回</string>
+    <string name="tab_guide_btn_next">下一步</string>
     <string name="tab_guide_btn_done">
 完毕
 </string>
@@ -18712,7 +18634,7 @@ Tab 手势指南
 刷新此驱动器的本地搜索索引，以便即时搜索和平面视图保持最新状态。
 </string>
     <string name="browser_guide_step_reindex_hint">
-点击重新索引以继​​续，或点击下一步
+点击重新索引以继续，或点击下一步
 </string>
     <string name="browser_guide_step_refresh_title">
 刷新文件夹
@@ -18983,8 +18905,8 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
     <string name="toolbar_desc_delete_rules">
 设置每个文件夹回收站或永久删除规则
 </string>
-    <string name="icon_toolbar_delete_rules">Delete Rules</string>
-    <string name="icon_settings_folder_delete_rules">Folder Delete Rules</string>
+    <string name="icon_toolbar_delete_rules">删除规则</string>
+    <string name="icon_settings_folder_delete_rules">文件夹删除规则</string>
     <string name="folder_delete_rules_title">
 文件夹删除规则
 </string>
@@ -19085,9 +19007,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
     <string name="delete_mixed_confirm">
 继续
 </string>
-    <string name="delete_mixed_result">
-%1$d 已移至回收站，%2$d 已永久删除
-</string>
+    <string name="delete_mixed_result">%1$d 个已移至回收站，%2$d 个已永久删除</string>
     <string name="settings_prompt_folder_or_contents_title">
 删除文件夹或内容提示
 </string>
@@ -19237,9 +19157,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
     <string name="clipboard_cleared_undo">
 剪贴板已清除
 </string>
-    <string name="action_undo">
-撤消
-</string>
+    <string name="action_undo">撤销</string>
 
     <!-- UFM Built-in Elevated Access (Local Wireless ADB) -->
     <string name="elevated_ufm_builtin_title">
@@ -19260,9 +19178,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
     <string name="elevated_ufm_state_connected">
 已连接（本地无线 ADB）
 </string>
-    <string name="elevated_ufm_state_disabled">
-残疾人
-</string>
+    <string name="elevated_ufm_state_disabled">已禁用</string>
     <string name="elevated_ufm_badge_disabled">
 禁用
 </string>
@@ -19487,7 +19403,7 @@ Android 限制直接访问 Android/data 和 Android/obb 中的文件。启用 UF
     <string name="viewer_menu_info">
 信息
 </string>
-    <string name="viewer_menu_share">Share</string>
+    <string name="viewer_menu_share">分享</string>
     <string name="viewer_menu_tools">
 工具
 </string>
@@ -19531,7 +19447,7 @@ EXIF 工具
     <string name="image_info_date_modified">
 修改日期
 </string>
-    <string name="image_info_camera">Camera</string>
+    <string name="image_info_camera">相机</string>
     <string name="image_info_aperture">
 光圈
 </string>
@@ -19828,7 +19744,7 @@ https://example.com/archive.tar.gz
     <string name="download_cat_documents">
 文件
 </string>
-    <string name="download_cat_music">Music</string>
+    <string name="download_cat_music">音乐</string>
     <string name="download_cat_programs">
 程序/APK
 </string>
@@ -19862,7 +19778,7 @@ https://example.com/archive.tar.gz
     <string name="download_priority_high">
 高的
 </string>
-    <string name="download_priority_normal">Normal</string>
+    <string name="download_priority_normal">普通</string>
     <string name="download_priority_low">
 低的
 </string>
@@ -20085,9 +20001,7 @@ Cookie 标头（可选，加密）
     <string name="download_settings_low_battery">
 低于电池电量时暂停
 </string>
-    <string name="download_settings_battery_off">
-残疾人
-</string>
+    <string name="download_settings_battery_off">已禁用</string>
     <string name="download_settings_section_organization">
 组织与自动化
 </string>
@@ -20153,7 +20067,7 @@ MPV Pro 引擎在此设备上不可用 — 使用标准引擎
     <string name="player_decoder_mode_title">
 视频解码模式
 </string>
-    <string name="player_decoder_auto">Auto</string>
+    <string name="player_decoder_auto">自动</string>
     <string name="player_decoder_hw">
 硬件（媒体编解码器）
 </string>
@@ -20385,7 +20299,7 @@ HDR 色调映射
     <string name="player_layout_profile">
 布局简介
 </string>
-    <string name="player_layout_portrait">Portrait</string>
+    <string name="player_layout_portrait">竖屏</string>
     <string name="player_layout_landscape">
 景观
 </string>
@@ -20449,30 +20363,26 @@ HDR 色调映射
     <string name="settings_customize_player_controls_subtitle">
 显示、隐藏和重新排序播放器按钮
 </string>
-    <string name="icon_media_engine">Player Engine</string>
-    <string name="icon_media_aspect">Aspect Ratio</string>
-    <string name="icon_media_lock">Screen Lock</string>
-    <string name="icon_media_unlock">Screen Unlock</string>
-    <string name="icon_media_rotate">Rotate Screen</string>
-    <string name="icon_media_ab_loop">A-B Loop</string>
-    <string name="icon_media_screenshot">Video Screenshot</string>
-    <string name="icon_media_tuning">Video Tuning</string>
-    <string name="icon_media_eq">Audio Equalizer</string>
-    <string name="icon_media_shaders">Custom Shaders</string>
-    <string name="icon_media_sleep_timer">Sleep Timer</string>
-    <string name="icon_media_history">Playback History</string>
-    <string name="icon_media_chapters">Chapters</string>
-    <string name="icon_media_frame_step">Frame Step</string>
-    <string name="icon_media_more">Player Tools Menu</string>
-    <string name="player_state_enabled">
-启用
-</string>
-    <string name="player_state_disabled">
-残疾人
-</string>
+    <string name="icon_media_engine">播放引擎</string>
+    <string name="icon_media_aspect">画面比例</string>
+    <string name="icon_media_lock">锁定屏幕</string>
+    <string name="icon_media_unlock">解锁屏幕</string>
+    <string name="icon_media_rotate">旋转屏幕</string>
+    <string name="icon_media_ab_loop">A-B 循环</string>
+    <string name="icon_media_screenshot">视频截图</string>
+    <string name="icon_media_tuning">画面调节</string>
+    <string name="icon_media_eq">音频均衡器</string>
+    <string name="icon_media_shaders">自定义着色器</string>
+    <string name="icon_media_sleep_timer">睡眠定时器</string>
+    <string name="icon_media_history">播放历史</string>
+    <string name="icon_media_chapters">章节</string>
+    <string name="icon_media_frame_step">逐帧步进</string>
+    <string name="icon_media_more">播放器工具菜单</string>
+    <string name="player_state_enabled">已启用</string>
+    <string name="player_state_disabled">已禁用</string>
 
     <!-- In-Place File & Folder Encryption -->
-    <string name="icon_file_ufm_encrypted">UFM Encrypted File</string>
+    <string name="icon_file_ufm_encrypted">UFM 加密文件</string>
     <string name="action_encrypt">
 加密
 </string>
@@ -20751,7 +20661,7 @@ Sony Bravia 和 Android TV 14 提示：\n
 </string>
 
     <!-- Media Player Lyrics Support (Issue #80) -->
-    <string name="icon_media_lyrics">Lyrics</string>
+    <string name="icon_media_lyrics">歌词</string>
     <string name="player_action_lyrics">
 歌词
 </string>
@@ -20987,6 +20897,17 @@ MD5 校验和：%1$s
     <string name="analyzer_reindex_failed">
 重新索引失败：%1$s
 </string>
+
+    <!-- 浩科优化：清单标题本地化、KB 单位、播放器固定控件状态与撤销提示 -->
+    <string name="adb_pairing_tv_title">ADB 配对（TV）</string>
+    <string name="edit_sync_title">编辑同步</string>
+    <string name="edit_advanced_sync_title">编辑高级同步</string>
+    <string name="server_profile_title">服务器配置</string>
+    <string name="dup_custom_size_unit_kb">KB</string>
+    <string name="player_layout_fixed_always_visible">固定在顶部栏 · 始终显示</string>
+    <string name="player_layout_fixed_enabled">固定在顶部栏 · 已启用</string>
+    <string name="player_layout_fixed_disabled">固定在顶部栏 · 已禁用</string>
+    <string name="recycle_bin_restore_failed">无法恢复文件</string>
 </resources>
 
 

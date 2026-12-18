@@ -72,7 +72,7 @@
             android:layout_height="match_parent"
             android:layout_marginStart="8dp"
             android:background="@android:color/transparent"
-            android:popupBackground="#FF0A1628" />
+            android:popupBackground="@drawable/bg_dropdown_glass" />
 
     </LinearLayout>
 
@@ -113,7 +113,7 @@
             android:layout_height="match_parent"
             android:layout_marginStart="8dp"
             android:background="@android:color/transparent"
-            android:popupBackground="#FF0A1628" />
+            android:popupBackground="@drawable/bg_dropdown_glass" />
 
     </LinearLayout>
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explicit English app name so [en-*, zh-*] launcher locale lists resolve English before app start. -->
+    <string name="app_name">Ultimate File Manager Pro</string>
+</resources>

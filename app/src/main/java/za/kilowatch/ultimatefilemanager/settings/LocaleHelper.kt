@@ -2,6 +2,9 @@ package za.kilowatch.ultimatefilemanager.settings
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
+import android.os.LocaleList
+import androidx.core.os.ConfigurationCompat
 import java.util.Locale
 
 /**
@@ -65,20 +68,88 @@ object LocaleHelper {
     }
 
     /**
-     * Returns a new [Context] with the chosen [Locale] applied.
+     * Resolves a single BCP-47 / POSIX language tag to the default app language:
+     * any Chinese variant (`zh`, `zh-CN`, `zh-TW`, `zh-HK`, `zh-Hans`, `zh-Hant`, etc.)
+     * maps to Simplified Chinese ([LOCALE_ZH]); English and every other language map to [LOCALE_EN].
+     * Pure helper safe for plain JVM unit tests.
+     */
+    fun resolvePrimaryLanguageFromTag(rawTag: String?): String {
+        if (rawTag.isNullOrBlank()) return LOCALE_EN
+        val primary = rawTag.trim().replace('_', '-').lowercase(Locale.ROOT).substringBefore('-')
+        return if (primary == LOCALE_ZH) LOCALE_ZH else LOCALE_EN
+    }
+
+    /**
+     * Normalizes a locale/language code to its lowercase primary subtag,
+     * fixing Java's legacy ISO code for Indonesian (`in` -> `id`).
+     */
+    fun normalizeLanguageCode(code: String?): String {
+        if (code.isNullOrBlank()) return LOCALE_EN
+        val primary = code.trim().replace('_', '-').lowercase(Locale.ROOT).substringBefore('-')
+        return if (primary == "in") LOCALE_ID else primary
+    }
+
+    /**
+     * Reads ONLY index 0 of the system locale list (never scanning secondary fallback locales)
+     * and maps it to [LOCALE_ZH] or [LOCALE_EN].
+     */
+    fun resolveSystemPrimaryLanguage(): String {
+        val primaryLocale = try {
+            ConfigurationCompat.getLocales(Resources.getSystem().configuration)[0]
+                ?: Locale.getDefault()
+        } catch (_: Exception) {
+            Locale.getDefault()
+        }
+        val tag = primaryLocale?.toLanguageTag()?.takeIf { it.isNotBlank() && it != "und" }
+            ?: primaryLocale?.language
+        return resolvePrimaryLanguageFromTag(tag)
+    }
+
+    /**
+     * Returns the effective language code currently active for [context]:
+     * follows only the system's first preferred locale when saved preference is [LOCALE_DEFAULT],
+     * or honors the user's explicit in-app selection otherwise.
+     */
+    fun resolveEffectiveLanguage(context: Context): String {
+        val saved = getSavedLocale(context)
+        return if (saved == LOCALE_DEFAULT) {
+            resolveSystemPrimaryLanguage()
+        } else {
+            normalizeLanguageCode(saved)
+        }
+    }
+
+    /** Converts a resolved language code into a concrete [Locale]. */
+    fun resolveLocale(languageCode: String): Locale {
+        val normalized = normalizeLanguageCode(languageCode)
+        return if (normalized == LOCALE_ZH) {
+            Locale.SIMPLIFIED_CHINESE
+        } else {
+            // forLanguageTag treats the code as BCP-47, so "id" stays "id" and correctly
+            // resolves to the values-id resource folder instead of legacy Java "in".
+            Locale.forLanguageTag(normalized)
+        }
+    }
+
+    /** Returns the normalized primary language currently applied to [context]'s configuration. */
+    fun getContextLanguage(context: Context): String {
+        val locale = ConfigurationCompat.getLocales(context.resources.configuration)[0]
+        return normalizeLanguageCode(locale?.language)
+    }
+
+    /**
+     * Returns a new [Context] with the effective [Locale] explicitly applied as a single-entry
+     * [LocaleList], preventing Android from scanning secondary system locales (e.g. falling
+     * through `[en-US, zh-CN]` to `values-zh`).
      * Pass the result to [super.attachBaseContext].
      */
     fun applyTo(context: Context): Context {
-        val lang = getSavedLocale(context)
-        if (lang == LOCALE_DEFAULT) return context
-
-        // forLanguageTag treats the code as BCP-47, so "id" stays "id" and correctly
-        // resolves to the values-id resource folder. Locale(lang) maps "id" → "in"
-        // internally (old Java ISO legacy), causing Indonesian to silently fall back to English.
-        val locale = Locale.forLanguageTag(lang)
+        val effectiveLang = resolveEffectiveLanguage(context)
+        val locale = resolveLocale(effectiveLang)
 
         val config = Configuration(context.resources.configuration)
         config.setLocale(locale)
+        config.setLocales(LocaleList(locale))
 
         return context.createConfigurationContext(config)
     }

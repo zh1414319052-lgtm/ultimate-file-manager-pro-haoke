@@ -2339,7 +2339,14 @@ class TabbedBrowserActivity : AppCompatActivity(),
                 fragment.refresh()
                 val msg = za.kilowatch.ultimatefilemanager.recycle.DeleteFlowDialogHelper
                     .formatSummaryMessage(this@TabbedBrowserActivity, summary)
-                Snackbar.make(findViewById(R.id.main), msg, Snackbar.LENGTH_SHORT).show()
+                za.kilowatch.ultimatefilemanager.recycle.DeleteFlowDialogHelper.showDeleteResultSnackbar(
+                    activity = this@TabbedBrowserActivity,
+                    anchorView = findViewById(R.id.main),
+                    message = msg,
+                    trashedIds = summary.trashedIds
+                ) {
+                    fragment.refresh()
+                }
             }
         }
     }
@@ -2433,7 +2440,14 @@ class TabbedBrowserActivity : AppCompatActivity(),
                 fragment.loadDirectory()
                 val msg = za.kilowatch.ultimatefilemanager.recycle.DeleteFlowDialogHelper
                     .formatSummaryMessage(this@TabbedBrowserActivity, summary)
-                Snackbar.make(findViewById(R.id.main), msg, Snackbar.LENGTH_SHORT).show()
+                za.kilowatch.ultimatefilemanager.recycle.DeleteFlowDialogHelper.showDeleteResultSnackbar(
+                    activity = this@TabbedBrowserActivity,
+                    anchorView = findViewById(R.id.main),
+                    message = msg,
+                    trashedIds = summary.trashedIds
+                ) {
+                    fragment.loadDirectory()
+                }
             }
         }
     }

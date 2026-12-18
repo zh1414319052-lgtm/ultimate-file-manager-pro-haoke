@@ -93,8 +93,9 @@ val dropboxAppSecret = localProperties.getProperty("DROPBOX_APP_SECRET")
     ?: "YOUR_SECRET_HERE"
 
 // ── Single source of truth — bump these on every release ────────────────────
-val appVersionCode = 328          // Mobile versionCode; TV = this + 1
-val appVersionName = "2.3.3"      // Shown in Play Store listing
+val appVersionCode = 330                 // Mobile versionCode; TV = this + 1
+val appVersionName = "2.3.3-haoke.1"     // Upstream-traceable Haoke version
+val isHaokeQa = (project.findProperty("haokeQa") as? String)?.equals("true", ignoreCase = true) == true
 // ─────────────────────────────────────────────────────────────────────────────
 
 // TODO: REMOVE — Set to true to simulate an older version for auto-update testing
@@ -201,8 +202,8 @@ android {
 
         create("foss") {
             dimension = "store"
-            applicationIdSuffix = ".foss"
-            versionNameSuffix = "-FOSS"
+            applicationIdSuffix = if (isHaokeQa) ".foss.qa" else ".foss"
+            versionNameSuffix = if (isHaokeQa) "-FOSS-QA" else "-FOSS"
             // All proprietary SDKs disabled — pure open-source build.
             buildConfigField("Boolean", "AMAZON_IAP_ENABLED", "false")
             buildConfigField("Boolean", "AMAZON_RATING_ENABLED", "false")
@@ -239,6 +240,11 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (isHaokeQa) {
+                // QA test builds only: use the standard local Android debug certificate so
+                // production signing keys are never touched before formal authorization.
+                signingConfig = signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

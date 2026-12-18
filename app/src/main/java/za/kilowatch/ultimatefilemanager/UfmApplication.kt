@@ -448,14 +448,21 @@ class UfmApplication : Application(), SingletonImageLoader.Factory {
                     val fontHelper  = za.kilowatch.ultimatefilemanager.settings.FontSizeHelper
 
                     // --- Locale check ---
-                    val savedLocale = localeHelper.getSavedLocale(activity)
-                    val expectedLang = if (savedLocale == localeHelper.LOCALE_DEFAULT) {
-                        java.util.Locale.getDefault().language
+                    // Always compare against the effective locale (including LOCALE_DEFAULT) so
+                    // switching the system primary language recreates live activities immediately.
+                    // Guard to own activities and track the last target language on the intent so
+                    // an unwrapped activity can never enter an infinite recreate() loop.
+                    val isOwnActivity = activity.javaClass.name.startsWith("za.kilowatch.ultimatefilemanager.")
+                    val expectedLang = localeHelper.resolveEffectiveLanguage(activity)
+                    val actualLang = localeHelper.getContextLanguage(activity)
+                    val rawLocaleMismatch = isOwnActivity && actualLang != expectedLang
+                    val recreatedLangKey = "__ufm_recreated_lang"
+                    val localeMismatch = if (rawLocaleMismatch) {
+                        activity.intent?.getStringExtra(recreatedLangKey) != expectedLang
                     } else {
-                        savedLocale
+                        activity.intent?.removeExtra(recreatedLangKey)
+                        false
                     }
-                    val actualLang = activity.resources.configuration.locale.language
-                    val localeMismatch = (savedLocale != localeHelper.LOCALE_DEFAULT) && (actualLang != expectedLang)
 
                     // --- Font scale check ---
                     val expectedScale = when (fontHelper.getSavedSize(activity)) {
@@ -466,7 +473,10 @@ class UfmApplication : Application(), SingletonImageLoader.Factory {
                     val actualScale   = activity.resources.configuration.fontScale
                     val fontMismatch  = Math.abs(actualScale - expectedScale) > 0.01f
 
-                    if (localeMismatch || fontMismatch) {
+                    if ((localeMismatch || fontMismatch) && !activity.isFinishing && !activity.isDestroyed) {
+                        if (localeMismatch) {
+                            activity.intent?.putExtra(recreatedLangKey, expectedLang)
+                        }
                         GoRoLog.w("GoRo", "Global Refresh: Recreating ${activity.javaClass.simpleName} " +
                               "(lang=$actualLang→$expectedLang, scale=$actualScale→$expectedScale, localeMismatch=$localeMismatch, fontMismatch=$fontMismatch)")
                         activity.recreate()
@@ -567,11 +577,9 @@ class UfmApplication : Application(), SingletonImageLoader.Factory {
             //    ICU.initLocaleDataNative synchronously on the main thread under cold-start contention.
             try {
                 java.text.NumberFormat.getPercentInstance()
-                val savedLocale = za.kilowatch.ultimatefilemanager.settings.LocaleHelper.getSavedLocale(this@UfmApplication)
-                if (savedLocale != za.kilowatch.ultimatefilemanager.settings.LocaleHelper.LOCALE_DEFAULT) {
-                    val customLocale = java.util.Locale.forLanguageTag(savedLocale.replace('_', '-'))
-                    java.text.NumberFormat.getPercentInstance(customLocale)
-                }
+                val effectiveLang = za.kilowatch.ultimatefilemanager.settings.LocaleHelper.resolveEffectiveLanguage(this@UfmApplication)
+                val effectiveLocale = za.kilowatch.ultimatefilemanager.settings.LocaleHelper.resolveLocale(effectiveLang)
+                java.text.NumberFormat.getPercentInstance(effectiveLocale)
             } catch (e: Throwable) {
                 Log.w(TAG, "Failed to pre-warm ICU NumberFormat/LocaleData", e)
             }

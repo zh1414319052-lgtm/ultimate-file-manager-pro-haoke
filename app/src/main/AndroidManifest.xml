@@ -370,12 +370,12 @@
         <activity
             android:name=".ui.AdbPairingActivity"
             android:exported="false"
-            android:label="ADB Pairing" />
+            android:label="@string/adb_pairing" />
 
         <activity
             android:name=".ui.AdbPairingTvActivity"
             android:exported="false"
-            android:label="ADB Pairing (TV)" />
+            android:label="@string/adb_pairing_tv_title" />
 
         <!-- Device Pairing (Mobile/TV) -->
         <activity
@@ -1303,33 +1303,33 @@
         <activity
             android:name=".sync.SyncManagerActivity"
             android:exported="false"
-            android:label="Folder Sync" />
+            android:label="@string/folder_sync" />
             
         <activity
             android:name=".sync.SyncEditActivity"
             android:exported="false"
-            android:label="Edit Sync" />
+            android:label="@string/edit_sync_title" />
 
         <!-- Advanced Sync Feature -->
         <activity
             android:name=".sync.advanced.AdvancedSyncActivity"
             android:exported="false"
-            android:label="Advanced Sync" />
+            android:label="@string/advanced_sync_title" />
         <activity
             android:name=".sync.advanced.AdvancedSyncEditActivity"
             android:exported="false"
-            android:label="Edit Advanced Sync" />
+            android:label="@string/edit_advanced_sync_title" />
 
         <!-- File Server (FTP/SFTP hosting) -->
         <activity
             android:name=".server.ServerHostActivity"
             android:exported="false"
-            android:label="File Server" />
+            android:label="@string/file_server_title" />
 
         <activity
             android:name=".server.ServerProfileEditActivity"
             android:exported="false"
-            android:label="Server Profile" />
+            android:label="@string/server_profile_title" />
 
         <service
             android:name=".server.FileServerService"

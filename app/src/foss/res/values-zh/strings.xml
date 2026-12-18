@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FOSS 关于页文案 -->
+    <string name="about_foss_gpl_notice">这是 Ultimate File Manager 的自由及开源软件（FOSS）版本。\n\n本软件基于 GNU 通用公共许可证第 3 版（GPL-3.0）发布，你可以在 GitHub 上查看、修改和再分发源代码。\n\n源码地址：%s</string>
+    <string name="about_source_code">源代码</string>
+    <string name="about_report_bug">反馈问题</string>
+
+    <!-- FOSS 捐赠页文案 -->
+    <string name="foss_donation_title">支持 UFM</string>
+    <string name="foss_donation_subtitle">捐赠以支持开源开发</string>
+    <string name="foss_donation_explanation">这是 Ultimate File Manager 的自由及开源软件（FOSS）版本，已禁用 Google Play 结算与 Amazon 应用内购买。\n\n如果你觉得这款应用实用，欢迎通过捐赠支持原作者，帮助项目保持持续维护与无广告体验。</string>
+    <string name="foss_donation_btn_github">在 GitHub 赞助</string>
+    <string name="foss_donation_version_format">Android SDK 版本：%1$d（FOSS 版）</string>
+
+    <!-- FOSS 在线存储副标题 -->
+    <string name="online_storages_subtitle_foss">WebDAV、AWS 等更多服务</string>
+
+    <!-- FOSS 评分提示 -->
+    <string name="rate_us_screen_body_foss">你的反馈有助于我们不断改进并直接支持应用开发。\n\n愿意花一点时间在 F-Droid 上留下评价吗？</string>
+    <string name="rate_us_button_play_foss">前往 F-Droid 评分</string>
+    <string name="about_rate_subtitle">在 F-Droid 分享使用体验</string>
+</resources>

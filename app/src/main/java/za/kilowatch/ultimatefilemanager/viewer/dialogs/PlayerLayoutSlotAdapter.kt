@@ -25,6 +25,7 @@ import java.util.Collections
  */
 class PlayerLayoutSlotAdapter(
     private val isTv: Boolean,
+    private val fixedPositionActions: Set<String> = emptySet(),
     private val onRowToggle: (String) -> Unit,
     private val onStartDrag: (RecyclerView.ViewHolder) -> Unit,
     private val onToggleTvReorder: (String) -> Unit,
@@ -69,6 +70,8 @@ class PlayerLayoutSlotAdapter(
 
     fun currentSlots(): List<PlayerButtonSlot> = items.toList()
 
+    fun slotAt(position: Int): PlayerButtonSlot? = items.getOrNull(position)
+
     fun swapItems(fromPos: Int, toPos: Int) {
         if (fromPos !in items.indices || toPos !in items.indices || fromPos == toPos) return
         if (fromPos < toPos) {
@@ -110,12 +113,16 @@ class PlayerLayoutSlotAdapter(
 
             val ctx = itemView.context
             val isProtected = slot.actionId in PlayerButtonConfig.PROTECTED_ACTIONS
+            val isFixedPosition = !isTv && slot.actionId in fixedPositionActions
             val isReordering = isTv && slot.actionId == reorderingActionId
 
             imgIcon.setImageResource(PlayerActionCatalog.iconFor(slot.actionId))
             txtTitle.text = PlayerActionCatalog.titleFor(ctx, slot.actionId)
             txtStatus.text = when {
                 isReordering -> ctx.getString(R.string.player_tv_reorder_hint)
+                isFixedPosition && isProtected -> ctx.getString(R.string.player_layout_fixed_always_visible)
+                isFixedPosition && slot.visible -> ctx.getString(R.string.player_layout_fixed_enabled)
+                isFixedPosition -> ctx.getString(R.string.player_layout_fixed_disabled)
                 isProtected -> ctx.getString(R.string.player_layout_always_visible)
                 slot.visible -> ctx.getString(R.string.player_state_enabled)
                 else -> ctx.getString(R.string.player_state_disabled)
@@ -182,15 +189,21 @@ class PlayerLayoutSlotAdapter(
                     android.content.res.ColorStateList.valueOf(primaryColor)
                 )
                 btnDragHandle?.let { handle ->
-                    ImageViewCompat.setImageTintList(
-                        handle,
-                        android.content.res.ColorStateList.valueOf(secondaryColor)
-                    )
-                    handle.setOnTouchListener { _, event ->
-                        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
-                            onStartDrag(this)
+                    if (isFixedPosition) {
+                        handle.visibility = View.INVISIBLE
+                        handle.setOnTouchListener(null)
+                    } else {
+                        handle.visibility = View.VISIBLE
+                        ImageViewCompat.setImageTintList(
+                            handle,
+                            android.content.res.ColorStateList.valueOf(secondaryColor)
+                        )
+                        handle.setOnTouchListener { _, event ->
+                            if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                                onStartDrag(this)
+                            }
+                            false
                         }
-                        false
                     }
                 }
                 itemView.setOnClickListener {

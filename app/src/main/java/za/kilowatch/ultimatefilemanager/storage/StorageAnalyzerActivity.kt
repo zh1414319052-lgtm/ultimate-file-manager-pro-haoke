@@ -1256,18 +1256,20 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
 
     private fun executeDeleteLargeFile(file: FileIndex) {
         lifecycleScope.launch {
-            val (success, hasProtectedFailed) = withContext(Dispatchers.IO) {
+            val (success, hasProtectedFailed, trashedId) = withContext(Dispatchers.IO) {
                 val path = file.path
                 val f = File(path)
                 val isSaf = SafTreeManager.isSafPath(path) ||
                             SafTreeManager.hasTreePermissionForPath(this@StorageAnalyzerActivity, path)
                 val resolvedRule = za.kilowatch.ultimatefilemanager.recycle.FolderDeleteRulesManager
                     .resolveForLocalItem(this@StorageAnalyzerActivity, f)
+                var movedTrashId: Long? = null
                 val deleted = if (resolvedRule.shouldMoveToRecycleBin) {
                     val (storageId, storageType, _) = za.kilowatch.ultimatefilemanager.indexing.IndexingRepository.resolveStorageForPath(path)
-                    za.kilowatch.ultimatefilemanager.recycle.RecycleBinManager.moveToTrash(
+                    movedTrashId = za.kilowatch.ultimatefilemanager.recycle.RecycleBinManager.moveToTrashReturningId(
                         this@StorageAnalyzerActivity, f, storageType, storageId, storageId
                     )
+                    movedTrashId != null
                 } else if (isSaf) {
                     SafTreeManager.delete(this@StorageAnalyzerActivity, path)
                 } else if (ShizukuShellWrapper.canUseShizukuForPath(path)) {
@@ -1287,13 +1289,26 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
                     indexingRepo.reindexFolder(file.folderPath, sid, stype, recursive = false)
                 }
                 val protectedFailed = !deleted && ShizukuShellWrapper.isProtectedPath(path)
-                Pair(deleted, protectedFailed)
+                Triple(deleted, protectedFailed, movedTrashId)
             }
 
             if (success) {
                 // Instant UI removal
                 largeFileAdapter?.removeItem(file)
-                android.widget.Toast.makeText(this@StorageAnalyzerActivity, getString(R.string.analyzer_delete_success, file.filename), android.widget.Toast.LENGTH_SHORT).show()
+                if (trashedId != null) {
+                    za.kilowatch.ultimatefilemanager.recycle.DeleteFlowDialogHelper.showDeleteResultSnackbar(
+                        activity = this@StorageAnalyzerActivity,
+                        anchorView = findViewById(R.id.main),
+                        message = getString(R.string.recycle_bin_move_success, 1),
+                        trashedIds = listOf(trashedId)
+                    ) {
+                        selectedDrive?.let { drive ->
+                            viewModel.analyze(drive.storageId, drive.path, isIndexed = drive.isIndexed)
+                        }
+                    }
+                } else {
+                    android.widget.Toast.makeText(this@StorageAnalyzerActivity, getString(R.string.analyzer_delete_success, file.filename), android.widget.Toast.LENGTH_SHORT).show()
+                }
                 // Re-trigger analysis in background to refresh metrics & tabs
                 selectedDrive?.let { drive ->
                     viewModel.analyze(drive.storageId, drive.path, drive.isIndexed)

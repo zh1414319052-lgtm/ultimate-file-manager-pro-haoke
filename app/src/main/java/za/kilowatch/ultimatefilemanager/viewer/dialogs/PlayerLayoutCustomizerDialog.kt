@@ -89,6 +89,7 @@ class PlayerLayoutCustomizerDialog : BasePlayerPanelDialog() {
         val rv = getRecyclerView()
         val adapter = PlayerLayoutSlotAdapter(
             isTv = isTv,
+            fixedPositionActions = fixedTopRightActions(),
             onRowToggle = { actionId -> toggleSlotVisibility(actionId) },
             onStartDrag = { holder -> itemTouchHelper?.startDrag(holder) },
             onToggleTvReorder = { actionId ->
@@ -108,6 +109,26 @@ class PlayerLayoutCustomizerDialog : BasePlayerPanelDialog() {
                 private var dragMoved = false
 
                 override fun isLongPressDragEnabled(): Boolean = false
+
+                override fun getMovementFlags(
+                    recyclerView: RecyclerView,
+                    viewHolder: RecyclerView.ViewHolder
+                ): Int {
+                    val slot = adapter.slotAt(viewHolder.bindingAdapterPosition) ?: return 0
+                    if (slot.actionId in fixedTopRightActions()) return 0
+                    return super.getMovementFlags(recyclerView, viewHolder)
+                }
+
+                override fun canDropOver(
+                    recyclerView: RecyclerView,
+                    current: RecyclerView.ViewHolder,
+                    target: RecyclerView.ViewHolder
+                ): Boolean {
+                    val fromSlot = adapter.slotAt(current.bindingAdapterPosition) ?: return false
+                    val toSlot = adapter.slotAt(target.bindingAdapterPosition) ?: return false
+                    val fixed = fixedTopRightActions()
+                    return fromSlot.actionId !in fixed && toSlot.actionId !in fixed
+                }
 
                 override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
                     super.onSelectedChanged(viewHolder, actionState)
@@ -148,6 +169,10 @@ class PlayerLayoutCustomizerDialog : BasePlayerPanelDialog() {
                     val fromPos = viewHolder.bindingAdapterPosition
                     val toPos = target.bindingAdapterPosition
                     if (fromPos == RecyclerView.NO_POSITION || toPos == RecyclerView.NO_POSITION) return false
+                    val fixed = fixedTopRightActions()
+                    if (adapter.slotAt(fromPos)?.actionId in fixed || adapter.slotAt(toPos)?.actionId in fixed) {
+                        return false
+                    }
                     adapter.swapItems(fromPos, toPos)
                     dragMoved = true
                     return true
@@ -163,7 +188,7 @@ class PlayerLayoutCustomizerDialog : BasePlayerPanelDialog() {
 
         addActionRow(footer, getString(R.string.player_layout_reset_default)) {
             slotAdapter?.setReorderingAction(null)
-            slots = PlayerButtonConfig.reset(requireContext(), activeProfile)
+            slots = orderSlotsForDisplay(PlayerButtonConfig.reset(requireContext(), activeProfile))
             slotAdapter?.submitList(slots)
             renderPreview()
             onLayoutChanged?.invoke(activeProfile)
@@ -178,8 +203,17 @@ class PlayerLayoutCustomizerDialog : BasePlayerPanelDialog() {
         super.onDestroyView()
     }
 
+    private fun fixedTopRightActions(): Set<String> =
+        if (!isTv) PlayerButtonConfig.MOBILE_FIXED_TOP_BAR_ACTIONS else emptySet()
+
+    private fun orderSlotsForDisplay(raw: List<PlayerButtonSlot>): List<PlayerButtonSlot> {
+        val fixed = fixedTopRightActions()
+        if (fixed.isEmpty()) return raw
+        return raw.filter { it.actionId in fixed } + raw.filterNot { it.actionId in fixed }
+    }
+
     private fun loadAndRender() {
-        slots = PlayerButtonConfig.load(requireContext(), activeProfile)
+        slots = orderSlotsForDisplay(PlayerButtonConfig.load(requireContext(), activeProfile))
         slotAdapter?.setReorderingAction(null)
         slotAdapter?.submitList(slots)
         renderPreview()
@@ -225,15 +259,7 @@ class PlayerLayoutCustomizerDialog : BasePlayerPanelDialog() {
             ctx,
             if (isTv) R.color.tv_text_primary else R.color.mobile_text_primary
         )
-        val fixedTopRight = if (!isTv) {
-            setOf(
-                PlayerButtonConfig.ACTION_QUICK_MENU,
-                PlayerButtonConfig.ACTION_SCREEN_LOCK,
-                PlayerButtonConfig.ACTION_ROTATE
-            )
-        } else {
-            emptySet()
-        }
+        val fixedTopRight = fixedTopRightActions()
         val enabledSlots = slots.filter { it.visible && it.actionId !in fixedTopRight }
         enabledSlots.forEachIndexed { idx, slot ->
             val label = PlayerActionCatalog.titleFor(ctx, slot.actionId)

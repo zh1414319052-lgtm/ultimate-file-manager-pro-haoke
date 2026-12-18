@@ -7417,6 +7417,17 @@
     <string name="analyzer_reindexing_status">Re-indexing storage…</string>
     <string name="analyzer_reindex_complete">Storage re-indexed</string>
     <string name="analyzer_reindex_failed">Re-indexing failed: %1$s</string>
+
+    <!-- Haoke optimization: localized manifest labels, KB unit, fixed player controls, undo fallback -->
+    <string name="adb_pairing_tv_title">ADB Pairing (TV)</string>
+    <string name="edit_sync_title">Edit Sync</string>
+    <string name="edit_advanced_sync_title">Edit Advanced Sync</string>
+    <string name="server_profile_title">Server Profile</string>
+    <string name="dup_custom_size_unit_kb">KB</string>
+    <string name="player_layout_fixed_always_visible">Fixed in top bar · Always visible</string>
+    <string name="player_layout_fixed_enabled">Fixed in top bar · Enabled</string>
+    <string name="player_layout_fixed_disabled">Fixed in top bar · Disabled</string>
+    <string name="recycle_bin_restore_failed">Could not restore files</string>
 </resources>
 
 

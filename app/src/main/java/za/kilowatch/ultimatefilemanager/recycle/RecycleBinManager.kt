@@ -27,6 +27,7 @@ object RecycleBinManager {
 
     private lateinit var dao: RecycleBinDao
     private lateinit var appContext: Context
+    private val trashNameSeq = java.util.concurrent.atomic.AtomicInteger(0)
 
     fun init(context: Context) {
         appContext = context.applicationContext
@@ -65,7 +66,16 @@ object RecycleBinManager {
         storageType: String,
         storageId: String,
         storageLabel: String
-    ): Boolean = withContext(Dispatchers.IO) {
+    ): Boolean = moveToTrashReturningId(context, file, storageType, storageId, storageLabel) != null
+
+    suspend fun moveToTrashReturningId(
+        context: Context,
+        file: File,
+        storageType: String,
+        storageId: String,
+        storageLabel: String
+    ): Long? = withContext(Dispatchers.IO) {
+        ensureInitialized(context)
         try {
             val trashDir = getTrashDir(file)
             if (!trashDir.exists()) trashDir.mkdirs()
@@ -141,8 +151,14 @@ object RecycleBinManager {
                 if (isDir) {
                     file.renameTo(trashFile)
                 } else {
-                    file.copyTo(trashFile, overwrite = true)
-                    file.delete()
+                    // Trash directory sits on the same volume root, so try atomic rename first
+                    // before falling back to a full copy + delete.
+                    if (file.renameTo(trashFile)) {
+                        true
+                    } else {
+                        file.copyTo(trashFile, overwrite = true)
+                        file.delete()
+                    }
                 }
             }
 
@@ -156,7 +172,7 @@ object RecycleBinManager {
                         arrayOf(origPath)
                     )
                 } catch (_: Exception) {}
-                dao.insert(RecycleBinEntity(
+                val insertedId = dao.insert(RecycleBinEntity(
                     originalPath = origPath,
                     trashPath = trashFile.absolutePath,
                     fileName = fileName,
@@ -170,10 +186,12 @@ object RecycleBinManager {
                     originalFolder = parentFolder,
                     isDirectory = isDir
                 ))
+                if (insertedId > 0L) insertedId else null
+            } else {
+                null
             }
-            success
         } catch (e: Exception) {
-            false
+            null
         }
     }
 
@@ -186,7 +204,17 @@ object RecycleBinManager {
         fileName: String,
         isDirectory: Boolean,
         fileSize: Long
-    ): Boolean = withContext(Dispatchers.IO) {
+    ): Boolean = moveNetworkToTrashReturningId(context, share, filePath, fileName, isDirectory, fileSize) != null
+
+    suspend fun moveNetworkToTrashReturningId(
+        context: Context,
+        share: NetworkShare,
+        filePath: String,
+        fileName: String,
+        isDirectory: Boolean,
+        fileSize: Long
+    ): Long? = withContext(Dispatchers.IO) {
+        ensureInitialized(context)
         try {
             val trashFolder = TRASH_FOLDER_NAME
             val uniqueName = uniqueTrashName(fileName)
@@ -222,7 +250,7 @@ object RecycleBinManager {
             if (moved) {
                 val ext = fileName.substringAfterLast('.', "").lowercase()
                 val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "*/*"
-                dao.insert(RecycleBinEntity(
+                val insertedId = dao.insert(RecycleBinEntity(
                     originalPath = filePath,
                     trashPath = actualTrashPath,
                     fileName = fileName,
@@ -236,10 +264,12 @@ object RecycleBinManager {
                     originalFolder = filePath.substringBeforeLast("/", ""),
                     isDirectory = isDirectory
                 ))
+                if (insertedId > 0L) insertedId else null
+            } else {
+                null
             }
-            moved
         } catch (e: Exception) {
-            false
+            null
         }
     }
 
@@ -313,8 +343,12 @@ object RecycleBinManager {
             if (entity.isDirectory) {
                 trashFile.renameTo(originalFile)
             } else {
-                trashFile.copyTo(originalFile, overwrite = true)
-                trashFile.delete()
+                if (trashFile.renameTo(originalFile)) {
+                    true
+                } else {
+                    trashFile.copyTo(originalFile, overwrite = true)
+                    trashFile.delete()
+                }
             }
         }
         if (success) {
@@ -714,10 +748,11 @@ object RecycleBinManager {
         val baseName = fileName.substringBeforeLast('.')
         val ext = fileName.substringAfterLast('.', "")
         val timestamp = System.currentTimeMillis()
+        val seq = trashNameSeq.incrementAndGet()
         return if (ext.isNotEmpty() && ext != fileName) {
-            "${baseName}_$timestamp.$ext"
+            "${baseName}_${timestamp}_$seq.$ext"
         } else {
-            "${fileName}_$timestamp"
+            "${fileName}_${timestamp}_$seq"
         }
     }
 }

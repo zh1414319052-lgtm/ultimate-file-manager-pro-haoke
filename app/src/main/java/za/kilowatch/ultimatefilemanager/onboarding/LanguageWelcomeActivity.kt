@@ -35,6 +35,7 @@ class LanguageWelcomeActivity : AppCompatActivity() {
 
     private var isTv = false
     private var selectedLocale = LocaleHelper.LOCALE_EN // default
+    private var hasExplicitSelection = false
     
     private lateinit var btnSetDefault: View
     private lateinit var cardLanguageSelector: MaterialCardView
@@ -96,10 +97,11 @@ class LanguageWelcomeActivity : AppCompatActivity() {
         imgSelectedFlag = findViewById(R.id.imgSelectedFlag)
         
         val saved = LocaleHelper.getSavedLocale(this)
-        selectedLocale = if (saved == LocaleHelper.LOCALE_DEFAULT) {
-            val detected = detectDeviceLanguage()
-            LocaleHelper.save(this, detected)
-            detected
+        hasExplicitSelection = saved != LocaleHelper.LOCALE_DEFAULT
+        selectedLocale = if (!hasExplicitSelection) {
+            // Do not persist the auto-detected locale so the app keeps following future
+            // system primary-language changes unless the user explicitly picks one.
+            detectDeviceLanguage()
         } else {
             val matched = languages.find { it.code.equals(saved, ignoreCase = true) }
             matched?.code ?: detectDeviceLanguage()
@@ -117,7 +119,9 @@ class LanguageWelcomeActivity : AppCompatActivity() {
         txtFossLegalNotice?.visibility = if (BuildConfig.IS_FOSS) View.VISIBLE else View.GONE
 
         btnSetDefault.setOnClickListener {
-            LocaleHelper.save(this, selectedLocale)
+            if (hasExplicitSelection) {
+                LocaleHelper.save(this, selectedLocale)
+            }
             setWelcomeFinished()
             maybeAutoAcceptPolicy()
             goToNextScreen()
@@ -130,26 +134,11 @@ class LanguageWelcomeActivity : AppCompatActivity() {
     }
 
     /**
-     * Auto-detect the device's system language.
-     * If the language is in our supported list, returns its code.
-     * Otherwise defaults to English ("en").
+     * Auto-detect the device's first preferred system language strictly via [LocaleHelper]:
+     * any Chinese variant -> Simplified Chinese ("zh"), everything else -> English ("en").
      */
     private fun detectDeviceLanguage(): String {
-        val systemLocale = try {
-            ConfigurationCompat.getLocales(Resources.getSystem().configuration)[0]
-                ?: Locale.getDefault()
-        } catch (_: Exception) {
-            Locale.getDefault()
-        }
-
-        var langCode = systemLocale?.language?.lowercase(Locale.ROOT) ?: LocaleHelper.LOCALE_EN
-        // Handle Java legacy ISO mapping for Indonesian ("in" -> "id")
-        if (langCode == "in") {
-            langCode = LocaleHelper.LOCALE_ID
-        }
-
-        val isSupported = languages.any { it.code.equals(langCode, ignoreCase = true) }
-        return if (isSupported) langCode else LocaleHelper.LOCALE_EN
+        return LocaleHelper.resolveSystemPrimaryLanguage()
     }
 
     private fun isWelcomeFinished(): Boolean {
@@ -195,7 +184,9 @@ class LanguageWelcomeActivity : AppCompatActivity() {
         
         val adapter = DialogLanguageAdapter(languages, selectedLocale, isTv) { newLocale ->
             dialog.dismiss()
-            if (newLocale != selectedLocale) {
+            hasExplicitSelection = true
+            val wasSystemDefault = LocaleHelper.getSavedLocale(this@LanguageWelcomeActivity) == LocaleHelper.LOCALE_DEFAULT
+            if (newLocale != selectedLocale || wasSystemDefault) {
                 LocaleHelper.save(this@LanguageWelcomeActivity, newLocale)
                 recreate()
             }

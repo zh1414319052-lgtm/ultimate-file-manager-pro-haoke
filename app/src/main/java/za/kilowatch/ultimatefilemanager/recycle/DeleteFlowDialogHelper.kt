@@ -10,6 +10,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import za.kilowatch.ultimatefilemanager.R
 import za.kilowatch.ultimatefilemanager.UfmApplication
@@ -33,7 +34,8 @@ import java.io.File
 data class DeleteExecutionSummary(
     val movedToTrashCount: Int,
     val permanentlyDeletedCount: Int,
-    val failedCount: Int
+    val failedCount: Int,
+    val trashedIds: List<Long> = emptyList()
 )
 
 /**
@@ -259,12 +261,14 @@ object DeleteFlowDialogHelper {
         var movedCount = 0
         var deletedCount = 0
         var failCount = 0
+        val trashedIds = mutableListOf<Long>()
 
         for (file in trashItems) {
             val wasDir = file.isDirectory
             val (storageId, storageType, _) = za.kilowatch.ultimatefilemanager.indexing.IndexingRepository.resolveStorageForPath(file.absolutePath)
-            val success = RecycleBinManager.moveToTrash(context, file, storageType, storageId, storageId)
-            if (success) {
+            val trashedId = RecycleBinManager.moveToTrashReturningId(context, file, storageType, storageId, storageId)
+            if (trashedId != null) {
+                trashedIds.add(trashedId)
                 try { UfmApplication.indexingRepository.deleteTreeFromIndex(file.absolutePath) } catch (_: Exception) {}
                 if (wasDir) {
                     FolderDeleteRulesManager.onFolderDeleted(context, FolderDeleteRuleResolver.SCOPE_LOCAL, file.absolutePath)
@@ -306,7 +310,7 @@ object DeleteFlowDialogHelper {
             }
         }
 
-        DeleteExecutionSummary(movedCount, deletedCount, failCount)
+        DeleteExecutionSummary(movedCount, deletedCount, failCount, trashedIds)
     }
 
     /**
@@ -323,13 +327,15 @@ object DeleteFlowDialogHelper {
         var movedCount = 0
         var deletedCount = 0
         var failCount = 0
+        val trashedIds = mutableListOf<Long>()
 
         for (f in classification.recycleBinItems) {
             try {
-                val success = RecycleBinManager.moveNetworkToTrash(
+                val trashedId = RecycleBinManager.moveNetworkToTrashReturningId(
                     context, share, f.path, f.name, f.isDirectory, f.size
                 )
-                if (success) {
+                if (trashedId != null) {
+                    trashedIds.add(trashedId)
                     if (f.isDirectory) {
                         FolderDeleteRulesManager.onFolderDeleted(context, scopeKey, f.path)
                     }
@@ -372,7 +378,7 @@ object DeleteFlowDialogHelper {
             }
         }
 
-        DeleteExecutionSummary(movedCount, deletedCount, failCount)
+        DeleteExecutionSummary(movedCount, deletedCount, failCount, trashedIds)
     }
 
     fun formatSummaryMessage(context: Context, summary: DeleteExecutionSummary): String {
@@ -386,5 +392,65 @@ object DeleteFlowDialogHelper {
             else ->
                 context.getString(R.string.delete_success, summary.permanentlyDeletedCount)
         }
+    }
+
+    /**
+     * Shows a delete-result Snackbar and offers a double-tap-guarded Undo action whenever
+     * one or more items were moved to the Recycle Bin.
+     */
+    fun showDeleteResultSnackbar(
+        activity: android.app.Activity,
+        anchorView: View?,
+        message: String,
+        trashedIds: List<Long>,
+        onRestored: (() -> Unit)? = null
+    ) {
+        if (activity.isFinishing || activity.isDestroyed) return
+        val targetView = anchorView ?: activity.findViewById(android.R.id.content) ?: return
+        val duration = if (trashedIds.isNotEmpty()) {
+            com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+        } else {
+            com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
+        }
+        val snackbar = com.google.android.material.snackbar.Snackbar.make(targetView, message, duration)
+            .setBackgroundTint(activity.getColor(R.color.ufm_surface_variant))
+            .setTextColor(activity.getColor(R.color.ufm_text_primary))
+            .setActionTextColor(activity.getColor(R.color.ufm_primary))
+        if (trashedIds.isNotEmpty()) {
+            val idsCopy = trashedIds.toList()
+            var undoTriggered = false
+            snackbar.setAction(R.string.action_undo) {
+                if (undoTriggered) return@setAction
+                undoTriggered = true
+                val appCtx = activity.applicationContext
+                UfmApplication.applicationScope.launch(Dispatchers.IO) {
+                    val restored = RecycleBinManager.restoreByIds(idsCopy)
+                    val failed = (idsCopy.size - restored).coerceAtLeast(0)
+                    withContext(Dispatchers.Main) {
+                        if (!activity.isFinishing && !activity.isDestroyed && targetView.isAttachedToWindow) {
+                            onRestored?.invoke()
+                            val resultMsg = when {
+                                restored <= 0 -> activity.getString(R.string.recycle_bin_restore_failed)
+                                failed == 0 -> activity.getString(R.string.recycle_bin_restored_count, restored)
+                                else -> activity.getString(R.string.recycle_bin_restored_partial, restored, idsCopy.size, failed)
+                            }
+                            com.google.android.material.snackbar.Snackbar.make(
+                                targetView, resultMsg, com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
+                            )
+                                .setBackgroundTint(activity.getColor(R.color.ufm_surface_variant))
+                                .setTextColor(activity.getColor(R.color.ufm_text_primary))
+                                .show()
+                        } else if (restored > 0) {
+                            android.widget.Toast.makeText(
+                                appCtx,
+                                appCtx.getString(R.string.recycle_bin_restored_count, restored),
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
+            }
+        }
+        snackbar.show()
     }
 }

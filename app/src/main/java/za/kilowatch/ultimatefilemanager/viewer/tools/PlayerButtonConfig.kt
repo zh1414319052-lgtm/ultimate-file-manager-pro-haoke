@@ -45,6 +45,13 @@ object PlayerButtonConfig {
     /** Essential actions that can never be hidden so the user cannot lock themselves out. */
     val PROTECTED_ACTIONS = setOf(ACTION_QUICK_MENU)
 
+    /** Actions pinned in the top-right bar on Mobile (visibility may toggle, order is fixed). */
+    val MOBILE_FIXED_TOP_BAR_ACTIONS = setOf(
+        ACTION_QUICK_MENU,
+        ACTION_SCREEN_LOCK,
+        ACTION_ROTATE
+    )
+
     fun defaultSlots(profile: String): List<PlayerButtonSlot> {
         val base = when (profile) {
             PROFILE_TV -> listOf(

@@ -52,6 +52,7 @@ import java.util.Date
 object DuplicateCleanerUiHelper {
 
     enum class SizeUnit(val multiplierBytes: Long) {
+        KB(1024L),
         MB(1024L * 1024L),
         GB(1024L * 1024L * 1024L),
         TB(1024L * 1024L * 1024L * 1024L)
@@ -248,25 +249,25 @@ object DuplicateCleanerUiHelper {
         var selectedUnit = SizeUnit.MB
 
         if (isTv) {
+            val btnKb = dialogView.findViewById<View>(R.id.btnUnitKb)
             val btnMb = dialogView.findViewById<View>(R.id.btnUnitMb)
             val btnGb = dialogView.findViewById<View>(R.id.btnUnitGb)
-            val btnTb = dialogView.findViewById<View>(R.id.btnUnitTb)
             fun updateUnitButtons(unit: SizeUnit) {
                 selectedUnit = unit
+                btnKb?.isSelected = unit == SizeUnit.KB
                 btnMb?.isSelected = unit == SizeUnit.MB
                 btnGb?.isSelected = unit == SizeUnit.GB
-                btnTb?.isSelected = unit == SizeUnit.TB
             }
             updateUnitButtons(SizeUnit.MB)
+            btnKb?.setOnClickListener { updateUnitButtons(SizeUnit.KB) }
             btnMb?.setOnClickListener { updateUnitButtons(SizeUnit.MB) }
             btnGb?.setOnClickListener { updateUnitButtons(SizeUnit.GB) }
-            btnTb?.setOnClickListener { updateUnitButtons(SizeUnit.TB) }
         } else {
             val spinner = dialogView.findViewById<Spinner>(R.id.spinnerSizeUnit)
             val units = listOf(
+                context.getString(R.string.dup_custom_size_unit_kb),
                 context.getString(R.string.dup_custom_size_unit_mb),
-                context.getString(R.string.dup_custom_size_unit_gb),
-                context.getString(R.string.dup_custom_size_unit_tb)
+                context.getString(R.string.dup_custom_size_unit_gb)
             )
             val density = context.resources.displayMetrics.density
             val hPad = (12 * density).toInt()
@@ -281,11 +282,12 @@ object DuplicateCleanerUiHelper {
             }
             adapter.setDropDownViewResource(R.layout.item_dropdown_popup)
             spinner?.adapter = adapter
+            spinner?.setSelection(1) // Default to MB
             spinner?.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, pos: Int, id: Long) {
                     selectedUnit = when (pos) {
-                        1 -> SizeUnit.GB
-                        2 -> SizeUnit.TB
+                        0 -> SizeUnit.KB
+                        2 -> SizeUnit.GB
                         else -> SizeUnit.MB
                     }
                 }
