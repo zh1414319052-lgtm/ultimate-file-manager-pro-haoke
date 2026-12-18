@@ -88,6 +88,9 @@ class TextViewerActivity : AppCompatActivity() {
     private var isOfficeFile = false
     private var isTv = false
     private var imeWasVisible = false
+    private var btnEncoding: TextView? = null
+    private var selectedCharsetOverride: java.nio.charset.Charset? = null
+    private var activeCharset: java.nio.charset.Charset = Charsets.UTF_8
 
     private fun updateCharWidths() {
         contentCharWidth = txtContent.paint.measureText("M")
@@ -210,6 +213,8 @@ class TextViewerActivity : AppCompatActivity() {
         btnEdit = findViewById(R.id.btnEdit)
         btnEditContainer = findViewById(R.id.btnEditContainer)
         btnSave = findViewById(R.id.btnSave)
+        btnEncoding = findViewById(R.id.btnEncoding)
+        btnEncoding?.setOnClickListener { showEncodingPickerDialog() }
         updateCharWidths()
 
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { onBackPressed() }
@@ -772,7 +777,7 @@ class TextViewerActivity : AppCompatActivity() {
                         "xlsx", "xlsm", "xltx", "xltm" -> saveAsXlsx(content, tempOut)
                         "pptx", "pptm", "ppsx", "potx", "potm" -> saveAsPptx(content, tempOut)
                         "xls", "xlt", "xlsb" -> saveAsXls(content, tempOut)
-                        else -> tempOut.writeText(content, Charsets.UTF_8)
+                        else -> tempOut.writeText(content, activeCharset)
                     }
                     val saveResult = za.kilowatch.ultimatefilemanager.storage.ProtectedFileStagingManager.saveBack(
                         context = this@TextViewerActivity,
@@ -842,13 +847,23 @@ class TextViewerActivity : AppCompatActivity() {
                         }
                     }
                     else -> {
-                        val success = za.kilowatch.ultimatefilemanager.storage.RootShellWrapper.writeText(targetFile.absolutePath, content)
+                        val success = if (activeCharset == Charsets.UTF_8) {
+                            za.kilowatch.ultimatefilemanager.storage.RootShellWrapper.writeText(targetFile.absolutePath, content)
+                        } else {
+                            val temp = File(cacheDir, "temp_save_enc_${System.currentTimeMillis()}.tmp")
+                            try {
+                                temp.writeText(content, activeCharset)
+                                za.kilowatch.ultimatefilemanager.storage.RootShellWrapper.copy(temp.absolutePath, targetFile.absolutePath)
+                            } finally {
+                                temp.delete()
+                            }
+                        }
                         if (!success) throw java.io.IOException("Failed to write root file: ${targetFile.absolutePath}")
                     }
                 }
             } else if (safUri != null) {
                 contentResolver.openOutputStream(safUri, "wt")?.use { outStream ->
-                    outStream.write(content.toByteArray(Charsets.UTF_8))
+                    outStream.write(content.toByteArray(activeCharset))
                 }
             } else {
                 when (fileExtension) {
@@ -858,7 +873,7 @@ class TextViewerActivity : AppCompatActivity() {
                     "doc", "dot" -> targetFile.writeText(content, Charsets.UTF_8)
                     "xls", "xlt", "xlsb" -> saveAsXls(content, targetFile)
                     "ppt", "pps", "pot" -> targetFile.writeText(content, Charsets.UTF_8)
-                    else -> targetFile.writeText(content, Charsets.UTF_8)
+                    else -> targetFile.writeText(content, activeCharset)
                 }
             }
 
@@ -934,7 +949,7 @@ class TextViewerActivity : AppCompatActivity() {
                 val uri = contentResolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
                     ?: return null
                 contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(content.toByteArray(Charsets.UTF_8))
+                    out.write(content.toByteArray(activeCharset))
                     out.flush()
                 } ?: return null
                 values.clear()
@@ -955,7 +970,7 @@ class TextViewerActivity : AppCompatActivity() {
                     candidate = File(dir, nextName)
                     idx++
                 }
-                candidate.writeText(content, Charsets.UTF_8)
+                candidate.writeText(content, activeCharset)
                 candidate.name
             }
         } catch (e: Exception) {
@@ -1202,8 +1217,9 @@ class TextViewerActivity : AppCompatActivity() {
                     ext in OFFICE_EXCEL_EXTENSIONS -> extractExcel(file, ext)
                     ext in OFFICE_PPT_EXTENSIONS -> extractPowerPoint(file, ext)
                     ext == "vsdx" -> extractVisio(file)
-                    else -> readPlainText(file)
+                    else -> readPlainText(file, selectedCharsetOverride)
                 }
+                val isPlainTextDoc = !forceHex && !isOfficeFile && ext != "rtf" && ext != "dat" && ext != "vsdx"
 
                 currentText = text
 
@@ -1233,6 +1249,10 @@ class TextViewerActivity : AppCompatActivity() {
 
                     paginationBar.visibility =
                         if (allChunks.size > 1) View.VISIBLE else View.GONE
+                    btnEncoding?.let { pill ->
+                        pill.visibility = if (isPlainTextDoc) View.VISIBLE else View.GONE
+                        pill.text = za.kilowatch.ultimatefilemanager.util.CharsetDetectorHelper.shortLabel(activeCharset)
+                    }
 
                     if (startInEditMode) {
                         toggleEditMode()
@@ -1414,32 +1434,107 @@ class TextViewerActivity : AppCompatActivity() {
         return result.ifEmpty { listOf("") }
     }
 
-    private fun readPlainText(file: File, charset: java.nio.charset.Charset = Charsets.UTF_8): String {
+    private fun showEncodingPickerDialog() {
+        val helper = za.kilowatch.ultimatefilemanager.util.CharsetDetectorHelper
+        val options = helper.TEXT_OPTIONS
+        val labels = Array(options.size + 1) { idx ->
+            if (idx == 0) {
+                if (selectedCharsetOverride == null) {
+                    getString(R.string.encoding_auto_detected, helper.shortLabel(activeCharset))
+                } else {
+                    getString(R.string.encoding_auto)
+                }
+            } else {
+                options[idx - 1].displayLabel
+            }
+        }
+        val checkedIdx = selectedCharsetOverride?.let { sel ->
+            val found = options.indexOfFirst { it.charset.name().equals(sel.name(), ignoreCase = true) }
+            if (found >= 0) found + 1 else 0
+        } ?: 0
+
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this, R.style.UFM_Dialog)
+            .setTitle(R.string.encoding_title)
+            .setSingleChoiceItems(labels, checkedIdx) { dialog, which ->
+                dialog.dismiss()
+                val newOverride = if (which == 0) null else options[which - 1].charset
+                applyTextEncodingChoice(newOverride)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun applyTextEncodingChoice(newOverride: java.nio.charset.Charset?) {
+        val helper = za.kilowatch.ultimatefilemanager.util.CharsetDetectorHelper
+        if (isModified && newOverride != null) {
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(this, R.style.UFM_Dialog)
+                .setTitle(R.string.encoding_title)
+                .setMessage(R.string.encoding_unsaved_warn)
+                .setPositiveButton(R.string.encoding_save_encoding_only) { _, _ ->
+                    selectedCharsetOverride = newOverride
+                    activeCharset = newOverride
+                    btnEncoding?.text = helper.shortLabel(activeCharset)
+                    Toast.makeText(this, getString(R.string.encoding_switched, helper.shortLabel(activeCharset)), Toast.LENGTH_SHORT).show()
+                }
+                .setNeutralButton(R.string.encoding_reload_discard) { _, _ ->
+                    isModified = false
+                    selectedCharsetOverride = newOverride
+                    loadFile(File(originalFilePath), startInEditMode = false)
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+            return
+        }
+        selectedCharsetOverride = newOverride
+        loadFile(File(originalFilePath), startInEditMode = false)
+        val label = newOverride?.let { helper.shortLabel(it) } ?: getString(R.string.encoding_auto)
+        Toast.makeText(this, getString(R.string.encoding_switched, label), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun decodePlainTextBytes(bytes: ByteArray, truncated: Boolean, explicitCharset: java.nio.charset.Charset?): String {
+        val helper = za.kilowatch.ultimatefilemanager.util.CharsetDetectorHelper
+        val resolved = explicitCharset ?: helper.detectTextCharset(bytes)
+        if (explicitCharset == null || explicitCharset == selectedCharsetOverride) {
+            activeCharset = resolved
+        }
+        val decoded = helper.stripBom(String(bytes, resolved))
+        return if (truncated) "$decoded\n\n... [File too large, showing first 1MB]" else decoded
+    }
+
+    private fun readPlainText(file: File, charset: java.nio.charset.Charset? = Charsets.UTF_8): String {
+        val maxBytes = 1 * 1024 * 1024
+        fun readStreamCapped(stream: java.io.InputStream): Pair<ByteArray, Boolean> {
+            val out = java.io.ByteArrayOutputStream()
+            val buf = ByteArray(16 * 1024)
+            var total = 0
+            var truncated = false
+            while (true) {
+                val n = stream.read(buf)
+                if (n <= 0) break
+                val remaining = maxBytes - total
+                if (n > remaining) {
+                    if (remaining > 0) out.write(buf, 0, remaining)
+                    truncated = true
+                    break
+                }
+                out.write(buf, 0, n)
+                total += n
+            }
+            return out.toByteArray() to truncated
+        }
+
         // Direct read for standard accessible files (e.g. cached network files, internal/external storage)
         if (file !is za.kilowatch.ultimatefilemanager.storage.RootFile && file.exists() && file.canRead()) {
-            val maxBytes = 1 * 1024 * 1024L
-            if (file.length() > maxBytes) {
-                val bytes = ByteArray(maxBytes.toInt())
-                FileInputStream(file).use { it.read(bytes) }
-                return String(bytes, charset) + "\n\n... [File too large, showing first 1MB]"
-            }
-            return file.readText(charset)
+            val (bytes, truncated) = FileInputStream(file).use { readStreamCapped(it) }
+            return decodePlainTextBytes(bytes, truncated, charset)
         }
 
         val isSaf = za.kilowatch.ultimatefilemanager.storage.SafTreeManager.isSaf(this, file)
         if (isSaf) {
             val inStream = za.kilowatch.ultimatefilemanager.storage.SafTreeManager.openInputStream(this, file.absolutePath)
                 ?: throw java.io.FileNotFoundException("Cannot open stream for ${file.name}")
-            return inStream.use { stream ->
-                val maxBytes = 1 * 1024 * 1024
-                val bytes = stream.readBytes()
-                if (bytes.size > maxBytes) {
-                    val truncated = bytes.copyOf(maxBytes)
-                    String(truncated, charset) + "\n\n... [File too large, showing first 1MB]"
-                } else {
-                    String(bytes, charset)
-                }
-            }
+            val (bytes, truncated) = inStream.use { readStreamCapped(it) }
+            return decodePlainTextBytes(bytes, truncated, charset)
         }
 
         val isRoot = (file is za.kilowatch.ultimatefilemanager.storage.RootFile ||
@@ -1448,25 +1543,12 @@ class TextViewerActivity : AppCompatActivity() {
         if (isRoot) {
             val inStream = za.kilowatch.ultimatefilemanager.storage.RootShellWrapper.openInputStream(file.absolutePath)
                 ?: throw java.io.FileNotFoundException("Cannot open root stream for ${file.name}")
-            return inStream.use { stream ->
-                val maxBytes = 1 * 1024 * 1024
-                val bytes = stream.readBytes()
-                if (bytes.size > maxBytes) {
-                    val truncated = bytes.copyOf(maxBytes)
-                    String(truncated, charset) + "\n\n... [File too large, showing first 1MB]"
-                } else {
-                    String(bytes, charset)
-                }
-            }
+            val (bytes, truncated) = inStream.use { readStreamCapped(it) }
+            return decodePlainTextBytes(bytes, truncated, charset)
         }
 
-        val maxBytes = 1 * 1024 * 1024L
-        if (file.length() > maxBytes) {
-            val bytes = ByteArray(maxBytes.toInt())
-            FileInputStream(file).use { it.read(bytes) }
-            return String(bytes, charset) + "\n\n... [File too large, showing first 1MB]"
-        }
-        return file.readText(charset)
+        val (bytes, truncated) = FileInputStream(file).use { readStreamCapped(it) }
+        return decodePlainTextBytes(bytes, truncated, charset)
     }
 
     private fun stageSafFileIfNeeded(file: File): Pair<File, File?> {

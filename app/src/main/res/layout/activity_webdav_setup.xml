@@ -145,7 +145,7 @@
                 android:id="@+id/toggleGroupWebDav2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
+                android:layout_marginBottom="16dp"
                 app:singleSelection="true"
                 app:selectionRequired="false">
 
@@ -191,6 +191,35 @@
 
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
+            <!-- Popular cloud & NAS quick presets (populated in WebDavSetupActivity) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/webdav_presets_domestic_label"
+                android:textColor="@color/mobile_text_secondary"
+                android:textSize="12sp"
+                android:layout_marginBottom="8dp"
+                android:layout_marginStart="2dp" />
+
+            <LinearLayout
+                android:id="@+id/layoutDomesticWebDavPresets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvWebDavPresetTip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_reindex_option_card"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="10dp"
+                android:textColor="@color/mobile_text_secondary"
+                android:textSize="12sp"
+                android:lineSpacingExtra="2dp"
+                android:visibility="gone" />
 
             <!-- Display name -->
             <com.google.android.material.textfield.TextInputLayout

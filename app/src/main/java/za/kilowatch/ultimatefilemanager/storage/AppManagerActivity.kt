@@ -293,7 +293,7 @@ class AppManagerActivity : AppCompatActivity() {
                         installedDate = pkg.firstInstallTime,
                         icon = icon,
                         sourceDir = appInfo.sourceDir ?: "",
-                        splitSourceDirs = appInfo.splitSourceDirs?.toList() ?: emptyList(),
+                        splitSourceDirs = (appInfo.splitSourceDirs ?: appInfo.splitPublicSourceDirs)?.toList() ?: emptyList(),
                         hasObb = hasObb,
                         versionName = pkgVerName,
                         versionCode = pkgVerCode
@@ -452,11 +452,34 @@ class AppManagerActivity : AppCompatActivity() {
     }
 
     /**
-     * Auto-detects whether to produce an APK or XAPK and copies/zips
-     * the result to the public Downloads/UFM-Extracted/ folder (user-accessible).
+     * Auto-detects whether an app is a single APK or split bundle. For split bundles (or apps with OBB),
+     * lets the user export as standard `.apks` or `.xapk` into Downloads/UFM-Extracted/.
      */
     private fun extractApp(app: AppItem) {
-        val useXapk = app.splitSourceDirs.isNotEmpty() || app.hasObb
+        val isSplitOrObb = app.splitSourceDirs.isNotEmpty() || app.hasObb
+        if (isSplitOrObb && !isFinishing && !isDestroyed) {
+            val options = arrayOf(
+                getString(R.string.extract_split_format_apks),
+                getString(R.string.extract_split_format_xapk)
+            )
+            val defaultIdx = if (app.hasObb) 1 else 0
+            MaterialAlertDialogBuilder(this, R.style.UFM_Dialog)
+                .setTitle(R.string.extract_split_format_title)
+                .setSingleChoiceItems(options, defaultIdx) { dialog, which ->
+                    dialog.dismiss()
+                    val formatExt = if (which == 0) "apks" else "xapk"
+                    performExtractApp(app, formatExt)
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+            return
+        }
+        performExtractApp(app, "apk")
+    }
+
+    private fun performExtractApp(app: AppItem, ext: String) {
+        val isBundle = ext == "xapk" || ext == "apks"
+        val isXapk = ext == "xapk"
         showPremiumSnackbar(getString(R.string.extracting_appname, app.name))
 
         Thread {
@@ -467,7 +490,6 @@ class AppManagerActivity : AppCompatActivity() {
                 )
                 outDir.mkdirs()
 
-                val ext = if (useXapk) "xapk" else "apk"
                 val enhancedEnabled = ApkExtractPreferenceManager.isEnabled(this)
                 val baseName = if (enhancedEnabled) {
                     ApkMetadataExtractor.generateUniqueFilename(outDir, app.name, app.packageName, ext)
@@ -476,7 +498,7 @@ class AppManagerActivity : AppCompatActivity() {
                 }
 
                 val outputFile = File(outDir, "$baseName.$ext")
-                if (!useXapk) {
+                if (!isBundle) {
                     val src = File(app.sourceDir)
                     FileInputStream(src).use { i -> FileOutputStream(outputFile).use { o -> i.copyTo(o) } }
                 } else {
@@ -490,32 +512,36 @@ class AppManagerActivity : AppCompatActivity() {
                             }
                         }
 
-                        try {
-                            val obbDir = File(
-                                Environment.getExternalStorageDirectory(),
-                                "Android/obb/${app.packageName}"
-                            )
-                            if (obbDir.exists()) {
-                                obbDir.listFiles()?.filter {
-                                    it.isFile && it.extension.equals("obb", ignoreCase = true)
-                                }?.forEach { obb ->
-                                    addToZip(zip, obb, "obb/${obb.name}")
+                        if (isXapk) {
+                            try {
+                                val obbDir = File(
+                                    Environment.getExternalStorageDirectory(),
+                                    "Android/obb/${app.packageName}"
+                                )
+                                if (obbDir.exists()) {
+                                    obbDir.listFiles()?.filter {
+                                        it.isFile && it.extension.equals("obb", ignoreCase = true)
+                                    }?.forEach { obb ->
+                                        addToZip(zip, obb, "obb/${obb.name}")
+                                    }
                                 }
-                            }
-                        } catch (_: Exception) { }
+                            } catch (_: Exception) { }
 
-                        val pm = packageManager
-                        val pkgInfo = runCatching {
-                            pm.getPackageInfo(app.packageName, 0)
-                        }.getOrNull()
-                        val versionName = pkgInfo?.versionName ?: "1.0"
-                        val manifest = """
-                            {"xapk_version":2,"package_name":"${app.packageName}",
-                            "name":"${app.name}","version_name":"$versionName"}
-                        """.trimIndent()
-                        zip.putNextEntry(ZipEntry("manifest.json"))
-                        zip.write(manifest.toByteArray())
-                        zip.closeEntry()
+                            val pm = packageManager
+                            val pkgInfo = runCatching {
+                                pm.getPackageInfo(app.packageName, 0)
+                            }.getOrNull()
+                            val versionName = pkgInfo?.versionName ?: "1.0"
+                            val manifestJson = org.json.JSONObject().apply {
+                                put("xapk_version", 2)
+                                put("package_name", app.packageName)
+                                put("name", app.name)
+                                put("version_name", versionName)
+                            }.toString()
+                            zip.putNextEntry(ZipEntry("manifest.json"))
+                            zip.write(manifestJson.toByteArray(Charsets.UTF_8))
+                            zip.closeEntry()
+                        }
                     }
                 }
 
@@ -534,7 +560,7 @@ class AppManagerActivity : AppCompatActivity() {
 
                 runOnUiThread {
                     if (!isFinishing && !isDestroyed) {
-                        showExtractionSuccessDialog(outputFile.name, useXapk)
+                        showExtractionSuccessDialog(outputFile.name, ext.uppercase())
                     }
                 }
             } catch (e: Exception) {
@@ -551,8 +577,7 @@ class AppManagerActivity : AppCompatActivity() {
      * Shows a premium success dialog explaining where the file was saved
      * and that an 'APK / XAPK Extracts' tile will appear on the home screen.
      */
-    private fun showExtractionSuccessDialog(fileName: String, wasXapk: Boolean) {
-        val formatLabel = if (wasXapk) "XAPK" else "APK"
+    private fun showExtractionSuccessDialog(fileName: String, formatLabel: String) {
         if (!DeviceUtils.isTvDevice(this)) {
             val dialogView = layoutInflater.inflate((if (za.kilowatch.ultimatefilemanager.util.DeviceUtils.isTvDevice(this)) R.layout.dialog_app_extract_success_tv else R.layout.dialog_app_extract_success), null)
             val tvTitle = dialogView.findViewById<TextView>(R.id.tvExtractSuccessTitle)

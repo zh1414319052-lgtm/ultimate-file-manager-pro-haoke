@@ -63,6 +63,8 @@ class ZipViewerActivity : AppCompatActivity() {
     private lateinit var txtTitle: TextView
     private lateinit var txtBreadcrumb: TextView
     private lateinit var btnExtractAll: MaterialButton
+    private var btnZipEncoding: TextView? = null
+    private var selectedZipCharsetOverride: java.nio.charset.Charset? = null
     private lateinit var layoutEmpty: View
     private var fabArchiveTools: ExtendedFloatingActionButton? = null
     private var fabPaste: ExtendedFloatingActionButton? = null
@@ -151,6 +153,8 @@ class ZipViewerActivity : AppCompatActivity() {
         txtTitle = findViewById(R.id.txtTitle)
         txtBreadcrumb = findViewById(R.id.txtBreadcrumb)
         btnExtractAll = findViewById(R.id.btnExtractAll)
+        btnZipEncoding = findViewById(R.id.btnZipEncoding)
+        btnZipEncoding?.setOnClickListener { showZipEncodingPicker() }
         layoutEmpty = findViewById(R.id.layoutEmpty)
         fabArchiveTools = findViewById(R.id.fabArchiveTools)
         fabPaste = findViewById(R.id.fabPaste)
@@ -302,6 +306,35 @@ class ZipViewerActivity : AppCompatActivity() {
 
     private var tempStagedFile: File? = null
 
+    private fun showZipEncodingPicker() {
+        val helper = za.kilowatch.ultimatefilemanager.util.CharsetDetectorHelper
+        val options = helper.ZIP_OPTIONS
+        val labels = Array(options.size + 1) { idx ->
+            if (idx == 0) getString(R.string.zip_encoding_auto_hint) else options[idx - 1].displayLabel
+        }
+        val checkedIdx = selectedZipCharsetOverride?.let { sel ->
+            val found = options.indexOfFirst { it.charset.name().equals(sel.name(), ignoreCase = true) }
+            if (found >= 0) found + 1 else 0
+        } ?: 0
+
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this, R.style.UFM_Dialog)
+            .setTitle(R.string.zip_encoding_title)
+            .setSingleChoiceItems(labels, checkedIdx) { dialog, which ->
+                dialog.dismiss()
+                val chosen = if (which == 0) null else options[which - 1].charset
+                selectedZipCharsetOverride = chosen
+                val target = sourceFile ?: originalArchiveFile ?: return@setSingleChoiceItems
+                ArchiveManager.setZipCharsetOverride(target, chosen)
+                originalArchiveFile?.let { ArchiveManager.setZipCharsetOverride(it, chosen) }
+                currentPath = ""
+                loadZip(target)
+                val label = chosen?.let { helper.shortLabel(it) } ?: getString(R.string.encoding_auto)
+                showSnackbar(getString(R.string.encoding_switched, label))
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
     private fun loadZip(file: File) {
         progressBar.visibility = View.VISIBLE
 
@@ -321,13 +354,19 @@ class ZipViewerActivity : AppCompatActivity() {
                     file
                 }
                 sourceFile = targetFile
+                selectedZipCharsetOverride?.let { ArchiveManager.setZipCharsetOverride(targetFile, it) }
                 var zf: ZipFile? = null
                 var ccEntries: List<ArchiveManager.ArchiveEntryInfo>? = null
 
                 try {
+                    val resolvedCharset = ArchiveManager.resolveZipCharset(targetFile)
                     val candidateZf = ZipFile(targetFile)
+                    candidateZf.charset = resolvedCharset
                     if (archivePassword != null) {
                         candidateZf.setPassword(archivePassword?.toCharArray())
+                    }
+                    withContext(Dispatchers.Main) {
+                        btnZipEncoding?.text = za.kilowatch.ultimatefilemanager.util.CharsetDetectorHelper.shortLabel(resolvedCharset)
                     }
                     val isEncrypted = candidateZf.isEncrypted || candidateZf.fileHeaders.any { it.isEncrypted }
                     
@@ -1480,7 +1519,12 @@ class ZipViewerActivity : AppCompatActivity() {
         super.onDestroy()
         try { zipFile?.close() } catch (_: Exception) { }
         ArchivePreviewCache.purgeSession()
-        tempStagedFile?.delete()
+        sourceFile?.let { ArchiveManager.setZipCharsetOverride(it, null) }
+        originalArchiveFile?.let { ArchiveManager.setZipCharsetOverride(it, null) }
+        tempStagedFile?.let {
+            ArchiveManager.setZipCharsetOverride(it, null)
+            it.delete()
+        }
     }
 
     private fun showSnackbar(message: String) {

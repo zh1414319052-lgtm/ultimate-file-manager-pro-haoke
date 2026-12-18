@@ -586,7 +586,12 @@ class FolderDuplicateFinderActivity : AppCompatActivity() {
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
     }
 
-    private fun showDeleteCompletionDialog(deletedCount: Int, savedBytes: Long, failedCount: Int) {
+    private fun showDeleteCompletionDialog(
+        deletedCount: Int,
+        savedBytes: Long,
+        failedCount: Int,
+        trashedIds: List<Long> = emptyList()
+    ) {
         if (deletedCount == 0 && failedCount == 0) return
         val layoutRes = if (isTv) R.layout.dialog_duplicate_completion_tv else R.layout.dialog_duplicate_completion
         val dialogView = layoutInflater.inflate(layoutRes, null)
@@ -597,6 +602,7 @@ class FolderDuplicateFinderActivity : AppCompatActivity() {
         val txtTitle = dialogView.findViewById<TextView>(R.id.txtCompletionTitle)
         val txtMessage = dialogView.findViewById<TextView>(R.id.txtCompletionMessage)
         val txtFailure = dialogView.findViewById<TextView>(R.id.txtCompletionFailure)
+        val btnUndo = dialogView.findViewById<View>(R.id.btnCompletionUndo)
         val btnDone = dialogView.findViewById<View>(R.id.btnCompletionDone)
 
         val sizeFormatted = Formatter.formatFileSize(this, savedBytes)
@@ -608,6 +614,26 @@ class FolderDuplicateFinderActivity : AppCompatActivity() {
             txtFailure?.text = getString(R.string.analyzer_delete_completion_failed, failedCount)
         } else {
             txtFailure?.visibility = View.GONE
+        }
+
+        if (trashedIds.isNotEmpty() && btnUndo != null) {
+            btnUndo.visibility = View.VISIBLE
+            val idsCopy = trashedIds.toList()
+            var undoTriggered = false
+            btnUndo.setOnClickListener {
+                if (undoTriggered) return@setOnClickListener
+                undoTriggered = true
+                dialog.dismiss()
+                za.kilowatch.ultimatefilemanager.recycle.DeleteFlowDialogHelper.restoreTrashedIdsWithFeedback(
+                    activity = this@FolderDuplicateFinderActivity,
+                    anchorView = findViewById(R.id.main),
+                    trashedIds = idsCopy
+                ) {
+                    if (folderPath.isNotEmpty()) {
+                        viewModel.scanFolder(storageId, folderPath)
+                    }
+                }
+            }
         }
 
         btnDone?.setOnClickListener {
@@ -636,6 +662,7 @@ class FolderDuplicateFinderActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             val repo = UfmApplication.indexingRepository
+            val trashedIds = mutableListOf<Long>()
             val (deleted, failedCount, hasProtectedFailed) = withContext(Dispatchers.IO) {
                 val deleted = mutableSetOf<String>()
                 var failedCount = 0
@@ -648,9 +675,11 @@ class FolderDuplicateFinderActivity : AppCompatActivity() {
                         .resolveForLocalItem(this@FolderDuplicateFinderActivity, f)
                     val success = if (resolvedRule.shouldMoveToRecycleBin) {
                         val (storageId, storageType, _) = za.kilowatch.ultimatefilemanager.indexing.IndexingRepository.resolveStorageForPath(path)
-                        za.kilowatch.ultimatefilemanager.recycle.RecycleBinManager.moveToTrash(
+                        val trashedId = za.kilowatch.ultimatefilemanager.recycle.RecycleBinManager.moveToTrashReturningId(
                             this@FolderDuplicateFinderActivity, f, storageType, storageId, storageId
                         )
+                        if (trashedId != null) trashedIds.add(trashedId)
+                        trashedId != null
                     } else {
                         val isSaf = za.kilowatch.ultimatefilemanager.storage.SafTreeManager.isSafPath(path) ||
                                     za.kilowatch.ultimatefilemanager.storage.SafTreeManager.hasTreePermissionForPath(this@FolderDuplicateFinderActivity, path)
@@ -716,7 +745,7 @@ class FolderDuplicateFinderActivity : AppCompatActivity() {
                     updateControls()
                 }
 
-                showDeleteCompletionDialog(deleted.size, deletedBytes, failedCount)
+                showDeleteCompletionDialog(deleted.size, deletedBytes, failedCount, trashedIds)
             }
 
             updateDeleteButtonVisibility(adapter.checkedFiles.size)

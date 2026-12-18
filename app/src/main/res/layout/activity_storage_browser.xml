@@ -331,6 +331,20 @@
 
 
     <!-- ══════════════════════════════════════════════════
+         QUICK CATEGORY & RECEIVED-FOLDER HUB (mobile only)
+         ══════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutHomeQuickHub"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="12dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/cardTipJarProgress"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ══════════════════════════════════════════════════
          SECTION HEADING
          ══════════════════════════════════════════════════ -->
     <RelativeLayout
@@ -339,7 +353,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/margin_md"
         android:layout_marginTop="@dimen/margin_md"
-        app:layout_constraintTop_toBottomOf="@id/cardTipJarProgress"
+        app:layout_constraintTop_toBottomOf="@id/layoutHomeQuickHub"
         app:layout_constraintStart_toStartOf="parent">
 
         <LinearLayout

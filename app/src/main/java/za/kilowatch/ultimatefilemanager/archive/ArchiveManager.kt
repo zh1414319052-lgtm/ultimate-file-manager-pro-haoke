@@ -13,7 +13,10 @@ import org.apache.commons.compress.archivers.sevenz.SevenZMethod
 import org.apache.commons.compress.archivers.sevenz.SevenZOutputFile
 
 import za.kilowatch.ultimatefilemanager.R
+import za.kilowatch.ultimatefilemanager.util.CharsetDetectorHelper
 import za.kilowatch.ultimatefilemanager.util.TransferConflictHelper
+import java.nio.charset.Charset
+import java.util.concurrent.ConcurrentHashMap
 import com.github.junrar.Archive
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
@@ -153,9 +156,41 @@ object ArchiveManager {
         return list
     }
 
+    private val zipCharsetOverrides = ConcurrentHashMap<String, Charset>()
+
+    private fun zipOverrideKey(file: File): String =
+        runCatching { file.canonicalPath }.getOrDefault(file.absolutePath)
+
+    fun setZipCharsetOverride(archiveFile: File, charset: Charset?) {
+        val key = zipOverrideKey(archiveFile)
+        if (charset == null) {
+            zipCharsetOverrides.remove(key)
+        } else {
+            zipCharsetOverrides[key] = charset
+        }
+    }
+
+    fun resolveZipCharset(archiveFile: File): Charset {
+        val override = zipCharsetOverrides[zipOverrideKey(archiveFile)]
+        return CharsetDetectorHelper.resolveZipFilenameCharset(archiveFile, override)
+    }
+
+    private fun openZip4j(archiveFile: File): ZipFile {
+        return ZipFile(archiveFile).apply {
+            charset = resolveZipCharset(archiveFile)
+        }
+    }
+
+    private fun openCommonsZip(archiveFile: File): org.apache.commons.compress.archivers.zip.ZipFile {
+        return org.apache.commons.compress.archivers.zip.ZipFile.builder()
+            .setFile(archiveFile)
+            .setCharset(resolveZipCharset(archiveFile))
+            .get()
+    }
+
     private fun getZipEntries(archiveFile: File, password: String?): List<ArchiveEntryInfo> {
         try {
-            val zipFile = ZipFile(archiveFile)
+            val zipFile = openZip4j(archiveFile)
             if (zipFile.isEncrypted && password != null) {
                 zipFile.setPassword(password.toCharArray())
             }
@@ -170,7 +205,7 @@ object ArchiveManager {
         } catch (e: Exception) {
             Log.d(TAG, "Zip4j failed to read entries (${e.message}), falling back to Commons Compress")
             val list = mutableListOf<ArchiveEntryInfo>()
-            org.apache.commons.compress.archivers.zip.ZipFile.builder().setFile(archiveFile).get().use { ccZip ->
+            openCommonsZip(archiveFile).use { ccZip ->
                 val entries = ccZip.entries
                 while (entries.hasMoreElements()) {
                     val entry = entries.nextElement()
@@ -1036,7 +1071,7 @@ object ArchiveManager {
         onConflict: (suspend (file: File, isFolder: Boolean, destSizeBytes: Long, applyToAllRef: BooleanArray) -> TransferConflictHelper.ConflictAction)? = null
     ) {
         try {
-            val zipFile = ZipFile(archiveFile)
+            val zipFile = openZip4j(archiveFile)
             if (zipFile.isEncrypted && password != null) {
                 zipFile.setPassword(password.toCharArray())
             }
@@ -1151,7 +1186,7 @@ object ArchiveManager {
         var applyToAllAction: TransferConflictHelper.ConflictAction? = null
         val startTime = System.currentTimeMillis()
 
-        org.apache.commons.compress.archivers.zip.ZipFile.builder().setFile(archiveFile).get().use { ccZip ->
+        openCommonsZip(archiveFile).use { ccZip ->
             val entries = ccZip.entries.toList()
             val totalFiles = entries.size
             val totalBytes = entries.sumOf { if (it.size >= 0) it.size else 0L }
@@ -1471,7 +1506,7 @@ object ArchiveManager {
             }
 
             try {
-                val zipFile = ZipFile(effectiveArchive)
+                val zipFile = openZip4j(effectiveArchive)
                 if (zipFile.isEncrypted && password != null) {
                     zipFile.setPassword(password.toCharArray())
                 }
@@ -1510,7 +1545,7 @@ object ArchiveManager {
                 }
             } catch (e: Exception) {
                 Log.d(TAG, "Zip4j entry extraction failed (${e.message}), attempting Commons Compress fallback")
-                org.apache.commons.compress.archivers.zip.ZipFile.builder().setFile(effectiveArchive).get().use { ccZip ->
+                openCommonsZip(effectiveArchive).use { ccZip ->
                     effectiveDest.mkdirs()
                     val canonicalDest = effectiveDest.canonicalPath
                     val entries = ccZip.entries.toList().filter {
@@ -1582,7 +1617,7 @@ object ArchiveManager {
         password: String? = null
     ): Result<Unit> = withContext(Dispatchers.IO) {
         try {
-            val zipFile = ZipFile(archiveFile)
+            val zipFile = openZip4j(archiveFile)
             if (zipFile.isEncrypted && password != null) {
                 zipFile.setPassword(password.toCharArray())
             }
@@ -1596,7 +1631,7 @@ object ArchiveManager {
         } catch (e: Exception) {
             try {
                 val tempArchive = File(archiveFile.parentFile ?: File("."), "temp_del_${System.currentTimeMillis()}_${archiveFile.name}")
-                org.apache.commons.compress.archivers.zip.ZipFile.builder().setFile(archiveFile).get().use { ccZip ->
+                openCommonsZip(archiveFile).use { ccZip ->
                     org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream(tempArchive.outputStream().buffered()).use { zout ->
                         val entries = ccZip.entries
                         while (entries.hasMoreElements()) {
@@ -2202,7 +2237,7 @@ object ArchiveManager {
         onProgress: (current: Int, total: Int, fileName: String) -> Unit
     ): Result<Int> {
         return try {
-            val zipFile = ZipFile(archiveFile)
+            val zipFile = openZip4j(archiveFile)
             if ((zipFile.isEncrypted || !password.isNullOrEmpty()) && password != null) {
                 zipFile.setPassword(password.toCharArray())
             }
@@ -2285,7 +2320,7 @@ object ArchiveManager {
         val startTime = System.currentTimeMillis()
         var count = 0
 
-        org.apache.commons.compress.archivers.zip.ZipFile.builder().setFile(archiveFile).get().use { ccZip ->
+        openCommonsZip(archiveFile).use { ccZip ->
             org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream(tempArchive.outputStream().buffered()).use { zout ->
                 val existingEntries = ccZip.entries
                 while (existingEntries.hasMoreElements()) {

@@ -279,6 +279,7 @@ class TwinWindowActivity : AppCompatActivity() {
             applyGuidelineRatioImmediate(savedRatio)
             setupDividerResize(isVerticalSplit)
         }
+        findViewById<View?>(R.id.btnCompareFolders)?.setOnClickListener { openFolderCompareDialog() }
 
         val root = findViewById<View>(android.R.id.content)
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
@@ -293,6 +294,7 @@ class TwinWindowActivity : AppCompatActivity() {
             val pane2 = findViewById<View>(p2Id)
             val divider = findViewById<View>(R.id.divider)
             val dividerHandle = findViewById<View>(R.id.dividerHandle)
+            val btnCompare = findViewById<View>(R.id.btnCompareFolders)
 
             if (imeVisible && pane1 != null && pane2 != null && divider != null) {
                 val focus = currentFocus
@@ -301,11 +303,13 @@ class TwinWindowActivity : AppCompatActivity() {
                         pane1.visibility = View.GONE
                         divider.visibility = View.GONE
                         dividerHandle?.visibility = View.GONE
+                        btnCompare?.visibility = View.GONE
                         pane2.visibility = View.VISIBLE
                     } else if (isViewInPane(focus, pane1)) {
                         pane2.visibility = View.GONE
                         divider.visibility = View.GONE
                         dividerHandle?.visibility = View.GONE
+                        btnCompare?.visibility = View.GONE
                         pane1.visibility = View.VISIBLE
                     }
                 }
@@ -314,6 +318,7 @@ class TwinWindowActivity : AppCompatActivity() {
                 pane2.visibility = View.VISIBLE
                 divider.visibility = View.VISIBLE
                 dividerHandle?.visibility = View.VISIBLE
+                btnCompare?.visibility = View.VISIBLE
             }
             
             insets
@@ -831,12 +836,14 @@ class TwinWindowActivity : AppCompatActivity() {
         val targetPercent = if (paneIndex == 1) 1f else 0f
         findViewById<View>(R.id.dividerHandle)?.visibility = View.GONE
         findViewById<View>(R.id.divider)?.visibility = View.GONE
+        findViewById<View>(R.id.btnCompareFolders)?.visibility = View.GONE
         animateGuideline(targetPercent)
     }
 
     private fun collapsePanes() {
         findViewById<View>(R.id.divider)?.visibility = View.VISIBLE
         findViewById<View>(R.id.dividerHandle)?.visibility = View.VISIBLE
+        findViewById<View>(R.id.btnCompareFolders)?.visibility = View.VISIBLE
         val target = if (!DeviceUtils.isTvDevice(this)) {
             za.kilowatch.ultimatefilemanager.settings.TwinWindowPreferenceManager.getSplitRatio(this, isVerticalSplitMode)
         } else {
@@ -2628,6 +2635,34 @@ class TwinWindowActivity : AppCompatActivity() {
 
     private fun getPane2(): Fragment? {
         return supportFragmentManager.findFragmentById(R.id.pane2) ?: pane2
+    }
+
+    private fun openFolderCompareDialog() {
+        val f1 = getPane1() as? FileBrowserFragment
+        val f2 = getPane2() as? FileBrowserFragment
+        val dirA = f1?.let { runCatching { it.getCurrentDir() }.getOrNull() }
+        val dirB = f2?.let { runCatching { it.getCurrentDir() }.getOrNull() }
+        if (dirA == null || dirB == null || dirA is SafFile || dirB is SafFile || !dirA.exists() || !dirB.exists() || !dirA.isDirectory || !dirB.isDirectory) {
+            showPremiumSnackbar(getString(R.string.twin_compare_local_only))
+            return
+        }
+        val pathA = runCatching { dirA.canonicalPath }.getOrDefault(dirA.absolutePath)
+        val pathB = runCatching { dirB.canonicalPath }.getOrDefault(dirB.absolutePath)
+        if (pathA == pathB) {
+            showPremiumSnackbar(getString(R.string.twin_compare_same_dir))
+            return
+        }
+        TwinFolderCompareDialog.show(
+            activity = this,
+            scope = lifecycleScope,
+            dirA = dirA,
+            dirB = dirB,
+            onSynced = {
+                refreshFragment(f1)
+                refreshFragment(f2)
+            },
+            onFeedback = { msg -> showPremiumSnackbar(msg) }
+        )
     }
 
     private fun switchActivePane() {

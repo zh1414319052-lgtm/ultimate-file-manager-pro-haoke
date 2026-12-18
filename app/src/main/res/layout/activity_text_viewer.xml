@@ -57,6 +57,28 @@
             android:ellipsize="middle"
             tools:text="document.txt" />
 
+        <!-- Encoding Switcher Pill (plain text only) -->
+        <TextView
+            android:id="@+id/btnEncoding"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:minWidth="46dp"
+            android:layout_marginStart="4dp"
+            android:paddingHorizontal="8dp"
+            android:gravity="center"
+            android:background="@drawable/bg_btn_icon_frosted"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:textColor="@color/mobile_text_primary"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-bold"
+            android:maxLines="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            android:contentDescription="@string/encoding_btn_cd"
+            tools:text="UTF-8"
+            tools:visibility="visible" />
+
         <!-- Convert to PDF Button -->
         <FrameLayout
             android:id="@+id/btnConvertToPdf"

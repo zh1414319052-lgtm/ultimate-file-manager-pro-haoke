@@ -65,4 +65,40 @@
             android:background="@drawable/bg_edge_menu_handle" />
     </FrameLayout>
 
+    <!-- Folder Comparison Pill docked on divider -->
+    <LinearLayout
+        android:id="@+id/btnCompareFolders"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_reindex_option_card"
+        android:elevation="5dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/twin_compare_cd"
+        app:layout_constraintTop_toTopOf="@id/splitGuideline"
+        app:layout_constraintBottom_toBottomOf="@id/splitGuideline"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@drawable/ic_sync"
+            app:tint="@color/mobile_icon_tint"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="@string/twin_compare_btn"
+            android:textColor="@color/mobile_text_primary"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1" />
+    </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

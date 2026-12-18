@@ -764,6 +764,20 @@ class IndexingRepository(
             .edit().putBoolean("$PREF_DECLINED$storageId", true).apply()
     }
 
+    /** Returns indexed files matching [filterType] (see [SortFilterSheet.FilterType.ordinal]), newest first. */
+    suspend fun getFilesByCategory(
+        storageId: String,
+        filterType: Int,
+        limit: Int = 5000
+    ): List<FileIndex> = dao.getFilesByCategory(
+        storageId = storageId,
+        filterType = filterType,
+        sortMode = 2,
+        sortOrder = 1,
+        limit = limit,
+        offset = 0
+    )
+
     fun cancelAllIndexing() = indexingService.cancelAllIndexing()
 
     // ============ SHAREDPREFS HELPERS ============

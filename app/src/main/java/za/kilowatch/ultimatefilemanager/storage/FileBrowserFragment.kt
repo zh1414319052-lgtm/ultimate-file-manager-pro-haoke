@@ -581,6 +581,8 @@ class FileBrowserFragment : Fragment() {
     }
 
     private var lastIndexIndicatorEnabled: Boolean? = null
+    private var lastShowFileExtensions: Boolean? = null
+    private var lastListMetadataSig: String? = null
     private var activeFolderWatchHandle: za.kilowatch.ultimatefilemanager.indexing.IndexDirectoryChangeWatcher.ActiveWatchHandle? = null
     private var indexChangesJob: kotlinx.coroutines.Job? = null
     private var indexRefreshDebounceJob: kotlinx.coroutines.Job? = null
@@ -610,6 +612,15 @@ class FileBrowserFragment : Fragment() {
                     fileAdapter.notifyDataSetChanged()
                 }
                 lastIndexIndicatorEnabled = currentIndicatorEnabled
+                val currentShowExtensions = za.kilowatch.ultimatefilemanager.settings.ScrollingTextPreferenceManager.isShowFileExtensions(ctx)
+                val currentMetadataSig = za.kilowatch.ultimatefilemanager.settings.FileListMetadataPreferenceManager.signature(ctx)
+                if ((lastShowFileExtensions != null && lastShowFileExtensions != currentShowExtensions) ||
+                    (lastListMetadataSig != null && lastListMetadataSig != currentMetadataSig)
+                ) {
+                    fileAdapter.notifyDataSetChanged()
+                }
+                lastShowFileExtensions = currentShowExtensions
+                lastListMetadataSig = currentMetadataSig
             }
         }
         applyLeftHandedFabSettings()

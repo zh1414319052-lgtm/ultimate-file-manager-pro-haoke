@@ -84,8 +84,8 @@ object PackageInstallerHelper {
         val extractDir = File(context.cacheDir, "xapk_temp/$jobId")
         extractDir.mkdirs()
 
-        val densityRegex = Regex("""split_config\.(ldpi|mdpi|tvdpi|hdpi|xhdpi|xxhdpi|xxxhdpi|anydpi|nodpi)\.apk""", RegexOption.IGNORE_CASE)
-        val abiRegex     = Regex("""split_config\.(arm64.v8a|armeabi.v7a|x86_64|x86)\.apk""",              RegexOption.IGNORE_CASE)
+        val densityRegex = Regex("""(?:^|/)(?:split_)?config\.(ldpi|mdpi|tvdpi|hdpi|xhdpi|xxhdpi|xxxhdpi|anydpi|nodpi)\.apk$""", RegexOption.IGNORE_CASE)
+        val abiRegex     = Regex("""(?:^|/)(?:split_)?config\.(arm64.v8a|armeabi.v7a|x86_64|x86)\.apk$""",              RegexOption.IGNORE_CASE)
 
         try {
             val apkFiles = mutableListOf<File>()
@@ -110,8 +110,9 @@ object PackageInstallerHelper {
                 }
                 val targetAbiPattern = targetAbi?.replace("-", ".")?.replace("_", ".")
 
-                apkEntries.forEach { entry ->
+                apkEntries.forEachIndexed { index, entry ->
                     val name = entry.name.substringAfterLast('/')
+                    if (name.isBlank()) return@forEachIndexed
                     
                     // Determine if this split should be included
                     val isDensitySplit = densityRegex.containsMatchIn(name)
@@ -126,14 +127,19 @@ object PackageInstallerHelper {
                         isAbiSplit -> true
                         else -> true  // base.apk, language splits, anydpi, unrecognised — always include
                     }
-                    if (!include) return@forEach
+                    if (!include) return@forEachIndexed
 
-                    val outFile = File(extractDir, name)
+                    var outFile = File(extractDir, name)
+                    if (outFile.exists()) {
+                        val base = name.removeSuffix(".apk")
+                        outFile = File(extractDir, "${base}_$index.apk")
+                    }
                     
                     // Zip Slip guard
                     if (!outFile.canonicalPath.startsWith(extractDir.canonicalPath + File.separator)) {
-                        return@forEach
+                        return@forEachIndexed
                     }
+                    outFile.parentFile?.mkdirs()
 
                     zip.getInputStream(entry).use { input ->
                         outFile.outputStream().use { input.copyTo(it) }

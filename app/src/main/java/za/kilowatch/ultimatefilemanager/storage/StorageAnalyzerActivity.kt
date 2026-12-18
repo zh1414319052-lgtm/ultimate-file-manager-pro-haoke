@@ -971,7 +971,12 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
     }
 
-    private fun showDeleteCompletionDialog(deletedCount: Int, savedBytes: Long, failedCount: Int) {
+    private fun showDeleteCompletionDialog(
+        deletedCount: Int,
+        savedBytes: Long,
+        failedCount: Int,
+        trashedIds: List<Long> = emptyList()
+    ) {
         if (deletedCount == 0 && failedCount == 0) return
         val layoutRes = if (isTv) R.layout.dialog_duplicate_completion_tv else R.layout.dialog_duplicate_completion
         val dialogView = layoutInflater.inflate(layoutRes, null)
@@ -982,6 +987,7 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
         val txtTitle = dialogView.findViewById<TextView>(R.id.txtCompletionTitle)
         val txtMessage = dialogView.findViewById<TextView>(R.id.txtCompletionMessage)
         val txtFailure = dialogView.findViewById<TextView>(R.id.txtCompletionFailure)
+        val btnUndo = dialogView.findViewById<View>(R.id.btnCompletionUndo)
         val btnDone = dialogView.findViewById<View>(R.id.btnCompletionDone)
 
         val sizeFormatted = Formatter.formatFileSize(this, savedBytes)
@@ -993,6 +999,26 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
             txtFailure?.text = getString(R.string.analyzer_delete_completion_failed, failedCount)
         } else {
             txtFailure?.visibility = View.GONE
+        }
+
+        if (trashedIds.isNotEmpty() && btnUndo != null) {
+            btnUndo.visibility = View.VISIBLE
+            val idsCopy = trashedIds.toList()
+            var undoTriggered = false
+            btnUndo.setOnClickListener {
+                if (undoTriggered) return@setOnClickListener
+                undoTriggered = true
+                dialog.dismiss()
+                za.kilowatch.ultimatefilemanager.recycle.DeleteFlowDialogHelper.restoreTrashedIdsWithFeedback(
+                    activity = this@StorageAnalyzerActivity,
+                    anchorView = findViewById(R.id.main),
+                    trashedIds = idsCopy
+                ) {
+                    selectedDrive?.let { drive ->
+                        viewModel.analyze(drive.storageId, drive.path, isIndexed = drive.isIndexed)
+                    }
+                }
+            }
         }
 
         btnDone?.setOnClickListener {
@@ -1021,6 +1047,7 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
         progressDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
         lifecycleScope.launch {
+            val trashedIds = mutableListOf<Long>()
             val (deleted, failedCount, hasProtectedFailed) = withContext(Dispatchers.IO) {
                 val deleted = mutableSetOf<String>()
                 var failedCount = 0
@@ -1034,9 +1061,11 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
                         .resolveForLocalItem(this@StorageAnalyzerActivity, f)
                     val success = if (resolvedRule.shouldMoveToRecycleBin) {
                         val (storageId, storageType, _) = za.kilowatch.ultimatefilemanager.indexing.IndexingRepository.resolveStorageForPath(path)
-                        za.kilowatch.ultimatefilemanager.recycle.RecycleBinManager.moveToTrash(
+                        val trashedId = za.kilowatch.ultimatefilemanager.recycle.RecycleBinManager.moveToTrashReturningId(
                             this@StorageAnalyzerActivity, f, storageType, storageId, storageId
                         )
+                        if (trashedId != null) trashedIds.add(trashedId)
+                        trashedId != null
                     } else if (isSaf) {
                         za.kilowatch.ultimatefilemanager.storage.SafTreeManager.delete(this@StorageAnalyzerActivity, path)
                     } else if (za.kilowatch.ultimatefilemanager.storage.ShizukuShellWrapper.canUseShizukuForPath(path)) {
@@ -1085,7 +1114,7 @@ class StorageAnalyzerActivity : AppCompatActivity(), DuplicateTabHost, LargeFile
             frag?.updateControls()
 
             if (deleted.isNotEmpty()) {
-                showDeleteCompletionDialog(deleted.size, deletedBytes, failedCount)
+                showDeleteCompletionDialog(deleted.size, deletedBytes, failedCount, trashedIds)
             }
 
             if (failedCount > 0 && deleted.isEmpty()) {

@@ -93,8 +93,8 @@ val dropboxAppSecret = localProperties.getProperty("DROPBOX_APP_SECRET")
     ?: "YOUR_SECRET_HERE"
 
 // ── Single source of truth — bump these on every release ────────────────────
-val appVersionCode = 330                 // Mobile versionCode; TV = this + 1
-val appVersionName = "2.3.3-haoke.1"     // Upstream-traceable Haoke version
+val appVersionCode = 332                 // Mobile versionCode; TV = this + 1
+val appVersionName = "2.3.3-haoke.2"     // Upstream-traceable Haoke version
 val isHaokeQa = (project.findProperty("haokeQa") as? String)?.equals("true", ignoreCase = true) == true
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -310,6 +310,9 @@ android {
             )
         }
         jniLibs {
+            // Compress native .so libraries inside the APK to reduce download size
+            // (trade-off: slightly larger extracted footprint on device & no uncompressed mmap).
+            useLegacyPackaging = true
             // libspake2.so (bundled by libadb-android) has no debug symbols to strip.
             // Opt it out of stripping to suppress the "Unable to strip" warning.
             keepDebugSymbols += setOf("**/libspake2.so")

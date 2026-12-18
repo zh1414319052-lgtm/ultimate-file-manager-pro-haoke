@@ -68,6 +68,25 @@
         android:visibility="gone"
         tools:text="2 files could not be deleted due to permissions." />
 
+    <!-- Optional Undo Button (shown only when items were moved to Recycle Bin) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCompletionUndo"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/duplicate_delete_undo"
+        android:textColor="@color/tv_button_text_selector"
+        android:textSize="14.5sp"
+        android:fontFamily="sans-serif-bold"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:visibility="gone"
+        android:background="@drawable/selector_tv_button"
+        app:backgroundTint="@null"
+        android:focusable="true"
+        app:cornerRadius="12dp"
+        tools:visibility="visible" />
+
     <!-- Done Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCompletionDone"

@@ -154,7 +154,7 @@ class WebDavSetupActivity : AppCompatActivity() {
         if (isTv) {
             setupTvButtons(edtUrl)
         } else {
-            setupMobileChips(edtUrl)
+            setupMobileChips(edtLabel, edtUrl)
         }
 
         btnConnect.setOnClickListener {
@@ -367,7 +367,24 @@ class WebDavSetupActivity : AppCompatActivity() {
      * Cross-group clearing ensures only one button across both rows is
      * ever highlighted at the same time.
      */
-    private fun setupMobileChips(edtUrl: TextInputEditText) {
+    private data class DomesticPreset(
+        val labelRes: Int,
+        val urlTemplate: String,
+        val tipRes: Int
+    )
+
+    private val domesticPresets = listOf(
+        DomesticPreset(R.string.webdav_preset_openlist, "http://<host>:5244/dav/", R.string.webdav_preset_tip_openlist),
+        DomesticPreset(R.string.webdav_preset_jianguoyun, "https://dav.jianguoyun.com/dav/", R.string.webdav_preset_tip_jianguoyun),
+        DomesticPreset(R.string.webdav_preset_123pan, "https://webdav.123pan.cn/webdav/", R.string.webdav_preset_tip_123pan),
+        DomesticPreset(R.string.webdav_preset_quark_baidu, "http://<host>:5244/dav/", R.string.webdav_preset_tip_quark_baidu),
+        DomesticPreset(R.string.webdav_preset_fnos, "http://<host>:5005/", R.string.webdav_preset_tip_fnos),
+        DomesticPreset(R.string.webdav_preset_synology, "http://<host>:5005/", R.string.webdav_preset_tip_synology),
+        DomesticPreset(R.string.webdav_preset_zspace, "http://<host>:5005/", R.string.webdav_preset_tip_zspace),
+        DomesticPreset(R.string.webdav_preset_ugreen, "http://<host>:5005/", R.string.webdav_preset_tip_ugreen)
+    )
+
+    private fun setupMobileChips(edtLabel: TextInputEditText, edtUrl: TextInputEditText) {
         val buttonTemplates = mapOf(
             R.id.hintChipNextcloud to URL_TEMPLATES["Nextcloud"]!!,
             R.id.hintChipOwncloud  to URL_TEMPLATES["ownCloud"]!!,
@@ -377,10 +394,19 @@ class WebDavSetupActivity : AppCompatActivity() {
 
         val group1 = findViewById<MaterialButtonToggleGroup>(R.id.toggleGroupWebDav1)
         val group2 = findViewById<MaterialButtonToggleGroup>(R.id.toggleGroupWebDav2)
+        val domesticContainer = findViewById<android.widget.LinearLayout>(R.id.layoutDomesticWebDavPresets)
+        val tvTip = findViewById<TextView>(R.id.tvWebDavPresetTip)
+        val domesticButtons = mutableListOf<MaterialButton>()
+
+        fun clearDomesticSelection() {
+            domesticButtons.forEach { it.isChecked = false }
+            tvTip?.visibility = View.GONE
+        }
 
         group1?.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (isChecked) {
                 group2?.clearChecked()  // deselect the other row
+                clearDomesticSelection()
                 val template = buttonTemplates[checkedId] ?: return@addOnButtonCheckedListener
                 edtUrl.setText(template)
                 edtUrl.setSelection(edtUrl.text?.length ?: 0)
@@ -389,9 +415,88 @@ class WebDavSetupActivity : AppCompatActivity() {
         group2?.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (isChecked) {
                 group1?.clearChecked()  // deselect the other row
+                clearDomesticSelection()
                 val template = buttonTemplates[checkedId] ?: return@addOnButtonCheckedListener
                 edtUrl.setText(template)
                 edtUrl.setSelection(edtUrl.text?.length ?: 0)
+            }
+        }
+
+        if (domesticContainer != null) {
+            domesticContainer.removeAllViews()
+            val density = resources.displayMetrics.density
+            val btnHeight = (40 * density).toInt()
+            val gap = (6 * density).toInt()
+            val halfGap = (4 * density).toInt()
+            val corner = (10 * density).toInt()
+            val bgTint = androidx.core.content.ContextCompat.getColorStateList(this, R.color.selector_protocol_bg)
+            val txtTint = androidx.core.content.ContextCompat.getColorStateList(this, R.color.selector_protocol_text)
+            val strokeTint = androidx.core.content.ContextCompat.getColorStateList(this, R.color.mobile_glass_stroke)
+            val knownPresetNames = domesticPresets.map { getString(it.labelRes) }.toSet()
+
+            domesticPresets.chunked(2).forEachIndexed { rowIdx, pair ->
+                val row = android.widget.LinearLayout(this).apply {
+                    orientation = android.widget.LinearLayout.HORIZONTAL
+                    layoutParams = android.widget.LinearLayout.LayoutParams(
+                        android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                        android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply {
+                        if (rowIdx < (domesticPresets.size + 1) / 2 - 1) bottomMargin = gap
+                    }
+                }
+                pair.forEachIndexed { colIdx, preset ->
+                    val labelText = getString(preset.labelRes)
+                    val btn = MaterialButton(
+                        android.view.ContextThemeWrapper(
+                            this,
+                            com.google.android.material.R.style.Widget_Material3Expressive_Button_OutlinedButton
+                        ),
+                        null,
+                        0
+                    ).apply {
+                        layoutParams = android.widget.LinearLayout.LayoutParams(0, btnHeight, 1f).apply {
+                            if (colIdx == 0) marginEnd = halfGap else marginStart = halfGap
+                        }
+                        text = labelText
+                        textSize = 12f
+                        maxLines = 1
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                        isAllCaps = false
+                        isCheckable = true
+                        isChecked = false
+                        insetTop = 0
+                        insetBottom = 0
+                        setPadding((8 * density).toInt(), 0, (8 * density).toInt(), 0)
+                        cornerRadius = corner
+                        backgroundTintList = bgTint
+                        setTextColor(txtTint)
+                        strokeColor = strokeTint
+                        strokeWidth = (1 * density).toInt().coerceAtLeast(1)
+                        setOnClickListener {
+                            group1?.clearChecked()
+                            group2?.clearChecked()
+                            domesticButtons.forEach { other -> other.isChecked = (other === this) }
+                            edtUrl.setText(preset.urlTemplate)
+                            edtUrl.setSelection(edtUrl.text?.length ?: 0)
+                            val currentLabel = edtLabel.text?.toString()?.trim().orEmpty()
+                            if (currentLabel.isEmpty() || currentLabel in knownPresetNames) {
+                                edtLabel.setText(labelText)
+                            }
+                            tvTip?.text = getString(preset.tipRes)
+                            tvTip?.visibility = View.VISIBLE
+                        }
+                    }
+                    domesticButtons.add(btn)
+                    row.addView(btn)
+                }
+                if (pair.size == 1) {
+                    row.addView(View(this).apply {
+                        layoutParams = android.widget.LinearLayout.LayoutParams(0, btnHeight, 1f).apply {
+                            marginStart = halfGap
+                        }
+                    })
+                }
+                domesticContainer.addView(row)
             }
         }
     }

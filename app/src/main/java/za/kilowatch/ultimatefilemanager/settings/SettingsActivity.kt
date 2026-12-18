@@ -3590,8 +3590,51 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<View>(R.id.rowGridTextPosition)?.setOnClickListener {
             showGridTextPositionDialog()
         }
+        findViewById<View>(R.id.rowListMetadata)?.setOnClickListener {
+            showListMetadataDialog()
+        }
 
         updateViewAppearanceUI()
+    }
+
+    private fun showListMetadataDialog() {
+        val labels = arrayOf(
+            getString(R.string.settings_list_meta_size),
+            getString(R.string.settings_list_meta_date),
+            getString(R.string.settings_list_meta_count),
+            getString(R.string.settings_list_meta_ext)
+        )
+        val checked = booleanArrayOf(
+            FileListMetadataPreferenceManager.isShowSize(this),
+            FileListMetadataPreferenceManager.isShowDate(this),
+            FileListMetadataPreferenceManager.isShowItemCount(this),
+            ScrollingTextPreferenceManager.isShowFileExtensions(this)
+        )
+
+        MaterialAlertDialogBuilder(this, R.style.UFM_Dialog)
+            .setTitle(R.string.settings_list_metadata_title)
+            .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                checked[which] = isChecked
+                when (which) {
+                    0 -> FileListMetadataPreferenceManager.setShowSize(this, isChecked)
+                    1 -> FileListMetadataPreferenceManager.setShowDate(this, isChecked)
+                    2 -> FileListMetadataPreferenceManager.setShowItemCount(this, isChecked)
+                    3 -> ScrollingTextPreferenceManager.setShowFileExtensions(this, isChecked)
+                }
+                updateListMetadataSubtitle()
+            }
+            .setPositiveButton(R.string.done, null)
+            .show()
+    }
+
+    private fun updateListMetadataSubtitle() {
+        val txt = findViewById<TextView>(R.id.txtListMetadataSubtitle) ?: return
+        val enabled = ArrayList<String>(4)
+        if (FileListMetadataPreferenceManager.isShowSize(this)) enabled.add(getString(R.string.settings_list_meta_size))
+        if (FileListMetadataPreferenceManager.isShowDate(this)) enabled.add(getString(R.string.settings_list_meta_date))
+        if (FileListMetadataPreferenceManager.isShowItemCount(this)) enabled.add(getString(R.string.settings_list_meta_count))
+        if (ScrollingTextPreferenceManager.isShowFileExtensions(this)) enabled.add(getString(R.string.settings_list_meta_ext))
+        txt.text = if (enabled.isEmpty()) getString(R.string.settings_list_meta_none) else enabled.joinToString(" · ")
     }
 
     private fun showGridTextPositionDialog() {
@@ -3636,6 +3679,7 @@ class SettingsActivity : AppCompatActivity() {
             ViewMode.GRID_LARGE -> "Grid: Large"
         }
         findViewById<TextView>(R.id.txtViewAppearanceSubtitle)?.text = "Active: $currentLabel"
+        updateListMetadataSubtitle()
 
         val checks = mapOf(
             ViewMode.LIST_SMALL to R.id.checkPresetListSmall,

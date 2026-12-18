@@ -422,35 +422,51 @@ object DeleteFlowDialogHelper {
             snackbar.setAction(R.string.action_undo) {
                 if (undoTriggered) return@setAction
                 undoTriggered = true
-                val appCtx = activity.applicationContext
-                UfmApplication.applicationScope.launch(Dispatchers.IO) {
-                    val restored = RecycleBinManager.restoreByIds(idsCopy)
-                    val failed = (idsCopy.size - restored).coerceAtLeast(0)
-                    withContext(Dispatchers.Main) {
-                        if (!activity.isFinishing && !activity.isDestroyed && targetView.isAttachedToWindow) {
-                            onRestored?.invoke()
-                            val resultMsg = when {
-                                restored <= 0 -> activity.getString(R.string.recycle_bin_restore_failed)
-                                failed == 0 -> activity.getString(R.string.recycle_bin_restored_count, restored)
-                                else -> activity.getString(R.string.recycle_bin_restored_partial, restored, idsCopy.size, failed)
-                            }
-                            com.google.android.material.snackbar.Snackbar.make(
-                                targetView, resultMsg, com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
-                            )
-                                .setBackgroundTint(activity.getColor(R.color.ufm_surface_variant))
-                                .setTextColor(activity.getColor(R.color.ufm_text_primary))
-                                .show()
-                        } else if (restored > 0) {
-                            android.widget.Toast.makeText(
-                                appCtx,
-                                appCtx.getString(R.string.recycle_bin_restored_count, restored),
-                                android.widget.Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    }
-                }
+                restoreTrashedIdsWithFeedback(activity, targetView, idsCopy, onRestored)
             }
         }
         snackbar.show()
+    }
+
+    /**
+     * Restores [trashedIds] from the Recycle Bin in [UfmApplication.applicationScope] so
+     * recovery completes even if the caller closes, then shows a Snackbar/Toast summary.
+     */
+    fun restoreTrashedIdsWithFeedback(
+        activity: android.app.Activity,
+        anchorView: View?,
+        trashedIds: List<Long>,
+        onRestored: (() -> Unit)? = null
+    ) {
+        if (trashedIds.isEmpty()) return
+        val idsCopy = trashedIds.toList()
+        val appCtx = activity.applicationContext
+        val targetView = anchorView ?: activity.findViewById(android.R.id.content)
+        UfmApplication.applicationScope.launch(Dispatchers.IO) {
+            val restored = RecycleBinManager.restoreByIds(idsCopy)
+            val failed = (idsCopy.size - restored).coerceAtLeast(0)
+            withContext(Dispatchers.Main) {
+                if (!activity.isFinishing && !activity.isDestroyed && targetView != null && targetView.isAttachedToWindow) {
+                    onRestored?.invoke()
+                    val resultMsg = when {
+                        restored <= 0 -> activity.getString(R.string.recycle_bin_restore_failed)
+                        failed == 0 -> activity.getString(R.string.recycle_bin_restored_count, restored)
+                        else -> activity.getString(R.string.recycle_bin_restored_partial, restored, idsCopy.size, failed)
+                    }
+                    com.google.android.material.snackbar.Snackbar.make(
+                        targetView, resultMsg, com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
+                    )
+                        .setBackgroundTint(activity.getColor(R.color.ufm_surface_variant))
+                        .setTextColor(activity.getColor(R.color.ufm_text_primary))
+                        .show()
+                } else if (restored > 0) {
+                    android.widget.Toast.makeText(
+                        appCtx,
+                        appCtx.getString(R.string.recycle_bin_restored_count, restored),
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
     }
 }

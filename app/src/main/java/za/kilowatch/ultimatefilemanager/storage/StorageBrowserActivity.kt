@@ -2033,6 +2033,12 @@ class StorageBrowserActivity : AppCompatActivity() {
         btnToggleGrid = findViewById(R.id.btnToggleGrid)
         btnToggleList = findViewById(R.id.btnToggleList)
 
+        HomeQuickHubHelper.bind(
+            activity = this,
+            container = findViewById(R.id.layoutHomeQuickHub),
+            visible = !isTv && !isAnyPickerMode && !isSearchFolderPicker && !isEditMode
+        )
+
         btnToggleGrid?.setOnClickListener {
             val currentMode = MainMenuViewModeManager.loadViewMode(this)
             if (currentMode != MainMenuViewModeManager.ViewMode.GRID) {
@@ -4349,6 +4355,7 @@ class StorageBrowserActivity : AppCompatActivity() {
         if (isEditMode) return
         isEditMode = true
         storageAdapter.isEditMode = true
+        findViewById<View?>(R.id.layoutHomeQuickHub)?.visibility = View.GONE
         updateHiddenBadge()
         
         if (isTv) {
@@ -4385,6 +4392,9 @@ class StorageBrowserActivity : AppCompatActivity() {
         if (!isEditMode) return
         isEditMode = false
         storageAdapter.isEditMode = false
+        if (!isTv && !isAnyPickerMode && !isSearchFolderPicker) {
+            findViewById<View?>(R.id.layoutHomeQuickHub)?.visibility = View.VISIBLE
+        }
         updateHiddenBadge()
         if (::recyclerStorage.isInitialized) {
             for (i in 0 until recyclerStorage.childCount) {

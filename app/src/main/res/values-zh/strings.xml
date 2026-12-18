@@ -6,15 +6,11 @@
     <string name="language_english">
 英语
 </string>
-    <string name="language_german">
-德语（德语）
-</string>
+    <string name="language_german">德语 (Deutsch)</string>
     <string name="language_japanese">
 日语（日本语）
 </string>
-    <string name="language_arabic">
-阿拉伯语（阿拉伯语）
-</string>
+    <string name="language_arabic">阿拉伯语 (العربية)</string>
     <string name="language_spanish">
 西班牙语 (Español)
 </string>
@@ -24,9 +20,7 @@
     <string name="language_hindi">
 印地语（हिन्दी）
 </string>
-    <string name="language_indonesian">
-印度尼西亚语（印度尼西亚语）
-</string>
+    <string name="language_indonesian">印度尼西亚语 (Bahasa Indonesia)</string>
     <string name="language_korean">
 韩语 (한국어)
 </string>
@@ -203,12 +197,10 @@
 欢迎使用Ultimate File Manager Pro
 </string>
     <string name="welcome_subtitle">
-轻松管理您的所有文件。\n
-请授予所需的权限才能开始。
+轻松管理您的所有文件。\n请授予所需的权限才能开始。
 </string>
     <string name="welcome_subtitle_tv">
-轻松管理您的所有文件。请授予\n
-所需的权限才能开始。
+轻松管理您的所有文件。请授予\n所需的权限才能开始。
 </string>
     <string name="btn_continue">
 继续
@@ -219,9 +211,7 @@
     <string name="btn_grant">
 授予
 </string>
-    <string name="btn_enable">
-使能够
-</string>
+    <string name="btn_enable">启用</string>
     <string name="btn_open_settings">
 打开设置
 </string>
@@ -493,15 +483,11 @@
     <string name="onboarding_appearance_system_desc">
 自动匹配您的设备浅色或深色主题。
 </string>
-    <string name="onboarding_appearance_light">
-光
-</string>
+    <string name="onboarding_appearance_light">浅色</string>
     <string name="onboarding_appearance_light_desc">
 清洁磨砂明亮表面，以确保白天可读性。
 </string>
-    <string name="onboarding_appearance_dark">
-黑暗的
-</string>
+    <string name="onboarding_appearance_dark">深色</string>
     <string name="onboarding_appearance_dark_desc">
 舒适的低眩光深色界面，适合日常使用。
 </string>
@@ -660,8 +646,7 @@ Ultimate_Backup_Archive_2026_Final_v2.tar.gz
 实时安全预览
 </string>
     <string name="onboarding_tv_hold_test_prompt">
-按住\n
-进行测试
+按住\n进行测试
 </string>
     <string name="onboarding_tv_hold_test_hint">
 按住方向键中心按钮进行测试
@@ -855,9 +840,7 @@ USB 驱动器
     <string name="settings_twin_window_startup_title">
 从双面板开始
 </string>
-    <string name="settings_twin_window_startup_subtitle_on">
-启用
-</string>
+    <string name="settings_twin_window_startup_subtitle_on">已启用</string>
     <string name="settings_twin_window_startup_subtitle_off">已禁用</string>
     <string name="settings_side_by_side_video_title">
 并排视频
@@ -1036,9 +1019,7 @@ VeryLongFileName_ProjectReport_2026_Final_v2.docx
     <string name="audio_conflict_message">
 另一个窗格中已正在播放视频。两者将同时播放音频。
 </string>
-    <string name="player_mute">
-沉默的
-</string>
+    <string name="player_mute">静音</string>
 
     <!-- Content Descriptions -->
     <string name="cd_app_icon">
@@ -1083,9 +1064,7 @@ Ultimate File Manager Pro图标
 收藏夹
 </string>
     <string name="manage_favorites_empty">
-您尚未添加任何收藏夹。\n
-\n
-长按文件或文件夹，然后点击星形图标将其添加到此处。
+您尚未添加任何收藏夹。\n\n长按文件或文件夹，然后点击星形图标将其添加到此处。
 </string>
     <string name="manage_favorites_empty_title">
 没有收藏夹
@@ -1126,8 +1105,7 @@ Ultimate File Manager Pro图标
 收藏夹
 </string>
     <string name="widget_bookmark_empty">
-尚无收藏夹。\n
-在应用中添加一些。
+尚无收藏夹。\n在应用中添加一些。
 </string>
     <string name="widget_bookmark_open_app">
 打开
@@ -1223,14 +1201,10 @@ DCIM
 家庭网络存储
 </string>
     <string name="network_connection_restored_first">
-连接失败\n
-\n
-请确保您的设备已连接到网络或电视已打开，然后重试。
+连接失败\n\n请确保您的设备已连接到网络或电视已打开，然后重试。
 </string>
     <string name="network_server_connection_failed">
-连接失败\n
-\n
-无法连接到服务器。请确认主机可访问且您的设备已连接到网络，然后重试。
+连接失败\n\n无法连接到服务器。请确认主机可访问且您的设备已连接到网络，然后重试。
 </string>
 
     <!-- Storage Browser Section -->
@@ -1259,9 +1233,7 @@ DCIM
     <string name="action_delete">
 删除
 </string>
-    <string name="action_done">
-完毕
-</string>
+    <string name="action_done">完成</string>
     <string name="selection_count">
 已选择 %1$d
 </string>
@@ -1280,19 +1252,13 @@ DCIM
 永久删除？
 </string>
     <string name="delete_message_mixed">
-您即将永久删除 %1$d 文件夹和 %2$d 文件。\n
-\n
-此操作无法撤消。
+您即将永久删除 %1$d 文件夹和 %2$d 文件。\n\n此操作无法撤销。
 </string>
     <string name="delete_message_folders">
-您即将永久删除 %1$d 文件夹及其所有内容。\n
-\n
-此操作无法撤消。
+您即将永久删除 %1$d 文件夹及其所有内容。\n\n此操作无法撤销。
 </string>
     <string name="delete_message_files">
-您即将永久删除 %1$d 个文件。\n
-\n
-此操作无法撤消。
+您即将永久删除 %1$d 个文件。\n\n此操作无法撤销。
 </string>
     <string name="delete_confirm">
 永久删除
@@ -1302,14 +1268,7 @@ DCIM
 </string>
     <string name="adb_required_title">需要 ADB</string>
     <string name="adb_required_to_take_screenshots">
-“必须在电视上启用 USB 调试才能捕获屏幕截图。\n
-\n
-要启用：\n
-1. 在电视上打开“设置”\n
-2. 转至“设备首选项”>“开发人员选项”\n
-3. 启用“USB 调试”\n
-\n
-如果没有看到“开发人员选项”，请转至“关于”，然后先点击“内部版本号”7 次。”
+“必须在电视上启用 USB 调试才能捕获屏幕截图。\n\n要启用：\n1. 在电视上打开“设置”\n2. 转至“设备首选项”>“开发人员选项”\n3. 启用“USB 调试”\n\n如果没有看到“开发人员选项”，请转至“关于”，然后先点击“内部版本号”7 次。”
 </string>
     <string name="adb_enable_desc">
 必须在电视上启用 USB 调试才能捕获屏幕截图。
@@ -1461,11 +1420,7 @@ HTTPS 网络服务器
 自定义 CA 证书
 </string>
     <string name="remote_ca_info_message">
-默认情况下，远程管理使用自动生成的自签名证书。您的浏览器将显示安全警告，因为它无法验证此证书。\n
-\n
-如果您有自己的受信任 CA 证书（例如，来自您的组织或自托管 CA），您可以在此处导入它。这消除了浏览器警告，并允许您自己的可信 CA 验证连接。\n
-\n
-支持的格式：.p12 / .pfx (PKCS12) 或 .pem / .crt + .key（PEM + 私钥对）。
+默认情况下，远程管理使用自动生成的自签名证书。您的浏览器将显示安全警告，因为它无法验证此证书。\n\n如果您有自己的受信任 CA 证书（例如，来自您的组织或自托管 CA），您可以在此处导入它。这消除了浏览器警告，并允许您自己的可信 CA 验证连接。\n\n支持的格式：.p12 / .pfx (PKCS12) 或 .pem / .crt + .key（PEM + 私钥对）。
 </string>
     <string name="remote_ca_info_browse">
 浏览证书
@@ -1494,9 +1449,7 @@ HTTPS 网络服务器
     <string name="remote_cert_remove_msg">
 这将删除自定义证书，并且服务器将恢复为自动生成的 CA。
 </string>
-    <string name="remote_cert_remove">
-消除
-</string>
+    <string name="remote_cert_remove">移除</string>
     <string name="remote_cert_pick_key">
 选择私钥
 </string>
@@ -1518,11 +1471,7 @@ VPN 活跃
 远程管理器不可用
 </string>
     <string name="vpn_warning_message">
-VPN 处于活动状态时，远程管理器无法工作。 VPN 会阻止检测您的本地网络 IP 地址。\n
-\n
-如果您使用本地 DNS 拦截器或广告拦截器（如 AdGuard）而不是真正的 VPN，您可以忽略此警告并继续。\n
-\n
-否则，请断开您的 VPN 并重试。
+VPN 处于活动状态时，远程管理器无法工作。 VPN 会阻止检测您的本地网络 IP 地址。\n\n如果您使用本地 DNS 拦截器或广告拦截器（如 AdGuard）而不是真正的 VPN，您可以忽略此警告并继续。\n\n否则，请断开您的 VPN 并重试。
 </string>
     <string name="vpn_warning_close">
 关闭
@@ -1537,14 +1486,7 @@ VPN 处于活动状态时，远程管理器无法工作。 VPN 会阻止检测�
 检测到公司政策
 </string>
     <string name="policy_blocked_message">
-“您的设备或组织似乎对此存储提供商的访问受到限制。\n
-\n
-常见原因包括：\n
-• Intune/MDM 策略\n
-• 条件访问规则\n
-• 网络级阻止\n
-\n
-请联系您的 IT 管理员以允许“Ultimate File Manager Pro”进行云存储访问。”
+“您的设备或组织似乎对此存储提供商的访问受到限制。\n\n常见原因包括：\n• Intune/MDM 策略\n• 条件访问规则\n• 网络级阻止\n\n请联系您的 IT 管理员以允许“Ultimate File Manager Pro”进行云存储访问。”
 </string>
     <string name="policy_blocked_details">
 技术细节
@@ -1610,9 +1552,7 @@ VPN 处于活动状态时，远程管理器无法工作。 VPN 会阻止检测�
 日期
 </string>
     <!-- Filter dialog labels -->
-    <string name="search_filter_apply">
-申请
-</string>
+    <string name="search_filter_apply">应用</string>
     <string name="search_filter_size_title">
 按文件大小过滤
 </string>
@@ -1979,14 +1919,10 @@ PIN 码不正确
 重要提示 — 请记住您的 PIN 码
 </string>
     <string name="vault_pin_warning_message">
-保存 PIN 码后，系统会向您显示一个恢复代码 — 请将其保存在安全的地方（例如记录下来或存放在密码管理器中）。此代码不会再次显示。\n
-\n
-如果您忘记了 PIN 码，恢复代码是找回访问权限的唯一方式。如果两者都丢失，您的保管库数据将永久无法访问。
+保存 PIN 码后，系统会向您显示一个恢复代码 — 请将其保存在安全的地方（例如记录下来或存放在密码管理器中）。此代码不会再次显示。\n\n如果您忘记了 PIN 码，恢复代码是找回访问权限的唯一方式。如果两者都丢失，您的保管库数据将永久无法访问。
 </string>
     <string name="vault_pin_warning_message_change">
-您的 PIN 码即将更新。您现有的恢复代码依然有效 — 请确保您仍保留着它。\n
-\n
-如果您同时丢失 PIN 码和恢复代码，您的保管库数据将永久无法访问。
+您的 PIN 码即将更新。您现有的恢复代码依然有效 — 请确保您仍保留着它。\n\n如果您同时丢失 PIN 码和恢复代码，您的保管库数据将永久无法访问。
 </string>
     <string name="vault_pin_warning_confirm">
 我已了解，保存 PIN 码
@@ -2055,7 +1991,7 @@ XXXXXXXXXXXXXXX
 解密
 </string>
     <string name="vault_open">
-打开金库
+打开保险库
 </string>
     <string name="vault_encryption_failed">
 无法加密项目
@@ -2082,7 +2018,7 @@ XXXXXXXXXXXXXXX
 从保管库中删除？
 </string>
     <string name="vault_delete_message">
-这些加密文件将被永久删除且无法撤消。
+这些加密文件将被永久删除且无法撤销。
 </string>
     <string name="vault_delete_confirm">
 永久删除
@@ -2094,15 +2030,11 @@ XXXXXXXXXXXXXXX
     <string name="theme_section_mode">
 主题模式
 </string>
-    <string name="theme_light">
-光
-</string>
+    <string name="theme_light">浅色</string>
     <string name="theme_light_desc">
 界面干净明亮
 </string>
-    <string name="theme_dark">
-黑暗的
-</string>
+    <string name="theme_dark">深色</string>
     <string name="theme_dark_desc">
 舒适的低光深色主题
 </string>
@@ -2675,11 +2607,7 @@ FTP、SFTP 和 SMB 多线程设置
 条款和条件、隐私政策和许可
 </string>
     <string name="no_browser_installed_dialog_message">
-此设备上未安装浏览器。\n
-\n
-请在另一台设备上访问此 URL:\n
-\n
-%1$s
+此设备上未安装浏览器。\n\n请在另一台设备上访问此 URL:\n\n%1$s
 </string>
 
     <!-- Sort & Filter -->
@@ -3075,19 +3003,7 @@ UFM幻灯片放映
 模式标记帮助
 </string>
     <string name="batch_rename_help_message">
-模式标记：\n
-• # / ### - 连续数字（1 或 001）\n
-• $N / $name - 不带扩展名的原始名称（例如 photo）\n
-• $F / $fullname - 带扩展名的完整原始文件名（例如 photo.jpg）\n
-• $Y - 年份（例如 2026）\n
-• $M — 月（例如 08）\n
-• $D — 日（例如 06）\n
-• $U / $upper — 将名称转换为大写（例如 PHOTO.JPG）\n
-• $L / $lower — 将名称转换为小写（例如 photo.jpg）\n
-• $E / $ext - 自定义扩展名切换（例如 csv）\n
-\n
-替换文本 → 为：\n
-查找原始文件名中的文本并替换或删除它。
+模式标记：\n• # / ### - 连续数字（1 或 001）\n• $N / $name - 不带扩展名的原始名称（例如 photo）\n• $F / $fullname - 带扩展名的完整原始文件名（例如 photo.jpg）\n• $Y - 年份（例如 2026）\n• $M — 月（例如 08）\n• $D — 日（例如 06）\n• $U / $upper — 将名称转换为大写（例如 PHOTO.JPG）\n• $L / $lower — 将名称转换为小写（例如 photo.jpg）\n• $E / $ext - 自定义扩展名切换（例如 csv）\n\n替换文本 → 为：\n查找原始文件名中的文本并替换或删除它。
 </string>
     <string name="batch_rename_padding_length_label">
 填充长度（最多 9）
@@ -3114,7 +3030,7 @@ UFM幻灯片放映
 确认重命名
 </string>
     <string name="batch_rename_confirm_body">
-%1$d 文件夹和 %2$d 文件将被重命名。此操作无法撤消。
+%1$d 文件夹和 %2$d 文件将被重命名。此操作无法撤销。
 </string>
     <string name="batch_rename_confirm_accept">
 重命名
@@ -3289,9 +3205,7 @@ UFM幻灯片放映
 将文件夹加密到保管库
 </string>
     <string name="vault_folder_encrypt_warning">
-文件夹 - %1$s - 将被加密，并且原始文件将被永久删除。\n
-\n
-此操作无法撤消。
+文件夹 - %1$s - 将被加密，并且原始文件将被永久删除。\n\n此操作无法撤销。
 </string>
     <string name="vault_folder_encrypt_confirm">
 加密并移除
@@ -3405,14 +3319,10 @@ UFM幻灯片放映
 喜欢Ultimate File Manager Pro吗？
 </string>
     <string name="rate_us_screen_body">
-您的反馈有助于我们改进并直接支持应用的开发。\n
-\n
-您能花点时间在 Google Play 上留下评论吗？
+您的反馈有助于我们改进并直接支持应用的开发。\n\n您能花点时间在 Google Play 上留下评论吗？
 </string>
     <string name="rate_us_screen_body_amazon">
-您的反馈有助于我们改进并直接支持应用程序的开发。\n
-\n
-您能花点时间在 Amazon Appstore 上留下评论吗？
+您的反馈有助于我们改进并直接支持应用程序的开发。\n\n您能花点时间在 Amazon Appstore 上留下评论吗？
 </string>
     <!-- Amazon Store rating strings -->
     <string name="rating_unavailable_amazon_msg">
@@ -3442,11 +3352,7 @@ UFM幻灯片放映
 使用 UFM 作为文件源
 </string>
     <string name="saf_info_body">
-UFM 在此设备上注册为文件提供程序。\n
-\n
-任何使用 Android 文件选择器的应用（例如媒体播放器、Dajisho 等启动器或云备份工具）现在都可以通过 UFM 浏览您的存储。\n
-\n
-在 Android TV 上，只需启动应用中的文件选择器，然后从可用来源列表中选择“Ultimate File Manager Pro”即可。
+UFM 在此设备上注册为文件提供程序。\n\n任何使用 Android 文件选择器的应用（例如媒体播放器、Dajisho 等启动器或云备份工具）现在都可以通过 UFM 浏览您的存储。\n\n在 Android TV 上，只需启动应用中的文件选择器，然后从可用来源列表中选择“Ultimate File Manager Pro”即可。
 </string>
     <string name="saf_info_how_title">
 如何使用
@@ -3463,9 +3369,7 @@ UFM 在此设备上注册为文件提供程序。\n
     <string name="saf_info_status_active">
 ✓ Provider Active — UFM 在所有文件选择器中均可用
 </string>
-    <string name="saf_info_close">
-后退
-</string>
+    <string name="saf_info_close">返回</string>
 
     <string name="refresh">
 刷新
@@ -3521,8 +3425,7 @@ SMB、FTP 等
 未配置网络共享
 </string>
     <string name="network_empty_body">
-点击 + 按钮添加 SMB 或 FTP 共享。\n
-配置的共享将显示在任何应用的文件选择器中。
+点击 + 按钮添加 SMB 或 FTP 共享。\n配置的共享将显示在任何应用的文件选择器中。
 </string>
     <string name="network_edit_title_add">
 添加分享
@@ -3596,9 +3499,7 @@ SSH密钥认证
     <string name="network_btn_test">
 测试连接
 </string>
-    <string name="network_btn_save">
-节省
-</string>
+    <string name="network_btn_save">保存</string>
     <string name="network_testing">
 测试连接...
 </string>
@@ -3617,9 +3518,7 @@ SSH密钥认证
     <string name="network_delete_confirm_body">
 从列表中删除“%1$s”吗？这也将从文件选择器中删除它。
 </string>
-    <string name="network_delete_confirm_yes">
-消除
-</string>
+    <string name="network_delete_confirm_yes">移除</string>
     <!-- TV share item action dialog options -->
     <string name="network_action_browse">
 📂 浏览分享
@@ -3896,11 +3795,7 @@ Amazon 购买错误：%1$s
 徽章已锁定
 </string>
     <string name="badge_locked_dialog_msg">
-此自定义里程碑图标需要 %1$d 点解锁。\n
-\n
-您目前有 %2$d 点（还需要 %3$d 点）。\n
-\n
-提示罐中的每个 $1 均可获得 10 点（$10 = 100 点，$25 = 250 点）。支持以上开发即可解锁此图标！
+此自定义里程碑图标需要 %1$d 点解锁。\n\n您目前有 %2$d 点（还需要 %3$d 点）。\n\n赞助罐中的每个 $1 均可获得 10 点（$10 = 100 点，$25 = 250 点）。支持以上开发即可解锁此图标！
 </string>
     <string name="badge_locked_dialog_btn">
 解锁燃料
@@ -3908,9 +3803,7 @@ Amazon 购买错误：%1$s
     <string name="badge_btn_active">
 积极的
 </string>
-    <string name="badge_btn_apply">
-申请
-</string>
+    <string name="badge_btn_apply">应用</string>
     <string name="badge_btn_locked">
 锁定
 </string>
@@ -3921,9 +3814,7 @@ Amazon 购买错误：%1$s
 将里程碑徽章设置为主屏幕图标
 </string>
     <string name="badge_apply_dialog_notice">
-应用自定义图标需要关闭 Ultimate 文件管理器，以便您的启动器可以注册新图标。\n
-\n
-点击“应用并关闭”以更新您的图标，或点击“取消”以保留当前图标。
+应用自定义图标需要关闭 Ultimate 文件管理器，以便您的启动器可以注册新图标。\n\n点击“应用并关闭”以更新您的图标，或点击“取消”以保留当前图标。
 </string>
     <string name="badge_apply_dialog_btn_apply">
 申请并关闭
@@ -3935,9 +3826,7 @@ Amazon 购买错误：%1$s
 恢复原来的终极文件管理器图标
 </string>
     <string name="badge_default_dialog_notice">
-恢复默认图标需要关闭 Ultimate File Manager，以便您的启动器可以注册更改。\n
-\n
-点击“恢复并关闭”继续，或点击“取消”保留当前图标。
+恢复默认图标需要关闭 Ultimate File Manager，以便您的启动器可以注册更改。\n\n点击“恢复并关闭”继续，或点击“取消”保留当前图标。
 </string>
     <string name="badge_default_dialog_btn_restore">
 恢复并关闭
@@ -4020,11 +3909,7 @@ Amazon 购买错误：%1$s
 请选择支持的图像文件（PNG、JPG、WebP、GIF、BMP、HEIC）。
 </string>
     <string name="custom_icon_locked_msg">
-自定义应用图标需要 10 点（提示罐中的 $1）解锁。\n
-\n
-您当前拥有 %1$d 点（还需要 %2$d 点）。\n
-\n
-支持上述开发以解锁您自己的自定义主屏幕图标！
+自定义应用图标需要 10 点（赞助罐中的 $1）解锁。\n\n您当前拥有 %1$d 点（还需要 %2$d 点）。\n\n支持上述开发以解锁您自己的自定义主屏幕图标！
 </string>
 
     <string name="tile_hidden_with_name">
@@ -4067,9 +3952,7 @@ Amazon 购买错误：%1$s
     <string name="conflict_handling">
 冲突处理
 </string>
-    <string name="manual">
-手动的
-</string>
+    <string name="manual">手动</string>
     <string name="select_destination">
 选择目的地
 </string>
@@ -4241,28 +4124,10 @@ MB
 ⚠️破坏性操作
 </string>
     <string name="sync_deletions_warning_upload">
-⚠️ 破坏性操作\n
-\n
-启用“同步删除”后：\n
-• 您从源删除的文件将在下次同步时从目标中永久删除\n
-• 只有以前通过此配置文件上传的文件会受到影响\n
-• 手动放置在目标中的文件是安全的（不被跟踪）\n
-\n
-如果您不想删除，请切换到双向同步。\n
-\n
-是否要继续？
+⚠️ 破坏性操作\n\n启用“同步删除”后：\n• 您从源删除的文件将在下次同步时从目标中永久删除\n• 只有以前通过此配置文件上传的文件会受到影响\n• 手动放置在目标中的文件是安全的（不被跟踪）\n\n如果您不想删除，请切换到双向同步。\n\n是否要继续？
 </string>
     <string name="sync_deletions_warning_download">
-⚠️ 破坏性操作\n
-\n
-启用“同步删除”后：\n
-• 从目标删除的文件将在下次同步时从您的手机中永久删除\n
-• 只有以前通过此配置文件下载的文件会受到影响\n
-• 您手机上的其他文件是安全的（不会被跟踪）\n
-\n
-如果您不想删除，请切换到双向同步。\n
-\n
-是否要继续？
+⚠️ 破坏性操作\n\n启用“同步删除”后：\n• 从目标删除的文件将在下次同步时从您的手机中永久删除\n• 只有以前通过此配置文件下载的文件会受到影响\n• 您手机上的其他文件是安全的（不会被跟踪）\n\n如果您不想删除，请切换到双向同步。\n\n是否要继续？
 </string>
     <string name="download_subfolders">
 包括子文件夹
@@ -4435,9 +4300,7 @@ NFS 端口 2049 可达
     <string name="nfs_version">
 NFS版本
 </string>
-    <string name="nfs_version_auto">
-汽车
-</string>
+    <string name="nfs_version_auto">自动</string>
     <string name="nfs_version_3">
 NFSv3
 </string>
@@ -4689,9 +4552,7 @@ NFSv4
     <string name="tile_copy_confirm_subtitle">
 将应用以下外观：
 </string>
-    <string name="tile_copy_confirm_apply">
-申请
-</string>
+    <string name="tile_copy_confirm_apply">应用</string>
     <string name="tile_copy_confirm_cancel">
 取消
 </string>
@@ -4737,9 +4598,7 @@ NFSv4
     <string name="tile_color_button_select">
 选择图块
 </string>
-    <string name="tile_color_done">
-完毕
-</string>
+    <string name="tile_color_done">完成</string>
     <string name="tile_color_cancel">
 取消
 </string>
@@ -4884,18 +4743,14 @@ UFM 颜色代码
     <string name="storage_indexer_btn_continue">
 继续
 </string>
-    <string name="storage_indexer_btn_exit">
-出口
-</string>
+    <string name="storage_indexer_btn_exit">退出</string>
     <string name="storage_indexer_reminder_title">
 索引已禁用
 </string>
     <string name="storage_indexer_reminder_message">
 您可以随时通过转至“设置”->“存储索引器”启用此驱动器的索引。
 </string>
-    <string name="btn_ok">
-好的
-</string>
+    <string name="btn_ok">确定</string>
 
     <!-- Compression & Archives -->
     <string name="action_compress">
@@ -4913,14 +4768,12 @@ UFM 颜色代码
     <string name="extract_error">
 提取失败：%1$s
 </string>
-    <string name="icon_toolbar_extract">
-在这里提取
-</string>
+    <string name="icon_toolbar_extract">解压到此处</string>
     <string name="compress_title">
 压缩选择
 </string>
     <string name="compress_format">
-存档格式
+压缩包格式
 </string>
     <string name="compress_password_protect">
 密码保护
@@ -4947,10 +4800,10 @@ UFM 颜色代码
 压缩
 </string>
     <string name="compress_filename_label">
-存档文件名
+压缩包文件名
 </string>
     <string name="compress_filename_hint">
-输入存档名称
+输入压缩包名称
 </string>
     <string name="compress_filename_empty">
 文件名不能为空
@@ -4959,7 +4812,7 @@ UFM 颜色代码
 正在压缩...
 </string>
     <string name="compress_success">
-存档已创建：%1$s
+压缩包已创建：%1$s
 </string>
     <string name="compress_error">
 压缩失败：%1$s
@@ -5040,9 +4893,7 @@ UFM 颜色代码
     <string name="archive_invalid_password">
 密码错误
 </string>
-    <string name="archive_extract_all">
-全部提取
-</string>
+    <string name="archive_extract_all">全部解压</string>
     <string name="archive_extracting">
 正在提取...
 </string>
@@ -5061,35 +4912,33 @@ UFM 颜色代码
     <string name="extract_set_location">
 设置提取位置
 </string>
-    <string name="action_copy_out">
-提取到...
-</string>
+    <string name="action_copy_out">解压到…</string>
     <string name="action_move_out">
-移出存档
+移出压缩包
 </string>
     <string name="action_delete_from_archive">
-从存档中删除
+从压缩包中删除
 </string>
     <string name="confirm_delete_archive_entry_title">
-从存档中删除
+从压缩包中删除
 </string>
     <string name="confirm_delete_archive_entry_msg">
-您确定要从存档中删除“%1$s”吗？
+您确定要从压缩包中删除“%1$s”吗？
 </string>
     <string name="archive_move_success">
 已将“%1$s”移至%2$s
 </string>
     <string name="archive_delete_success">
-已从存档中删除“%1$s”
+已从压缩包中删除“%1$s”
 </string>
     <string name="archive_operation_failed">
-存档操作失败：%1$s
+压缩包操作失败：%1$s
 </string>
     <string name="moving_out">
-移出存档...
+移出压缩包...
 </string>
     <string name="deleting_from_archive">
-正在从存档中删除...
+正在从压缩包中删除...
 </string>
     <string name="archive_item_options">
 选项
@@ -5187,7 +5036,7 @@ UFM 颜色代码
 档案、媒体和实用程序
 </string>
     <string name="toolbar_desc_create_new">
-创建新文件、文件夹或存档
+创建新文件、文件夹或压缩包
 </string>
     <string name="toolbar_desc_copy">
 将所选项目复制到剪贴板
@@ -5238,10 +5087,10 @@ UFM 颜色代码
 从快速访问中取消固定项目
 </string>
     <string name="toolbar_desc_compress">
-创建 ZIP 或 7Z 存档
+创建 ZIP 或 7Z 压缩包
 </string>
     <string name="toolbar_desc_extract">
-解压当前文件夹中的存档
+解压当前文件夹中的压缩包
 </string>
     <string name="toolbar_desc_compress_image">
 优化图像文件大小
@@ -5324,9 +5173,7 @@ UFM 颜色代码
 增加超时时间
 </string>
 
-    <string name="save">
-节省
-</string>
+    <string name="save">保存</string>
 
     <!-- ADB Terminal -->
     <string name="adb_terminal_title">ADB 终端</string>
@@ -5470,8 +5317,7 @@ ADB Shell 就绪
 管理电视连接
 </string>
     <string name="no_devices_paired_yetntap_to">
-尚未配对任何设备。\n
-点按 + 可链接电视。
+尚未配对任何设备。\n点按 + 可链接电视。
 </string>
     <string name="link_tv">
 联视电视
@@ -5689,9 +5535,7 @@ UFM 电视服务器活跃
     <string name="vtt_percent_75">
 75% 进入视频
 </string>
-    <string name="done">
-完毕
-</string>
+    <string name="done">完成</string>
     <string name="select_a_storage_device_to">
 选择存储设备来浏览您的文件
 </string>
@@ -5762,7 +5606,7 @@ UFM 电视服务器活跃
 删除
 </string>
     <string name="save_profile">
-保存个人资料
+保存配置
 </string>
     <string name="folder_sync">
 文件夹同步
@@ -5786,7 +5630,7 @@ UFM 电视服务器活跃
 设定你自己的时间表
 </string>
     <string name="add_profile">
-添加个人资料
+添加配置
 </string>
     <string name="setup">
 设置
@@ -5800,21 +5644,15 @@ UFM 电视服务器活跃
     <string name="grant_all_required_permissions_to">
 授予所有必需的权限以继续
 </string>
-    <string name="extract_all">
-全部提取
-</string>
+    <string name="extract_all">全部解压</string>
     <string name="tap_a_tile_to_open">
 点击图块将其打开 · 点击恢复以显示在主屏幕上
 </string>
-    <string name="port">
-港口
-</string>
+    <string name="port">端口</string>
     <string name="use_pin">
 使用密码
 </string>
-    <string name="zip">
-拉链
-</string>
+    <string name="zip">ZIP</string>
     <string name="s_7z">
 7Z
 </string>
@@ -5896,9 +5734,7 @@ UFM 电视服务器活跃
     <string name="tv_edit_mode">
 电视编辑模式
 </string>
-    <string name="ok">
-好的
-</string>
+    <string name="ok">确定</string>
     <string name="short_press_to_hide_tile">
 短按隐藏图块
 </string>
@@ -6078,9 +5914,7 @@ UFM 电视服务器活跃
     <string name="descending">
 降序
 </string>
-    <string name="apply">
-申请
-</string>
+    <string name="apply">应用</string>
     <string name="sort_by_1">
 排序方式
 </string>
@@ -6106,7 +5940,7 @@ UFM 电视服务器活跃
 打开 Uri 失败
 </string>
     <string name="error_no_apk_in_archive">
-存档内未找到 APK 文件
+压缩包内未找到 APK 文件
 </string>
     <string name="error_no_splits_matched">
 过滤后没有匹配的 APK 拆分
@@ -6252,9 +6086,7 @@ XAPK 内未找到 APK 文件
     <string name="no_adb_devices_found_on">
 网络上未找到 ADB 设备
 </string>
-    <string name="back">
-后退
-</string>
+    <string name="back">返回</string>
     <string name="refresh_debloat_list">
 刷新膨胀列表
 </string>
@@ -6338,9 +6170,7 @@ XAPK 内未找到 APK 文件
     <string name="subtitles">
 字幕
 </string>
-    <string name="subtitles_off">
-离开
-</string>
+    <string name="subtitles_off">关闭</string>
     <string name="no_subtitles_available">
 没有可用字幕
 </string>
@@ -6481,9 +6311,7 @@ PDF页面
     <string name="record_screen_stop">
 停止录音
 </string>
-    <string name="record_screen_exit">
-出口
-</string>
+    <string name="record_screen_exit">退出</string>
     <string name="record_screen_saving">
 正在完成并保存录音...
 </string>
@@ -6530,12 +6358,7 @@ PDF页面
 无法连接电视遥控器
 </string>
     <string name="tv_remote_adb_required">
-必须在电视上启用 ADB（USB 调试）才能使用遥控器。\n
-\n
-要启用：\n
-1.打开电视上的“设置”\n
-2.转至设备首选项 › 开发人员选项\n
-3.启用“USB 调试”
+必须在电视上启用 ADB（USB 调试）才能使用遥控器。\n\n要启用：\n1.打开电视上的“设置”\n2.转至设备首选项 › 开发人员选项\n3.启用“USB 调试”
 </string>
     <string name="tv_remote_not_paired">
 此电视尚未与 ADB 配对。请先从主屏幕进行配对。
@@ -6557,9 +6380,7 @@ PDF页面
 保存…
 </string>
     <string name="extracted_str_2">✓</string>
-    <string name="extract_here">
-提取到这里？
-</string>
+    <string name="extract_here">解压到此处？</string>
     <string name="folder_not_supported">
 不支持文件夹
 </string>
@@ -6575,29 +6396,17 @@ PDF页面
     <string name="ufm_does_not_support_selecting">
 UFM 不支持通过系统选择器选择这些文件夹。
 </string>
-    <string name="extract_here_1">
-在这里提取
-</string>
+    <string name="extract_here_1">解压到此处</string>
     <string name="extract_contents_to_path">
-将内容提取到：\n
-\n
-%1$s
+将内容提取到：\n\n%1$s
 </string>
     <string name="use_folder_as_sync_source">
-使用以下文件夹作为同步源吗？\n
-\n
-%1$s\n
-\n
-</string>
+使用以下文件夹作为同步源吗？\n\n%1$s\n\n</string>
     <string name="confirm_destination_folder">
 确认目标文件夹
 </string>
     <string name="use_folder_as_sync_destination">
-使用以下文件夹作为同步目标吗？\n
-\n
-%1$s\n
-\n
-</string>
+使用以下文件夹作为同步目标吗？\n\n%1$s\n\n</string>
     <string name="processing">
 加工…
 </string>
@@ -6707,7 +6516,7 @@ UFM 不支持通过系统选择器选择这些文件夹。
 清空回收站？
 </string>
     <string name="recycle_bin_clear_confirm">
-%d 个文件将被永久删除。此操作无法撤消。
+%d 个文件将被永久删除。此操作无法撤销。
 </string>
     <string name="recycle_bin_cleared">
 %d 个文件永久删除
@@ -6726,7 +6535,7 @@ UFM 不支持通过系统选择器选择这些文件夹。
 永久删除？
 </string>
     <string name="recycle_bin_delete_perm_confirm">
-%d 个文件将被永久删除。此操作无法撤消。
+%d 个文件将被永久删除。此操作无法撤销。
 </string>
     <string name="recycle_bin_file_missing">
 文件不再存在于垃圾箱中
@@ -6861,9 +6670,7 @@ Ultimate File Manager Pro远程
     <string name="remote_btn_copy">
 复制
 </string>
-    <string name="remote_btn_cut">
-切
-</string>
+    <string name="remote_btn_cut">剪切</string>
     <string name="remote_btn_delete">
 删除
 </string>
@@ -6925,7 +6732,7 @@ ABI（架构）：
 设置保管库 PIN 码
 </string>
     <string name="remote_unlock_vault">
-解锁金库
+解锁保险库
 </string>
     <string name="remote_enter_vault_pin">
 输入您的保险库 PIN 码
@@ -6963,9 +6770,7 @@ ABI（架构）：
     <string name="remote_skipped">
 个文件已跳过
 </string>
-    <string name="remote_btn_done">
-完毕
-</string>
+    <string name="remote_btn_done">完成</string>
     <string name="remote_delete_title">
 删除项目？
 </string>
@@ -7039,13 +6844,13 @@ PIN 码无效
 无法将文件夹添加到保管库
 </string>
     <string name="remote_opening_vault_entry">
-打开金库条目
+打开保险库条目
 </string>
     <string name="remote_decrypting_files_mirror">
 正在解密文件到镜像位置...
 </string>
     <string name="remote_vault_entry_opened">
-金库入口已打开
+保险库入口已打开
 </string>
     <string name="remote_files_decrypted_success">
 文件解密成功
@@ -7057,13 +6862,13 @@ PIN 码无效
 无法打开保管库条目
 </string>
     <string name="remote_closing_vault_entry">
-关闭金库条目
+关闭保险库条目
 </string>
     <string name="remote_reencrypting_files_msg">
 重新加密文件...
 </string>
     <string name="remote_vault_entry_closed">
-金库入口已关闭
+保险库入口已关闭
 </string>
     <string name="remote_files_reencrypted_success">
 文件重新加密成功
@@ -7102,7 +6907,7 @@ PIN 码无效
 设置保管库
 </string>
     <string name="remote_unlock_vault_q">
-你想解锁金库吗？
+你想解锁保险库吗？
 </string>
     <string name="remote_enter_pin_to_add">
 输入您的 PIN 码以添加文件夹
@@ -7302,7 +7107,7 @@ PIN 码不正确 — 请重试
 已压缩的 %1$d / %2$d 文件
 </string>
     <string name="remote_msg_zip_wait">
-服务器正在创建 ZIP 存档，请稍候...
+服务器正在创建 ZIP 压缩包，请稍候...
 </string>
     <string name="remote_msg_starting_download">
 开始下载...
@@ -7374,7 +7179,7 @@ APK安装失败
 网络错误
 </string>
     <string name="remote_vault_operation">
-金库操作
+保险库操作
 </string>
     <string name="remote_processing">
 加工…
@@ -7455,7 +7260,7 @@ ABI（架构）：
 安装拆分 APK
 </string>
     <string name="remote_msg_vault_locked">
-金库已锁定
+保险库已锁定
 </string>
     <string name="remote_msg_vault_unlocked">
 保险库已解锁
@@ -7626,7 +7431,7 @@ ABI（架构）：
 选择要加密的文件（不是文件夹）
 </string>
     <string name="save_archive_to_displaypath">
-将存档保存到：%1$s
+将压缩包保存到：%1$s
 </string>
     <string name="use_the_following_path_as_the_sync_destination_displaypath">
 使用以下路径作为同步目标？ %1$s
@@ -8088,15 +7893,9 @@ XAPK 安装失败：%1$s
 使用以下文件夹作为同步源？ %1$s
 </string>
     <string name="use_following_path_as_sync_destination">
-使用以下路径作为同步目标吗？\n
-\n
-%1$s\n
-\n
-</string>
+使用以下路径作为同步目标吗？\n\n%1$s\n\n</string>
     <string name="save_archive_to_path">
-将存档保存到：\n
-\n
-%1$s
+将压缩包保存到：\n\n%1$s
 </string>
     <string name="files_in_this_folder_will_be_backed_up_to_your_network_share">
 此文件夹中的文件将备份到您的网络共享。
@@ -8183,7 +7982,7 @@ USB 驱动器 (%1$s)
 🔀 开启智能排序
 </string>
     <string name="opening_vault">
-🔐 打开金库
+🔐 打开保险库
 </string>
     <string name="opening_folder_sync">
 🔄 打开文件夹同步
@@ -8391,9 +8190,7 @@ USB 驱动器 (%1$s)
     <string name="smart_sort_undoing">
 正在取消排序...
 </string>
-    <string name="smart_sort_undone">
-排序撤消成功
-</string>
+    <string name="smart_sort_undone">已撤销排序</string>
     <string name="smart_sort_history">
 历史记录
 </string>
@@ -8422,11 +8219,7 @@ USB 驱动器 (%1$s)
 高风险文件夹
 </string>
     <string name="smart_sort_warning_message">
-对该文件夹进行排序可能会导致系统故障或应用异常。\n
-\n
-文件夹：%1$s\n
-\n
-确定要继续吗？
+对该文件夹进行排序可能会导致系统故障或应用异常。\n\n文件夹：%1$s\n\n确定要继续吗？
 </string>
 
     <!-- Smart Sort hints -->
@@ -8758,10 +8551,10 @@ APK / XAPK 提取物
 已暂停
 </string>
     <string name="sync_delete_profile_confirm_msg">
-您确定要删除“%1$s”吗？此操作无法撤消。
+您确定要删除“%1$s”吗？此操作无法撤销。
 </string>
     <string name="profile_deleted">
-个人资料已删除
+配置已删除
 </string>
     <string name="every_formatintervalprofileintervalminutes">
 每%1$s
@@ -8999,7 +8792,7 @@ UFM媒体播放器
 打开 7z 时出错：%1$s
 </string>
     <string name="error_not_enough_memory">
-内存不足，无法打开此存档
+内存不足，无法打开此压缩包
 </string>
     <string name="invalid_password">
 密码无效
@@ -9032,7 +8825,7 @@ UFM媒体播放器
 提取 Visio 内容时出错：%1$s
 </string>
     <string name="error_opening_archive_emessage">
-打开存档时出错：%1$s
+打开压缩包时出错：%1$s
 </string>
     <string name="size_compressed_ratio_saved">
 %1$s → %2$s（%3$d%% 已保存）
@@ -9092,9 +8885,7 @@ XAPK 安装状态：%1$s
     <string name="failed_to_enumerate_drive_emessage">
 无法枚举驱动器：%1$s
 </string>
-    <string name="duplicate">
-复制
-</string>
+    <string name="duplicate">创建副本</string>
     <string name="whatsapp">
 WhatsApp
 </string>
@@ -9300,7 +9091,7 @@ $bytesB
 应用程序图标
 </string>
     <string name="unsupported_archive_format_extension">
-不支持的存档格式：%1$s
+不支持的压缩包格式：%1$s
 </string>
     <string name="getstringrstringtipjarthanksespresso">
 ☕ 谢谢你的浓缩咖啡！
@@ -9409,11 +9200,7 @@ Dropbox
 Google 云端硬盘通知
 </string>
     <string name="gdrive_premium_message">
-由于 Google 安全政策，UFM Pro 只能访问在此应用程序中创建或打开的文件。要查看您的所有 Google 云端硬盘文件，请使用官方 Google 云端硬盘应用。\n
-\n
-https://developers.google.com/drive/api/guides/api-specific-auth#drive.file\n
-\n
-您想继续吗？
+由于 Google 安全政策，UFM Pro 只能访问在此应用程序中创建或打开的文件。要查看您的所有 Google 云端硬盘文件，请使用官方 Google 云端硬盘应用。\n\nhttps://developers.google.com/drive/api/guides/api-specific-auth#drive.file\n\n您想继续吗？
 </string>
     <string name="gdrive_scope_btn_cancel">
 取消
@@ -9425,52 +9212,19 @@ https://developers.google.com/drive/api/guides/api-specific-auth#drive.file\n
 Google 云端硬盘 — 权限不足
 </string>
     <string name="gdrive_scope_error_guide">
-UFM 已连接到您的 Google 云端硬盘帐户，但未获得查看您的文件的权限。\n
-\n
-要解决此问题：\n
-\n
-1.打开您的 Google 帐户权限页面：\n
-https://myaccount.google.com/permissions\n
-\n
-2.在“第三方应用和服务”下，找到“Ultimate File Manager”（或“UFM”）\n
-\n
-3.点击它并选择“删除访问”或“删除所有连接”\n
-\n
-4.返回 UFM 并再次点击 Google 云端硬盘连接\n
-\n
-5.当出现 Google 登录屏幕时，接受所有请求的权限\n
-\n
-6.您的云端硬盘文件现在应该可以正确加载
+UFM 已连接到您的 Google 云端硬盘帐户，但未获得查看您的文件的权限。\n\n要解决此问题：\n\n1.打开您的 Google 帐户权限页面：\nhttps://myaccount.google.com/permissions\n\n2.在“第三方应用和服务”下，找到“Ultimate File Manager”（或“UFM”）\n\n3.点击它并选择“删除访问”或“删除所有连接”\n\n4.返回 UFM 并再次点击 Google 云端硬盘连接\n\n5.当出现 Google 登录屏幕时，接受所有请求的权限\n\n6.您的云端硬盘文件现在应该可以正确加载
 </string>
     <string name="gdrive_401_error_title">
 Google 云端硬盘 — 无效凭据
 </string>
     <string name="gdrive_401_error_guide">
-UFM 无法通过您的 Google 云端硬盘帐户进行身份验证。连接令牌可能已过期或无效。\n
-\n
-要解决此问题：\n
-\n
-1.转至 UFM 的在线存储\n
-2.在列表中找到您的 Google 云端硬盘帐户\n
-3.点击它并选择“删除”或“注销”\n
-4.点击“添加存储”并再次选择 Google 云端硬盘\n
-5.完成登录过程并接受所有请求的权限\n
-6.您的云端硬盘文件现在应该可以正确加载
+UFM 无法通过您的 Google 云端硬盘帐户进行身份验证。连接令牌可能已过期或无效。\n\n要解决此问题：\n\n1.转至 UFM 的在线存储\n2.在列表中找到您的 Google 云端硬盘帐户\n3.点击它并选择“删除”或“注销”\n4.点击“添加存储”并再次选择 Google 云端硬盘\n5.完成登录过程并接受所有请求的权限\n6.您的云端硬盘文件现在应该可以正确加载
 </string>
     <string name="rclone_box_401_error_title">
 框 — 会话已过期
 </string>
     <string name="rclone_box_401_error_guide">
-您的 Box.com 会话已过期，无法自动续订。\n
-\n
-要解决此问题：\n
-\n
-1.转至 UFM 的在线存储\n
-2.在列表中找到您的 Box 帐户\n
-3.点击“删除”\n
-4.点击“添加存储”→ RClone → Box\n
-5.完成登录过程\n
-6.您的 Box 文件现在应该正确加载
+您的 Box.com 会话已过期，无法自动续订。\n\n要解决此问题：\n\n1.转至 UFM 的在线存储\n2.在列表中找到您的 Box 帐户\n3.点击“删除”\n4.点击“添加存储”→ RClone → Box\n5.完成登录过程\n6.您的 Box 文件现在应该正确加载
 </string>
     <string name="onedrive_device_code_subtitle">
 使用其他设备链接您的电视
@@ -9889,9 +9643,7 @@ DLNA 渲染器：%1$s
     <string name="dlna_allow">
 允许
 </string>
-    <string name="dlna_deny">
-否定
-</string>
+    <string name="dlna_deny">拒绝</string>
     <string name="dlna_security_warning">
 DLNA 未加密 — 仅在受信任的网络上使用
 </string>
@@ -9969,23 +9721,22 @@ DLNA 设置
 服务器配置文件
 </string>
     <string name="no_profiles_yet">
-尚未配置配置文件。\n
-点击 + 创建一个。
+尚未配置配置文件。\n点击 + 创建一个。
 </string>
     <string name="create_profile">
-创建个人资料
+创建配置
 </string>
     <string name="edit_profile">
-编辑个人资料
+编辑配置
 </string>
     <string name="delete_profile">
-删除个人资料
+删除配置
 </string>
     <string name="delete_profile_confirm">
-删除个人资料“%1$s”吗？此操作无法撤消。
+删除配置“%1$s”吗？此操作无法撤销。
 </string>
     <string name="profile_saved">
-个人资料已保存
+配置已保存
 </string>
     <string name="username">
 用户名
@@ -10033,9 +9784,7 @@ DLNA 设置
 使用此密钥文件
 </string>
     <string name="use_key_file_confirm">
-使用此文件作为授权 SSH 密钥吗？\n
-\n
-%1$s
+使用此文件作为授权 SSH 密钥吗？\n\n%1$s
 </string>
     <string name="auth_type_password">
 密码
@@ -10115,22 +9864,22 @@ USB 驱动器
 
     <!-- Supporter Loyalty Card -->
     <string name="tip_jar_progress_label">
-提示罐进度
+赞助罐进度
 </string>
     <string name="tip_jar_progress_title_format">
-提示罐进度 • %1$s
+赞助罐进度 • %1$s
 </string>
     <string name="tip_jar_desc_label">
 每条提示都有助于让 UFM Pro 免费向所有人开放。
 </string>
     <string name="tip_jar_offline_subtitle">
-连接到互联网以查看实时提示罐进度。
+连接到互联网以查看实时赞助罐进度。
 </string>
     <string name="settings_tip_jar_popup_title">
-提示罐进度弹出窗口
+赞助罐进度弹出窗口
 </string>
     <string name="settings_tip_jar_popup_subtitle_on">
-在主屏幕上显示提示罐进度
+在主屏幕上显示赞助罐进度
 </string>
     <string name="settings_tip_jar_popup_subtitle_off">
 提示 jar 进度隐藏在主屏幕上
@@ -10237,9 +9986,7 @@ MB
     <string name="nt_custom_unit_gb">
 国标
 </string>
-    <string name="nt_custom_save">
-节省
-</string>
+    <string name="nt_custom_save">保存</string>
     <string name="nt_custom_cancel">
 取消
 </string>
@@ -10554,9 +10301,7 @@ SHA-256 指纹
 正在等待电视...（点击上面的“连接到电视”）
 </string>
     
-    <string name="home">
-家
-</string>
+    <string name="home">主页</string>
     <string name="bt_remote_volume_on">
 音量：开
 </string>
@@ -10578,9 +10323,7 @@ SHA-256 指纹
     <string name="bt_remote_connect_now">
 立即连接
 </string>
-    <string name="bt_remote_back">
-后退
-</string>
+    <string name="bt_remote_back">返回</string>
     <string name="bt_remote_cancel">
 取消
 </string>
@@ -10764,9 +10507,7 @@ SHA-256 指纹
 没有为远程启用电视
 </string>
     <string name="remote_transport_no_wifi_tvs_message">
-要使用 WiFi 远程，请首先在“配对电视”屏幕中打开已配对的电视，然后启用“使用远程”选项。\n
-\n
-或者，如果电视上启用了 ADB（USB 调试），您也可以通过 IP 地址手动添加电视。
+要使用 WiFi 远程，请首先在“配对电视”屏幕中打开已配对的电视，然后启用“使用远程”选项。\n\n或者，如果电视上启用了 ADB（USB 调试），您也可以通过 IP 地址手动添加电视。
 </string>
     <string name="manual_entry_title">
 手动添加电视
@@ -10829,21 +10570,13 @@ WiFi 远程启用
 在电视上接受
 </string>
     <string name="use_remote_auth_message">
-要将 %1$s 用作遥控器，您需要接受电视上的 ADB 连接提示。\n
-\n
-请确保您的电视已打开，并在出现对话框时点按“允许”。如果您之前已接受，连接将自动成功。
+要将 %1$s 用作遥控器，您需要接受电视上的 ADB 连接提示。\n\n请确保您的电视已打开，并在出现对话框时点按“允许”。如果您之前已接受，连接将自动成功。
 </string>
     <string name="use_remote_failed_title">
 连接失败
 </string>
     <string name="use_remote_failed_message">
-无法通过 ADB 连接到电视。确保：\n
-\n
-• 电视上启用了 USB 调试\n
-• 电视位于同一 WiFi 网络\n
-• 您接受了电视上的 ADB 授权提示\n
-\n
-然后重试。
+无法通过 ADB 连接到电视。确保：\n\n• 电视上启用了 USB 调试\n• 电视位于同一 WiFi 网络\n• 您接受了电视上的 ADB 授权提示\n\n然后重试。
 </string>
     <string name="adb_remote_notification_channel_name">
 无线遥控
@@ -10961,16 +10694,12 @@ WiFi远程断开
     <string name="draw_color_swatch">
 绘制颜色 %1$d
 </string>
-    <string name="edit_tool_done">
-完毕
-</string>
+    <string name="edit_tool_done">完成</string>
     <string name="edit_tool_undo">撤销</string>
     <string name="edit_tool_cancel">
 取消
 </string>
-    <string name="edit_mode_exit">
-完毕
-</string>
+    <string name="edit_mode_exit">完成</string>
     <string name="edit_tool_discard_title">
 放弃更改？
 </string>
@@ -11008,9 +10737,7 @@ WiFi远程断开
     <string name="notepad_default_name">
 记事本.txt
 </string>
-    <string name="save_note">
-节省
-</string>
+    <string name="save_note">保存</string>
     <string name="words_count">
 %1$d 字
 </string>
@@ -11063,7 +10790,7 @@ TXT
 清除所有文字？
 </string>
     <string name="clear_text_confirm_message">
-这将删除编辑器中的所有文本。此操作无法撤消。
+这将删除编辑器中的所有文本。此操作无法撤销。
 </string>
     <string name="filename_empty_error">
 文件名不能为空
@@ -11253,9 +10980,7 @@ APK / XAPK 提取
     <string name="opening_scanner">
 打开文档扫描仪
 </string>
-    <string name="scanner_save">
-节省
-</string>
+    <string name="scanner_save">保存</string>
     <string name="scanner_filename_hint">
 文件名
 </string>
@@ -11366,11 +11091,7 @@ PDF（仅限多页）
 确认导入
 </string>
     <string name="backup_confirm_import_message">
-导入这些设置将替换您当前的设置、网络共享和在线存储配置。\n
-\n
-敏感凭据（密码、私钥）不会存储在备份中，需要重新配置。\n
-\n
-导入完成后应用将自动重新启动。继续？
+导入这些设置将替换您当前的设置、网络共享和在线存储配置。\n\n敏感凭据（密码、私钥）不会存储在备份中，需要重新配置。\n\n导入完成后应用将自动重新启动。继续？
 </string>
     <string name="backup_cat_shared_prefs">
 用户设置和自定义
@@ -11397,16 +11118,16 @@ FTP 服务器配置文件
 导入预览
 </string>
     <string name="backup_restore_notice">
-创建设置、自定义磁贴和网络共享的可导出备份文件，或从之前导出的备份存档中进行还原。
+创建设置、自定义磁贴和网络共享的可导出备份文件，或从之前导出的备份压缩包中进行还原。
 </string>
     <string name="backup_restore_section_actions">
 行动
 </string>
     <string name="backup_export_notice">
-选择要包含在此备份存档中的配置类别和组件。
+选择要包含在此备份压缩包中的配置类别和组件。
 </string>
     <string name="backup_import_notice">
-查看此存档中找到的配置类别。恢复将应用这些设置并重新启动应用程序。
+查看此压缩包中找到的配置类别。恢复将应用这些设置并重新启动应用程序。
 </string>
     <string name="backup_import_password_desc">
 该备份文件使用密码加密。输入下面的密码来解密并查看其内容。
@@ -11424,10 +11145,10 @@ FTP 服务器配置文件
 选择备份文件
 </string>
     <string name="backup_import_guide_msg">
-从设备存储中选择导出的备份存档 (.ufmconfig)。您的设置、网络共享、自定义磁贴和首选项将被恢复。
+从设备存储中选择导出的备份压缩包 (.ufmconfig)。您的设置、网络共享、自定义磁贴和首选项将被恢复。
 </string>
     <string name="backup_import_guide_format_label">
-支持的存档格式
+支持的压缩包格式
 </string>
     <string name="backup_import_guide_format_val">
 *.ufmconfig 文件
@@ -11453,7 +11174,7 @@ FTP 服务器配置文件
 备份设置
 </string>
     <string name="auto_backup_settings_desc">
-应用程序首选项、磁贴布局、提示罐数据
+应用程序首选项、磁贴布局、赞助罐数据
 </string>
     <string name="auto_backup_theme_label">
 备份主题
@@ -11595,36 +11316,26 @@ FTP 服务器配置文件
     <string name="settings_default_icon_colors_subtitle">
 设置浅色、深色和 AMOLED 主题的默认图标颜色
 </string>
-    <string name="default_icon_color_section_light">
-光
-</string>
-    <string name="default_icon_color_section_dark">
-黑暗的
-</string>
+    <string name="default_icon_color_section_light">浅色</string>
+    <string name="default_icon_color_section_dark">深色</string>
     <string name="default_icon_color_section_amoled">
 主动式有机发光二极体
 </string>
     <string name="default_icon_color_preview_label">
 预览
 </string>
-    <string name="default_icon_color_custom">
-风俗
-</string>
+    <string name="default_icon_color_custom">自定义</string>
     <string name="default_icon_color_reset">
 重置为默认值
 </string>
     <string name="default_icon_color_reset_all">
 全部重置为默认值
 </string>
-    <string name="default_icon_color_done">
-完毕
-</string>
+    <string name="default_icon_color_done">完成</string>
     <string name="default_icon_color_uses_default">
 使用默认值
 </string>
-    <string name="default_icon_color_custom_set">
-风俗
-</string>
+    <string name="default_icon_color_custom_set">自定义</string>
 
     <string name="category_file_types">
 文件类型
@@ -11777,7 +11488,7 @@ XML/标记
 重置所有图标
 </string>
     <string name="reset_all_confirm_message">
-您确定要将所有图标重置为默认值吗？此操作无法撤消。
+您确定要将所有图标重置为默认值吗？此操作无法撤销。
 </string>
     <string name="pick_builtin_icon">
 内置图标
@@ -11844,9 +11555,7 @@ XML/标记
     <string name="category_misc">
 其他
 </string>
-    <string name="icon_media_play">
-玩
-</string>
+    <string name="icon_media_play">播放</string>
     <string name="icon_media_pause">
 暂停
 </string>
@@ -11890,16 +11599,12 @@ XML/标记
     <string name="icon_action_refresh">
 刷新
 </string>
-    <string name="icon_action_save">
-节省
-</string>
+    <string name="icon_action_save">保存</string>
     <string name="icon_action_paste">
 粘贴
 </string>
     <string name="icon_action_undo">撤销</string>
-    <string name="icon_action_duplicate">
-复制
-</string>
+    <string name="icon_action_duplicate">创建副本</string>
     <string name="icon_action_crop">
 庄稼
 </string>
@@ -11953,9 +11658,7 @@ XML/标记
 </string>
 
     <!-- Icon navigation labels -->
-    <string name="icon_nav_back">
-后退
-</string>
+    <string name="icon_nav_back">返回</string>
     <string name="icon_nav_forward">
 向前
 </string>
@@ -12933,9 +12636,7 @@ UFM定制风格
     <string name="player_toast_subtitles">
 字幕
 </string>
-    <string name="player_toast_mute">
-沉默的
-</string>
+    <string name="player_toast_mute">静音</string>
     <string name="player_toast_unmute">
 取消静音
 </string>
@@ -12976,17 +12677,11 @@ UFM定制风格
     <string name="pref_player_button_toasts_summary">
 按下播放器控件时显示弹出消息
 </string>
-    <string name="settings_player_toasts_subtitle_on">
-在
-</string>
-    <string name="settings_player_toasts_subtitle_off">
-离开
-</string>
+    <string name="settings_player_toasts_subtitle_on">开启</string>
+    <string name="settings_player_toasts_subtitle_off">关闭</string>
 
     <!-- UFM Media Player — Mini-Player -->
-    <string name="mini_player_play_content_desc">
-玩
-</string>
+    <string name="mini_player_play_content_desc">播放</string>
     <string name="mini_player_pause_content_desc">
 暂停
 </string>
@@ -13041,12 +12736,8 @@ UFM 播放器设置
 </string>
 
     <!-- File Properties & Tagging -->
-    <string name="action_properties">
-特性
-</string>
-    <string name="properties_title">
-特性
-</string>
+    <string name="action_properties">属性</string>
+    <string name="properties_title">属性</string>
     <string name="properties_calculating_size">
 正在计算大小…
 </string>
@@ -13258,9 +12949,7 @@ UFM 电子表格查看器
 </string>
 
     <!-- File Pinning -->
-    <string name="pin">
-别针
-</string>
+    <string name="pin">置顶</string>
     <string name="unpin">
 取消固定
 </string>
@@ -13296,9 +12985,7 @@ UFM 电子表格查看器
 文件夹排序覆盖设置
 </string>
     <string name="folder_sort_manager_empty">
-尚未保存任何文件夹专属排序设置。\n
-\n
-打开一个文件夹，点击\"排序和筛选\"，选择\"此文件夹\"以创建覆盖设置。
+尚未保存任何文件夹专属排序设置。\n\n打开一个文件夹，点击\"排序和筛选\"，选择\"此文件夹\"以创建覆盖设置。
 </string>
     <string name="folder_sort_manager_empty_title">
 未配置排序覆盖设置
@@ -13522,9 +13209,7 @@ UFM 电子表格查看器
     <string name="icon_support_help">
 帮助与支持
 </string>
-    <string name="cd_support_back">
-后退
-</string>
+    <string name="cd_support_back">返回</string>
     <string name="invalid_email_format">
 请输入有效的电子邮件地址
 </string>
@@ -13796,9 +13481,7 @@ UFM 在您上次会话期间停止响应。您想发送冻结报告来帮助我�
 根据标签重命名文件
 </string>
     <string name="music_tag_rename_confirm_msg">
-将文件重命名为：\n
-\n
-%s
+将文件重命名为：\n\n%s
 </string>
     <string name="music_tag_autofill_detected">
 已从文件名自动填充标签
@@ -14007,9 +13690,7 @@ GIF 创建者设置
 </string>
 
     <!-- Extract Options Dialog -->
-    <string name="extract_options_title">
-提取存档
-</string>
+    <string name="extract_options_title">解压压缩包</string>
     <string name="extract_to_current_folder">
 解压到当前文件夹
 </string>
@@ -14031,12 +13712,8 @@ GIF 创建者设置
     <string name="extract_select_folder">
 提取并选择文件夹
 </string>
-    <string name="extract_select_folder_desc">
-使用“Extract Here”按钮提取文件并选择目标位置
-</string>
-    <string name="extract_staged_snackbar">
-提取的文件。浏览到目的地并点击“在此处提取”。
-</string>
+    <string name="extract_select_folder_desc">浏览到目标目录后点击“解压到此处”完成解压</string>
+    <string name="extract_staged_snackbar">已准备解压，请浏览到目标目录并点击“解压到此处”。</string>
     <string name="extract_move_success">
 已成功提取 %1$d 项
 </string>
@@ -14369,9 +14046,7 @@ ISO感光度
 选择缓存位置
 </string>
     <string name="nt_cache_folder_guide_msg">
-选择内部存储或 SD 卡目录来存储网络缩略图缓存文件。\n
-\n
-在存储浏览器中，导航到所需的目录，然后点击顶部的“选择此文件夹”。
+选择内部存储或 SD 卡目录来存储网络缩略图缓存文件。\n\n在存储浏览器中，导航到所需的目录，然后点击顶部的“选择此文件夹”。
 </string>
     <string name="nt_cache_folder_btn_browse">
 浏览存储
@@ -14951,9 +14626,7 @@ Vim 导航键
     <string name="add_storage_location_title">
 添加存储位置
 </string>
-    <string name="add_storage_location_subtitle">
-安装 Termux、文档提供程序、SD/USB 或自定义文件夹
-</string>
+    <string name="add_storage_location_subtitle">挂载 Termux、文档提供程序、SD/USB 或自定义文件夹</string>
     <string name="add_storage_location_desc">
 选择通过 Android 系统选择器公开的任何文件夹或提供程序以授予持久访问权限。
 </string>
@@ -15099,9 +14772,7 @@ SAF 存储
     <string name="no_folders_selected_hint">
 尚未添加文件夹。点击“添加文件夹”以选择文件夹。
 </string>
-    <string name="btn_done">
-完毕
-</string>
+    <string name="btn_done">完成</string>
 
     <!-- In-Storage Browsing: Add / Remove Folder and Empty State -->
     <string name="action_add_folder_to_storage">
@@ -15113,18 +14784,12 @@ SAF 存储
     <string name="action_remove_folder_from_storage">
 删除文件夹
 </string>
-    <string name="action_remove_folder_from_storage_desc">
-从此存储中删除已安装的文件夹访问权限
-</string>
-    <string name="dialog_remove_folders_title">
-删除已安装的文件夹
-</string>
+    <string name="action_remove_folder_from_storage_desc">从此存储中移除已挂载的文件夹访问权限</string>
+    <string name="dialog_remove_folders_title">移除已挂载的文件夹</string>
     <string name="dialog_remove_folders_desc">
 选择一个文件夹以删除对此存储的访问权限。您的文件不会被删除。
 </string>
-    <string name="no_mounted_folders_hint">
-此存储没有剩余的已安装文件夹。
-</string>
+    <string name="no_mounted_folders_hint">此存储没有剩余的已挂载文件夹。</string>
     <string name="restricted_storage_empty_title">
 需要访问所有文件
 </string>
@@ -15179,12 +14844,8 @@ SAF 存储
     <string name="root_status_title">
 根状态
 </string>
-    <string name="root_status_not_rooted">
-未扎根
-</string>
-    <string name="root_status_detected">
-已扎根 (%1$s)
-</string>
+    <string name="root_status_not_rooted">未获取 Root</string>
+    <string name="root_status_detected">已获取 Root (%1$s)</string>
     <string name="root_type_magisk">
 马吉斯克
 </string>
@@ -15245,9 +14906,7 @@ SAF 存储
 授予根访问权限吗？
 </string>
     <string name="root_grant_dialog_desc">
-Ultimate File Manager Pro 将向您的根管理器 (%1$s) 请求超级用户权限。这将授予浏览和管理系统级文件的访问权限。\n
-\n
-仅当您了解修改系统文件的风险时才授予 root 访问权限。
+Ultimate File Manager Pro 将向您的根管理器 (%1$s) 请求超级用户权限。这将授予浏览和管理系统级文件的访问权限。\n\n仅当您了解修改系统文件的风险时才授予 root 访问权限。
 </string>
     <string name="root_grant_dialog_grant">
 格兰特·鲁特
@@ -15265,11 +14924,7 @@ Root 权限被拒绝
 根存储
 </string>
     <string name="root_storage_dialog_desc">
-根分区 (/) 可通过超级用户权限访问。\n
-\n
-• 根管理器：%1$s\n
-• 装载路径：/\n
-• 访问模式：超级用户活动
+根分区 (/) 可通过超级用户权限访问。\n\n• 根管理器：%1$s\n• 装载路径：/\n• 访问模式：超级用户活动
 </string>
     <string name="backup_pref_root">
 根访问设置
@@ -15350,9 +15005,7 @@ root 访问失败
     <string name="root_chmod_hint">
 八进制模式（例如 0644 或 0755）
 </string>
-    <string name="root_chmod_apply">
-申请
-</string>
+    <string name="root_chmod_apply">应用</string>
     <string name="root_chmod_invalid">
 输入有效的八进制模式（例如 0644 或 0755）
 </string>
@@ -15432,13 +15085,9 @@ GitHub 上提供了新版本 (v%1$s)。点击即可下载。
 启用更新检查吗？
 </string>
     <string name="settings_foss_update_enable_dialog_desc">
-启用后，Ultimate File Manager Pro 将在应用打开时检查新的 GitHub 版本，并在有新版本可供下载时通知您。\n
-\n
-在此检查期间不会收集或传输任何个人数据。
+启用后，Ultimate File Manager Pro 将在应用打开时检查新的 GitHub 版本，并在有新版本可供下载时通知您。\n\n在此检查期间不会收集或传输任何个人数据。
 </string>
-    <string name="settings_foss_update_enable_btn">
-使能够
-</string>
+    <string name="settings_foss_update_enable_btn">启用</string>
     <string name="backup_pref_foss_update">
 更新检查设置
 </string>
@@ -15640,9 +15289,7 @@ SHA-256
     <string name="checksum_compare_sparse_size_subtitle">
 磁盘大小：%1$s (%2$.1f%%)
 </string>
-    <string name="checksum_compare_same_size">
-大小相同 (%1$s)。散列以验证内容...
-</string>
+    <string name="checksum_compare_same_size">大小相同（%1$s），正在计算校验值以验证内容…</string>
     <string name="checksum_compare_select_hint">
 在每个窗格中选择 1 个文件，或在一个窗格中选择 2 个文件进行比较
 </string>
@@ -15664,9 +15311,7 @@ SHA-256
     <string name="checksum_manifest_summary">
 %1$d 已验证，%2$d 失败，%3$d 缺失
 </string>
-    <string name="checksum_manifest_status_ok">
-好的
-</string>
+    <string name="checksum_manifest_status_ok">正常</string>
     <string name="checksum_manifest_status_failed">
 失败的
 </string>
@@ -15725,9 +15370,7 @@ SHA-256
     <string name="settings_security_method_picker_subtitle">
 选择您想要如何保护您的文件
 </string>
-    <string name="settings_security_method_none">
-没有任何
-</string>
+    <string name="settings_security_method_none">无</string>
     <string name="settings_security_method_pin">
 4 位 PIN 码
 </string>
@@ -15849,8 +15492,7 @@ Android 设置中未设置生物识别或设备锁定
 重要安全通知
 </string>
     <string name="security_warning_message">
-如果您忘记了 PIN 或密码并丢失了恢复密钥，您将被永久锁定，无法使用 Ultimate File Manager Pro。\n\n
-KiloWatch 或其他任何人都无法恢复您的凭据或解锁您的文件。请确保将您的恢复密钥保存在安全可靠的地方。
+如果您忘记了 PIN 或密码并丢失了恢复密钥，您将被永久锁定，无法使用 Ultimate File Manager Pro。\n\nKiloWatch 或其他任何人都无法恢复您的凭据或解锁您的文件。请确保将您的恢复密钥保存在安全可靠的地方。
 </string>
     <string name="security_warning_confirm">
 我明白 — 显示恢复密钥
@@ -16115,9 +15757,7 @@ PIN 码不正确。剩余 %1$d 次尝试
     <string name="video_info_section_video">
 视频流
 </string>
-    <string name="video_info_section_audio">
-音频轨道
-</string>
+    <string name="video_info_section_audio">音轨</string>
     <string name="video_info_section_subtitles">
 字幕
 </string>
@@ -16193,15 +15833,11 @@ PIN 码不正确。剩余 %1$d 次尝试
     <string name="video_info_no_video">
 未检测到视频流
 </string>
-    <string name="video_info_no_audio">
-未检测到音频轨道
-</string>
+    <string name="video_info_no_audio">未检测到音轨</string>
     <string name="video_info_no_subtitles">
 未检测到字幕
 </string>
-    <string name="video_info_track_audio">
-音频轨道 %1$d
-</string>
+    <string name="video_info_track_audio">音轨 %1$d</string>
     <string name="video_info_track_subtitle">
 字幕 %1$d
 </string>
@@ -16742,9 +16378,7 @@ UFM 幻灯片
 不支持音频编解码器
 </string>
     <string name="codec_unsupported_message">
-此设备缺少 %1$s 音频的本机硬件解码器。\n
-\n
-是否要将其转换为通用 M4A (AAC) 以实现无缝播放？
+此设备缺少 %1$s 音频的本机硬件解码器。\n\n是否要将其转换为通用 M4A (AAC) 以实现无缝播放？
 </string>
     <string name="convert_and_play">
 转换和播放
@@ -16785,24 +16419,16 @@ UFM 幻灯片
     <string name="select_subtitle_track">
 选择字幕轨道
 </string>
-    <string name="extract_all_subtitles">
-提取所有曲目
-</string>
-    <string name="extract_all_subtitles_desc">
-将所有 %1$d 字幕轨道提取到单独的文件中
-</string>
+    <string name="extract_all_subtitles">提取全部字幕轨</string>
+    <string name="extract_all_subtitles_desc">将全部 %1$d 条字幕轨提取为独立文件</string>
     <string name="subtitles_extracted_multiple_success">
 已成功提取 %1$d 字幕文件。
 </string>
     <string name="select_audio_track">
 选择音轨
 </string>
-    <string name="extract_all_audio">
-提取所有曲目
-</string>
-    <string name="extract_all_audio_desc">
-将所有 %1$d 音轨提取到单独的文件中
-</string>
+    <string name="extract_all_audio">提取全部音轨</string>
+    <string name="extract_all_audio_desc">将全部 %1$d 条音轨提取为独立文件</string>
     <string name="audio_extracted_multiple_success">
 已成功提取 %1$d 音频文件。
 </string>
@@ -16835,9 +16461,7 @@ UFM 幻灯片
     <string name="floating_bar_docked_hint">
 拖动手柄进行重新排序。点击删除将项目返回到主菜单。
 </string>
-    <string name="floating_bar_available_section">
-可用瓷砖
-</string>
+    <string name="floating_bar_available_section">可用磁贴</string>
     <string name="floating_bar_available_hint">
 点击 + 将图块添加到浮动底部栏
 </string>
@@ -16850,9 +16474,7 @@ UFM 幻灯片
     <string name="floating_bar_add">
 添加
 </string>
-    <string name="floating_bar_remove">
-消除
-</string>
+    <string name="floating_bar_remove">移除</string>
     <string name="backup_pref_floating_bar">
 浮动底栏
 </string>
@@ -16917,8 +16539,7 @@ UFM 幻灯片
 管理图块
 </string>
     <string name="quick_access_empty_hint">
-尚未停靠图块。\n
-点击“管理图块”以添加快捷方式。
+尚未停靠图块。\n点击“管理图块”以添加快捷方式。
 </string>
     <string name="quick_access_mode_disabled_desc">停用快速访问快捷方式</string>
     <string name="quick_access_mode_bottom_bar_desc">主菜单底部的现代浮动栏</string>
@@ -16944,11 +16565,7 @@ UFM 幻灯片
 复制到本地存储？
 </string>
     <string name="dialog_copy_before_process_msg">
-此操作将首先将“%1$s”(%2$s)从网络存储复制到您设备的本地存储。\n
-\n
-根据文件大小和连接速度，这可能需要一些时间。\n
-\n
-是否继续?
+此操作将首先将“%1$s”(%2$s)从网络存储复制到您设备的本地存储。\n\n根据文件大小和连接速度，这可能需要一些时间。\n\n是否继续?
 </string>
     <string name="action_copy_and_proceed">
 复制并继续
@@ -16987,9 +16604,7 @@ UFM 幻灯片
 远程共享是只读的
 </string>
     <string name="media_op_readonly_share_msg">
-无法将提取的文件保存到“%1$s”，因为该共享是只读的。\n
-\n
-是否要将其保存到本地设备？
+无法将提取的文件保存到“%1$s”，因为该共享是只读的。\n\n是否要将其保存到本地设备？
 </string>
     <string name="action_save_locally">
 保存到设备
@@ -16998,11 +16613,7 @@ UFM 幻灯片
 只读共享
 </string>
     <string name="dialog_media_op_readonly_msg">
-共享“%1$s”是只读的。\n
-\n
-提取或转换的文件无法保存回远程共享，因此它将保存到本地下载文件夹中。\n
-\n
-是否要继续？
+共享“%1$s”是只读的。\n\n提取或转换的文件无法保存回远程共享，因此它将保存到本地下载文件夹中。\n\n是否要继续？
 </string>
 
     <!-- Document Providers & Other Storage (SAF) -->
@@ -17164,9 +16775,7 @@ SAF 选取的文件目标
     <string name="share_export_to_cloud_provider">
 导出到文档提供者
 </string>
-    <string name="share_export_to_cloud_provider_subtitle">
-直接保存到已安装的云或文档提供程序
-</string>
+    <string name="share_export_to_cloud_provider_subtitle">直接保存到已挂载的云端或文档提供程序</string>
     <string name="share_export_select_provider_title">
 选择目的地提供商
 </string>
@@ -17177,7 +16786,7 @@ SAF 选取的文件目标
 您希望如何将这些 %1$d 文件导出到 %2$s？
 </string>
     <string name="share_export_as_zip">
-导出为 ZIP 存档
+导出为 ZIP 压缩包
 </string>
     <string name="share_export_via_share_sheet">
 使用系统上传表
@@ -17185,9 +16794,7 @@ SAF 选取的文件目标
     <string name="saf_upload_success">
 “%1$s”已保存到 %2$s
 </string>
-    <string name="capability_folder_mount">
-可安装文件夹
-</string>
+    <string name="capability_folder_mount">支持挂载文件夹</string>
     <string name="capability_files_only">
 文件与云
 </string>
@@ -17213,17 +16820,15 @@ SAF 选取的文件目标
 导出文件夹
 </string>
     <string name="share_export_folder_msg">
-文件夹无法直接通过文档提供程序上传。您想将“%1$s”压缩为 ZIP 存档以上传到 %2$s 吗？
+文件夹无法直接通过文档提供程序上传。您想将“%1$s”压缩为 ZIP 压缩包以上传到 %2$s 吗？
 </string>
     <string name="share_export_zip_desc">
-压缩为单个 ZIP 存档并上传
+压缩为单个 ZIP 压缩包并上传
 </string>
     <string name="share_export_share_sheet_desc">
 使用Android系统上传表发送项目
 </string>
-    <string name="share_export_select_provider_subtitle">
-选择已安装的提供商或打开其他存储
-</string>
+    <string name="share_export_select_provider_subtitle">选择已挂载的提供程序或打开其他存储</string>
     <string name="archive_progress_zipping_other_storage">
 正在压缩 %1$s...
 </string>
@@ -17237,10 +16842,10 @@ SAF 选取的文件目标
 将文件直接发送到 %1$s
 </string>
     <string name="share_export_as_zip_desc">
-压缩成 ZIP 存档并选择 %1$s 中的目标文件夹
+压缩成 ZIP 压缩包并选择 %1$s 中的目标文件夹
 </string>
     <string name="share_export_as_zip_folder_desc">
-保留 %1$s 中 ZIP 存档内的文件夹结构和原始目录
+保留 %1$s 中 ZIP 压缩包内的文件夹结构和原始目录
 </string>
     <string name="share_export_via_app_folder_desc">
 将单个文件直接上传到 %1$s（外部上传屏幕无法创建目录）
@@ -17249,18 +16854,10 @@ SAF 选取的文件目标
 文件夹上传通知
 </string>
     <string name="folder_upload_notice_single_msg">
-外部上传屏幕（例如 %2$s）无法创建目录。\n
-\n
-只会上传“%1$s”内的文件，而不是原始文件夹本身。\n
-\n
-要保留完整的目录结构，请选择“导出为 ZIP 存档”。
+外部上传屏幕（例如 %2$s）无法创建目录。\n\n只会上传“%1$s”内的文件，而不是原始文件夹本身。\n\n要保留完整的目录结构，请选择“导出为 ZIP 压缩包”。
 </string>
     <string name="folder_upload_notice_multi_msg">
-外部上传屏幕（例如 %1$s）无法创建目录。\n
-\n
-只会上传所选文件夹内的文件，而不是原始文件夹本身。\n
-\n
-要保留完整的目录结构，请选择“导出为 ZIP 存档”。
+外部上传屏幕（例如 %1$s）无法创建目录。\n\n只会上传所选文件夹内的文件，而不是原始文件夹本身。\n\n要保留完整的目录结构，请选择“导出为 ZIP 压缩包”。
 </string>
     <string name="btn_upload_files_only">
 仅上传文件
@@ -17346,9 +16943,7 @@ UFM 主菜单
     <string name="fav_dest_picker_title">
 最喜欢的目的地
 </string>
-    <string name="fav_dest_picker_save">
-节省
-</string>
+    <string name="fav_dest_picker_save">保存</string>
     <string name="fav_dest_updated_toast">
 最喜欢的目的地已更新
 </string>
@@ -17525,7 +17120,7 @@ Torrent、Magnet 和 HTTP 下载
 直接下载
 </string>
     <string name="download_torrent_downloads">
-洪流下载
+种子下载
 </string>
     <string name="download_location_label">
 下载位置
@@ -17556,7 +17151,7 @@ https://example.com/file.iso
 下载
 </string>
     <string name="download_enter_magnet_title">
-洪流或磁力链接
+种子或磁力链接
 </string>
     <string name="download_enter_magnet_hint">
 磁铁:?xt=瓮:btih:...
@@ -17577,20 +17172,13 @@ https://example.com/file.iso
 超出存储限制
 </string>
     <string name="download_storage_fat32_error_msg">
-目标文件大小 (%1$s) 超出了该驱动器上 FAT32 文件系统支持的 4 GB 限制。\n
-\n
-请选择 exFAT、NTFS 或内部存储格式的其他下载位置。
+目标文件大小 (%1$s) 超出了该驱动器上 FAT32 文件系统支持的 4 GB 限制。\n\n请选择 exFAT、NTFS 或内部存储格式的其他下载位置。
 </string>
     <string name="download_storage_insufficient_title">
 存储空间不足
 </string>
     <string name="download_storage_insufficient_msg">
-所选存储驱动器上没有足够的可用空间。\n
-\n
-必需: %1$s\n
-可用: %2$s\n
-\n
-请选择其他驱动器或释放空间。
+所选存储驱动器上没有足够的可用空间。\n\n必需: %1$s\n可用: %2$s\n\n请选择其他驱动器或释放空间。
 </string>
     <string name="download_storage_choose_new_location">
 选择地点
@@ -17599,9 +17187,7 @@ https://example.com/file.iso
 移动数据连接
 </string>
     <string name="download_network_cellular_warning_msg">
-您当前已连接到蜂窝网络，并且启用了仅 Wi-Fi 模式。\n
-\n
-您是否希望将此传输排队直至 Wi-Fi 连接或允许下载移动数据？
+您当前已连接到蜂窝网络，并且启用了仅 Wi-Fi 模式。\n\n您是否希望将此传输排队直至 Wi-Fi 连接或允许下载移动数据？
 </string>
     <string name="download_network_queue_wifi">
 排队等待 Wi-Fi
@@ -17696,7 +17282,7 @@ UFM 强制执行严格的零播种。下载完成（100%）后，所有群连接
 %1$d 文件
 </string>
     <string name="torrent_file_selection_title">
-洪流内容
+种子内容
 </string>
     <string name="torrent_file_selection_subtitle">
 选择要下载的文件和文件夹
@@ -17896,7 +17482,7 @@ UFM 强制执行严格的零播种。下载完成（100%）后，所有群连接
 此设备上未设置设备安全性（PIN、图案或指纹）。
 </string>
     <string name="bookmark_locked_badge">
-金库已锁定
+保险库已锁定
 </string>
     <string name="bookmark_unlock_group_desc">
 进行身份验证以删除保管库锁定
@@ -18000,9 +17586,7 @@ UFM 强制执行严格的零播种。下载完成（100%）后，所有群连接
     <string name="bookmark_view_note">
 查看备注
 </string>
-    <string name="bookmark_lock_group_title">
-锁具收藏（金库）
-</string>
+    <string name="bookmark_lock_group_title">锁定收藏（保险库）</string>
     <string name="bookmark_lock_group_desc">
 需要指纹或 PIN 码才能查看
 </string>
@@ -18052,15 +17636,11 @@ Markdown 文档 (.md)
     <string name="bookmark_reader_theme">
 主题
 </string>
-    <string name="bookmark_reader_theme_light">
-光
-</string>
+    <string name="bookmark_reader_theme_light">浅色</string>
     <string name="bookmark_reader_theme_sepia">
 棕褐色
 </string>
-    <string name="bookmark_reader_theme_dark">
-黑暗的
-</string>
+    <string name="bookmark_reader_theme_dark">深色</string>
     <string name="bookmark_tts_play">
 大声听
 </string>
@@ -18419,9 +17999,7 @@ GPA.0000-0000-0000-00000
 GPA 格式不正确
 </string>
     <string name="loyalty_dialog_invalid_gpa_msg">
-请输入有效的 Google Play 订单 ID。\n
-\n
-格式必须为 GPA.XXXX-XXXX-XXXX-XXXXX（可在您的 Google Play 购买收据电子邮件中找到）。
+请输入有效的 Google Play 订单 ID。\n\n格式必须为 GPA.XXXX-XXXX-XXXX-XXXXX（可在您的 Google Play 购买收据电子邮件中找到）。
 </string>
     <string name="loyalty_dialog_claim_failed_title">
 索赔失败
@@ -18436,9 +18014,7 @@ GPA 格式不正确
 订单与通行证关联
 </string>
     <string name="loyalty_dialog_already_claimed_msg">
-Google Play 订单 ID %1$s 已链接到忠诚通行证 (%2$s)。\n
-\n
-如果这是您的通行证，请点按“恢复忠诚通行证”并输入您的恢复密钥以恢复您的积分和徽章。
+Google Play 订单 ID %1$s 已链接到忠诚通行证 (%2$s)。\n\n如果这是您的通行证，请点按“恢复忠诚通行证”并输入您的恢复密钥以恢复您的积分和徽章。
 </string>
     <string name="loyalty_dialog_not_found_title">
 未找到订单
@@ -18447,9 +18023,7 @@ Google Play 订单 ID %1$s 已链接到忠诚通行证 (%2$s)。\n
 未验证的订单 ID
 </string>
     <string name="loyalty_dialog_not_found_msg">
-我们的记录中未找到 Google Play 订单 ID %1$s。\n
-\n
-如果您最近提出此提示，请等待 Google Play 几分钟时间来确认交易，或检查订单 ID 是否与您的收据电子邮件相符。
+我们的记录中未找到 Google Play 订单 ID %1$s。\n\n如果您最近提出此提示，请等待 Google Play 几分钟时间来确认交易，或检查订单 ID 是否与您的收据电子邮件相符。
 </string>
     <string name="loyalty_dialog_verify_error_title">
 验证错误
@@ -18517,9 +18091,7 @@ Tab 手势指南
 </string>
     <string name="tab_guide_btn_back">返回</string>
     <string name="tab_guide_btn_next">下一步</string>
-    <string name="tab_guide_btn_done">
-完毕
-</string>
+    <string name="tab_guide_btn_done">完成</string>
     <string name="tab_guide_live_success">
 好的！转到下一个技巧……
 </string>
@@ -18697,7 +18269,7 @@ Tab 手势指南
 在拔下此可移动驱动器之前，先安全地卸载该驱动器以保护您的文件。
 </string>
     <string name="browser_guide_step_safely_remove_hint">
-点击“安全删除”进行预览（驱动器保持安装状态），或点击“下一步”
+点击“安全删除”进行预览（驱动器保持挂载状态），或点击“下一步”
 </string>
     <string name="browser_guide_step_settings_title">
 应用程序设置
@@ -18844,9 +18416,7 @@ Tab 手势指南
     <string name="empty_cleaner_summary_selected">
 已选择 %2$d 中的 %1$d
 </string>
-    <string name="empty_cleaner_badge_empty">
-空的
-</string>
+    <string name="empty_cleaner_badge_empty">空</string>
     <string name="empty_cleaner_badge_nomedia">
 仅限.nomedia
 </string>
@@ -18977,7 +18547,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
 永久删除
 </string>
     <string name="folder_delete_rules_opt_permanent_desc">
-在此文件夹中删除的项目将立即永久删除且无法撤消。
+在此文件夹中删除的项目将立即永久删除且无法撤销。
 </string>
     <string name="folder_delete_rules_opt_inherit_title">
 使用默认值（继承）
@@ -18985,9 +18555,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
     <string name="folder_delete_rules_opt_inherit_desc">
 继承：%1$s
 </string>
-    <string name="folder_delete_rules_btn_save">
-节省
-</string>
+    <string name="folder_delete_rules_btn_save">保存</string>
     <string name="folder_delete_rules_btn_next">
 保存并下一步
 </string>
@@ -19001,8 +18569,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
 混合删除操作
 </string>
     <string name="delete_mixed_message">
-%1$d 个项目将移至回收站。\n
-%2$d 个项目将被永久删除（无法撤消）。
+%1$d 个项目将移至回收站。\n%2$d 个项目将被永久删除（无法撤销）。
 </string>
     <string name="delete_mixed_confirm">
 继续
@@ -19033,7 +18600,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
 将选定的文件夹移动到回收站（删除附加的删除规则）。
 </string>
     <string name="delete_folder_choice_folder_desc_permanent">
-永久删除选定的文件夹（无法撤消；删除附加的删除规则）。
+永久删除选定的文件夹（无法撤销；删除附加的删除规则）。
 </string>
     <string name="delete_folder_choice_folder_desc_mixed">
 使用混合规则（%1$d 回收站、%2$d 永久）删除选定的文件夹。
@@ -19185,9 +18752,7 @@ RAW 文件是只读的 — 将编辑后的副本保存为 %1$s
     <string name="elevated_ufm_desc_disabled">
 UFM 内置提升访问当前已禁用。点击启用将其重新打开，无需再次配对。
 </string>
-    <string name="elevated_ufm_btn_enable">
-使能够
-</string>
+    <string name="elevated_ufm_btn_enable">启用</string>
     <string name="elevated_ufm_btn_disable">
 禁用
 </string>
@@ -19210,9 +18775,7 @@ UFM 内置提升访问当前已禁用。点击启用将其重新打开，无需�
 忘记/重新配对？
 </string>
     <string name="elevated_ufm_forget_confirm_desc">
-这将清除 UFM 的配对并停止内置的提升服务。\n
-\n
-Android 不允许应用自动从系统配对设备列表中删除条目。要同时从无线调试中删除“UltimateFM”，请打开“无线调试”并点击“忘记 UltimateFM”。
+这将清除 UFM 的配对并停止内置的提升服务。\n\nAndroid 不允许应用自动从系统配对设备列表中删除条目。要同时从无线调试中删除“UltimateFM”，请打开“无线调试”并点击“忘记 UltimateFM”。
 </string>
     <string name="elevated_ufm_forget_btn">
 忘记
@@ -19380,9 +18943,7 @@ Android 限制直接访问 Android/data 和 Android/obb 中的文件。启用 UF
 无法保存到受保护的文件夹
 </string>
     <string name="protected_save_error_desc">
-您未保存的编辑在编辑器中仍然完好无损。\n
-\n
-原因：%1$s
+您未保存的编辑在编辑器中仍然完好无损。\n\n原因：%1$s
 </string>
     <string name="protected_save_btn_retry">
 重试保存
@@ -19490,7 +19051,7 @@ EXIF 详细信息
 替换原始图像？
 </string>
     <string name="image_save_replace_confirm_message">
-这将永久覆盖“%1$s”。此操作无法撤消。
+这将永久覆盖“%1$s”。此操作无法撤销。
 </string>
     <string name="image_save_replace_confirm_btn">
 代替
@@ -19520,9 +19081,7 @@ HEIC 编码在此设备上失败。您想另存为 JPG 副本吗？
     <string name="image_unsaved_message">
 您对此图像有未保存的编辑。你想做什么？
 </string>
-    <string name="image_unsaved_save">
-节省
-</string>
+    <string name="image_unsaved_save">保存</string>
     <string name="image_unsaved_discard">
 丢弃
 </string>
@@ -19639,8 +19198,7 @@ A+
 粘贴多个 URL、导入 .txt 文件或使用 [01-10] 序列
 </string>
     <string name="download_batch_hint">
-https://example.com/file_[01-10].zip\n
-https://example.com/archive.tar.gz
+https://example.com/file_[01-10].zip\nhttps://example.com/archive.tar.gz
 </string>
     <string name="download_batch_import_txt">
 导入.txt
@@ -19669,9 +19227,7 @@ https://example.com/archive.tar.gz
     <string name="download_action_retry_failed">
 重试失败
 </string>
-    <string name="download_action_details">
-细节
-</string>
+    <string name="download_action_details">详情</string>
     <string name="download_action_refresh_url">
 刷新网址
 </string>
@@ -19812,9 +19368,7 @@ https://example.com/archive.tar.gz
     <string name="download_ua_desktop">
 桌面浏览器
 </string>
-    <string name="download_ua_custom">
-风俗
-</string>
+    <string name="download_ua_custom">自定义</string>
     <string name="download_custom_ua_hint">
 自定义用户代理字符串
 </string>
@@ -20101,9 +19655,7 @@ MPV Pro 引擎在此设备上不可用 — 使用标准引擎
     <string name="player_action_ab_loop">
 A-B循环
 </string>
-    <string name="player_ab_loop_off">
-离开
-</string>
+    <string name="player_ab_loop_off">关闭</string>
     <string name="player_ab_loop_set_a">
 A点设定
 </string>
@@ -20215,9 +19767,7 @@ HDR 色调映射
     <string name="player_eq_night">
 夜晚
 </string>
-    <string name="player_eq_custom">
-风俗
-</string>
+    <string name="player_eq_custom">自定义</string>
     <string name="player_action_shaders">
 自定义 GLSL 着色器
 </string>
@@ -20248,9 +19798,7 @@ HDR 色调映射
     <string name="player_action_sleep_timer">
 睡眠定时器
 </string>
-    <string name="player_sleep_timer_off">
-离开
-</string>
+    <string name="player_sleep_timer_off">关闭</string>
     <string name="player_sleep_timer_presets">
 定时器预设
 </string>
@@ -20630,10 +20178,7 @@ UFM 浏览器（本地和网络）
 Android TV 14 和某些电视（包括 Sony Bravia）可能会在空闲或待机时暂停后台连接。使 Ultimate File Manager Pro 免于电池优化有助于保持电视传输正常运行。
 </string>
     <string name="tv_battery_guidance_bravia_tips">
-Sony Bravia 和 Android TV 14 提示：\n
-• 禁用应用程序的节能/省电功能（如果有）\n
-• 在电视网络设置中将 Wi-Fi/联网待机设置为打开\n
-• 允许 Ultimate File Manager Pro 不受限制地使用电池
+Sony Bravia 和 Android TV 14 提示：\n• 禁用应用程序的节能/省电功能（如果有）\n• 在电视网络设置中将 Wi-Fi/联网待机设置为打开\n• 允许 Ultimate File Manager Pro 不受限制地使用电池
 </string>
     <string name="tv_battery_guidance_btn_allow">
 禁用电池优化
@@ -20668,9 +20213,7 @@ Sony Bravia 和 Android TV 14 提示：\n
     <string name="player_lyrics_title">
 歌词
 </string>
-    <string name="player_lyrics_off">
-离开
-</string>
+    <string name="player_lyrics_off">关闭</string>
     <string name="player_lyrics_none">
 没有可用的歌词
 </string>
@@ -20822,9 +20365,7 @@ CD+G
     <string name="dup_custom_size_error_overflow">
 尺寸太大
 </string>
-    <string name="dup_custom_size_apply">
-申请
-</string>
+    <string name="dup_custom_size_apply">应用</string>
     <string name="dup_file_info_cd">
 文件详细信息和操作
 </string>
@@ -20908,6 +20449,103 @@ MD5 校验和：%1$s
     <string name="player_layout_fixed_enabled">固定在顶部栏 · 已启用</string>
     <string name="player_layout_fixed_disabled">固定在顶部栏 · 已禁用</string>
     <string name="recycle_bin_restore_failed">无法恢复文件</string>
+
+    <!-- 浩科 2.3.3-haoke.2 新增功能文案 -->
+    <string name="duplicate_delete_undo">撤销本次删除</string>
+    <string name="encoding_title">文本编码</string>
+    <string name="encoding_auto">自动识别</string>
+    <string name="encoding_auto_detected">自动（%1$s）</string>
+    <string name="encoding_btn_cd">切换文本编码</string>
+    <string name="encoding_switched">当前编码：%1$s</string>
+    <string name="encoding_unsaved_warn">当前有未保存修改。要保留修改并仅切换保存编码，还是放弃修改并按新编码重新读取文件？</string>
+    <string name="encoding_reload_discard">重新读取</string>
+    <string name="encoding_save_encoding_only">仅切换保存编码</string>
+    <string name="zip_encoding_title">文件名编码</string>
+    <string name="zip_encoding_cd">切换压缩包文件名编码</string>
+    <string name="zip_encoding_auto_hint">自动（UTF-8 / GB18030）</string>
+    <string name="quick_folder_wechat">微信接收</string>
+    <string name="quick_folder_qq">QQ 接收</string>
+    <string name="quick_folder_downloads">下载</string>
+    <string name="quick_folder_telegram">Telegram</string>
+    <string name="quick_folder_wechat_files">微信下载（Download/WeiXin）</string>
+    <string name="quick_folder_wechat_images">微信保存图片（Pictures/WeiXin）</string>
+    <string name="quick_folder_wechat_data">微信内部接收目录（Android/data）</string>
+    <string name="quick_folder_qq_recv">QQ 接收文件（Android/data）</string>
+    <string name="quick_folder_qq_legacy">QQ 接收文件（旧版路径）</string>
+    <string name="quick_folder_qq_images">QQ 保存图片（Pictures/QQ）</string>
+    <string name="quick_folder_tg_downloads">Telegram 下载</string>
+    <string name="quick_folder_tg_data">Telegram 内部目录（Android/data）</string>
+    <string name="quick_folder_choose_title">选择 %1$s 目录</string>
+    <string name="quick_folder_not_found">未在内部存储中找到该目录</string>
+    <string name="quick_folder_protected_hint">Android 11+ 可能需要 Shizuku 或 SAF 授权</string>
+    <string name="webdav_presets_domestic_label">常用网盘与 NAS 预设</string>
+    <string name="webdav_preset_openlist">OpenList / AList</string>
+    <string name="webdav_preset_jianguoyun">坚果云</string>
+    <string name="webdav_preset_123pan">123云盘</string>
+    <string name="webdav_preset_quark_baidu">夸克/百度（OpenList）</string>
+    <string name="webdav_preset_fnos">飞牛 fnOS</string>
+    <string name="webdav_preset_synology">群晖 DSM</string>
+    <string name="webdav_preset_zspace">极空间</string>
+    <string name="webdav_preset_ugreen">绿联 NAS</string>
+    <string name="webdav_preset_tip_openlist">提示：OpenList/AList 默认端口 5244、路径 /dav；公网访问建议使用 HTTPS 反向代理。</string>
+    <string name="webdav_preset_tip_jianguoyun">提示：需在坚果云网页端「安全选项 → 第三方应用管理」生成专用应用密码，勿填登录密码。</string>
+    <string name="webdav_preset_tip_123pan">提示：需在 123云盘设置中开启 WebDAV 并填写生成的专用密码。</string>
+    <string name="webdav_preset_tip_quark_baidu">提示：夸克/百度网盘需先在 OpenList/AList 中挂载，再填写对应的 /dav 地址与账号。</string>
+    <string name="webdav_preset_tip_fnos">提示：请在飞牛 fnOS「系统设置 → 文件共享协议」开启 WebDAV（默认 HTTP 5005 / HTTPS 5006）。</string>
+    <string name="webdav_preset_tip_synology">提示：请在群晖 DSM 套件中心启用 WebDAV Server（默认 HTTP 5005 / HTTPS 5006）。</string>
+    <string name="webdav_preset_tip_zspace">提示：请在极空间「系统设置 → 文件服务」开启 WebDAV，并按设备显示端口填写。</string>
+    <string name="webdav_preset_tip_ugreen">提示：请在绿联 UGOS Pro「控制面板 → 文件服务」开启 WebDAV（默认 HTTP 5005 / HTTPS 5006）。</string>
+    <string name="extract_split_format_title">选择导出格式</string>
+    <string name="extract_split_format_apks">APKS（标准拆分安装包）</string>
+    <string name="extract_split_format_xapk">XAPK（含 OBB 与清单信息）</string>
+    <string name="twin_compare_btn">对比</string>
+    <string name="twin_compare_cd">对比两侧文件夹差异</string>
+    <string name="twin_compare_title">文件夹差异对比</string>
+    <string name="twin_compare_local_only">需要两侧窗口均打开本地目录才能对比。</string>
+    <string name="twin_compare_same_dir">两侧窗口当前打开的是同一个目录。</string>
+    <string name="twin_compare_scanning">正在对比目录…</string>
+    <string name="twin_compare_identical_all">共 %1$d 个文件，两侧完全一致。</string>
+    <string name="twin_compare_summary">仅 A：%1$d · 仅 B：%2$d · 不同：%3$d · 一致：%4$d</string>
+    <string name="twin_compare_filter_diff">仅差异</string>
+    <string name="twin_compare_filter_all">全部</string>
+    <string name="twin_compare_badge_left">仅 A 有</string>
+    <string name="twin_compare_badge_right">仅 B 有</string>
+    <string name="twin_compare_badge_diff">有差异</string>
+    <string name="twin_compare_badge_same">一致</string>
+    <string name="twin_compare_sync_btn">同步所选（%1$d）</string>
+    <string name="twin_compare_sync_hint">将缺失文件及较新版本复制到对侧目录（当前层级文件）。</string>
+    <string name="twin_compare_sync_done">已同步 %1$d 个文件</string>
+    <string name="twin_compare_sync_partial">已同步 %1$d 个文件，%2$d 个失败</string>
+    <string name="twin_compare_none_selected">请先勾选需要同步的差异文件。</string>
+    <string name="twin_compare_empty">两侧目录均没有可对比的文件。</string>
+    <string name="twin_compare_copy_a_to_b">A → B</string>
+    <string name="twin_compare_copy_b_to_a">B → A</string>
+    <string name="cat_lib_images">图片</string>
+    <string name="cat_lib_videos">视频</string>
+    <string name="cat_lib_audio">音频</string>
+    <string name="cat_lib_documents">文档</string>
+    <string name="cat_lib_archives">压缩包</string>
+    <string name="cat_lib_apks">安装包</string>
+    <string name="cat_group_timeline">按时间</string>
+    <string name="cat_group_folder">按文件夹</string>
+    <string name="cat_files_count">共 %1$d 个文件</string>
+    <string name="cat_folder_count">共 %1$d 个文件夹</string>
+    <string name="cat_source_indexed">共 %1$d 个文件 · 索引</string>
+    <string name="cat_group_today">今天</string>
+    <string name="cat_group_yesterday">昨天</string>
+    <string name="cat_group_this_week">本周</string>
+    <string name="cat_group_this_month">本月</string>
+    <string name="cat_group_older">更早</string>
+    <string name="cat_back_to_folders">返回文件夹</string>
+    <string name="settings_list_metadata_title">列表项显示信息</string>
+    <string name="settings_list_metadata_dialog_desc">自定义文件列表每一行要显示的附加信息。</string>
+    <string name="settings_list_meta_size">文件大小</string>
+    <string name="settings_list_meta_date">修改时间</string>
+    <string name="settings_list_meta_count">文件夹内项目数</string>
+    <string name="settings_list_meta_ext">文件扩展名</string>
+    <string name="settings_list_meta_none">仅显示名称</string>
+    <string name="folder_item_count">%1$d 项</string>
+    <string name="folder_item_count_one">1 项</string>
 </resources>
 
 
