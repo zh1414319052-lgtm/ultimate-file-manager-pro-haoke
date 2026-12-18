@@ -1,3 +1,67 @@
+<!-- HAOKE-EDITION-BANNER -->
+# 终极文件管理器专业版 · 浩科优化版（UFM FOSS Haoke Edition）
+
+- **当前正式版本 / Version**：`2.3.3-haoke.3`（`mobileFossRelease`，`versionName = 2.3.3-haoke.3-FOSS`，`versionCode = 334`）
+- **公开下载与详情页 / Download Page**：https://www.haoke.org/software/800bcfae35c35d48
+- **上游原版 / Upstream**：[Kilowatch/ultimate-file-manager-pro](https://github.com/Kilowatch/ultimate-file-manager-pro) `v2.3.3`（`4349b013ba15d5a350e1236b4981664c419e3fa4`）
+- **开源协议 / License**：GNU General Public License v3.0（[`LICENSE`](LICENSE)）
+- **应用包名 / Application ID**：`za.kilowatch.ultimatefilemanager.foss`
+- **架构与系统 / ABI & SDK**：`arm64-v8a`，`minSdk 26` / `targetSdk 37`
+- **APK 体积 / Size**：`70,210,694` bytes（约 `66.96 MB`）
+- **APK SHA-256**：`c1fce859776b9731878513b2141b3fe83d959b657bcd2c9dee1b003b79455d2a`
+- **独立正式签名证书 SHA-256（RSA-4096, v2+v3）**：`0f35937855c1fd26e5b6955692d4e449dac548923d6aec894cdde7bca7a94c14`
+  *(因使用独立签名密钥，不可与上游原版或 QA 包直接覆盖安装；请先备份数据后再切换。)*
+- **二进制对应提交与标签 / Binary Commit & Tag**：`60aa1de5b1ff3850093ea6915005f0275c6a1389`（Tag `v2.3.3-haoke.3`）
+
+> 本仓库为本版 GPL-3.0 对应源码。安装包请前往 [浩科工具站详情页](https://www.haoke.org/software/800bcfae35c35d48) 获取；本页下方完整保留上游原版 README 与署名。
+
+## 主要改动 / Key Changes (`2.3.3-haoke.1` ~ `2.3.3-haoke.3`)
+
+- **视觉与主题（`haoke.3`）**：
+  - 全新「冰川磨砂浅色（Glacier Editorial Light）」默认主题与配套「石板钴蓝（Slate-Cobalt Dark）」深色主题，完整覆写 Material 3 五级 `colorSurfaceContainer*` 与 `UFM.Dialog` / `UFM.PopupOverlay`，消除弹窗淡紫底色与嵌套双边框。
+  - 新增配套自适应应用图标（`ic_launcher*` 与 Android 13+ `ic_launcher_monochrome`）及顶栏双面板矢量徽标。
+  - 重构手机端首页：采用 `CoordinatorLayout` + `AppBarLayout` 协调滚动，集成搜索胶囊、真实 `StatFs` / `MediaStore` 内部存储与可移动存储英雄卡、6 列柔和矿物色分类入口（含拉链文件夹压缩包图标）、微信/QQ/下载/Telegram 快捷接收目录胶囊、2×3 常用工具卡与 3 行网络与云端分组卡。
+  - 统一修复 `LocaleHelper` `uiMode` 冻结、引导跳过默认启用边缘菜单隐藏顶栏、3 个桌面小组件（及预览）配色与 Provider 着色、`SwitchMaterial` 全局深浅滑块对比度、8 处 `bg_icon_circle_accent` 低对比度/同色图标、FOSS 赞助页白底白字按钮及 Coil 破损图片占位图可见性。
+- **签名更新通知（`haoke.3`）**：
+  - 接入浩科 Android v1 Ed25519 签名更新校验模块（`za.kilowatch.ultimatefilemanager.updates`，复用项目内置 BouncyCastle，绑定 `softwareId = 800bcfae35c35d48`、包名、通道与正式证书指纹，零新权限、零后台常驻服务、零遥测），在关于页与设置页提供「检查浩科版更新」与「浩科工具站」入口，仅在用户点击后由外部浏览器打开已验签的版本页。
+  - *注*：已禁用上游自动更新弹窗，避免向用户推送签名不兼容的原版 APK。
+- **功能增强（`haoke.1` ~ `haoke.2`）**：
+  - TXT 与 ZIP 中文编码自动识别与手动切换（UTF-8 / GB18030 / GBK / Big5 / Shift_JIS / UTF-16）。
+  - 首页分类媒体库升级（优先 Room 索引 + 时间线/文件夹分组切换）与微信/QQ/下载/Telegram 接收目录快捷入口。
+  - WebDAV 配置页新增 8 个国内常用服务/NAS 一键预设（OpenList/AList、坚果云、123云盘、夸克/百度、飞牛 fnOS、群晖 DSM、极空间、绿联 NAS）。
+  - 双面板当前层级本地文件夹差异对比与勾选同步；APKS/XAPK/APKM 拆分包安装与 `.apks`/`.xapk` 导出补齐；列表项 4 项元数据独立显示开关；重复文件批量删除撤销恢复；开启 `jniLibs.useLegacyPackaging = true` 将 `arm64-v8a` 安装包由 118.22 MB 精简至约 66.96 MB。
+  - 系统首选语言严格跟随第 0 项，累计精修 **380+** 处残余中文机翻与错误占位符（含修复 `support@kilowatch.co.za`、`剩余 %1$s / 共 %2$s`、`第 %1$d / %2$d 步`、`已授予`、`Material You`、`外观`、`手机版`、`Root 状态` 等）。
+
+## 构建方式 / Build Instructions
+
+```bash
+git clone --recurse-submodules https://github.com/zh1414319052-lgtm/ultimate-file-manager-pro-haoke.git
+cd ultimate-file-manager-pro-haoke
+# 配置 Android SDK (compileSdk 37, NDK 28.2.13676358, CMake 3.31.6) 与 JDK 21
+./gradlew :app:assembleMobileFossRelease -PdevAbi=arm64-v8a
+```
+
+- 依赖子模块：`app/src/main/cpp/libnfs`（`sahlberg/libnfs@589e23304a30ffe9624f24a8a8955240a66ec98e`，见 `.gitmodules`）；`app/libs/rclone.aar` 已随仓库提供。
+- 构建产物为未签名 Release APK，请使用 `zipalign` 与自有签名证书通过 `apksigner` 签名。
+
+## 验证记录 / Verification (`2.3.3-haoke.3`)
+
+- **单元测试**：`HaokeUpdateValidatorTest` **7/7 通过**（`0.291s`，覆盖签名篡改、未知公钥、跨产品/跨通道/错证书隔离、过期/回滚/同修订摘要篡改、SDK/ABI 兼容、防抖/稍后/忽略/持久化失败回滚）。
+- **静态检查**：`:app:lintVitalAnalyzeMobileFossRelease` & `:app:lintVitalReportMobileFossRelease` 独立运行通过（`Exit=0`）；权限保持 33 项（0 新增）；`inspect_apk.py` 为 `unmodified`。
+- **真机实测与流畅度**（OnePlus `PKG110`，Android 17 / API 37，`1080×2376 @ 480 dpi`，`120 Hz`，Release 正式包）：
+  - 引导完成后冷启动 `TotalTime = 493 ms`（`WaitTime = 500 ms`）。
+  - `dumpsys gfxinfo`（631 帧）：`Janky frames = 14 (2.22%)`，`P50 = 5 ms`，`P95 = 11 ms`，`P99 = 27 ms`；`Skipped frames = 0`、`Davey! = 0`、`FATAL/ANR = 0`。
+  - 已实拍验证启动引导、浅/深色首页与切换、快捷目录弹窗、分类媒体库、设置/外观、关于页、手动检查更新安全提示及桌面自适应图标裁切。
+
+## 已知限制 / Known Limitations
+
+- 仅打包 `arm64-v8a`（不包含 32 位 `armeabi-v7a` 或 `x86/x86_64`）。
+- 启用 `useLegacyPackaging = true`（`extractNativeLibs="true"`）压缩 32 个 `.so` 以缩小下载体积；安装后系统会解压 `.so`，本机占用略增。
+- 上游全库 6,900+ 字符串中仍可能存在个别未触及子页的轻微机翻（如展开“设置及更多”中的 `合法的` 对应 `Legal`）。
+- 桌面小组件已在浅/深色布局与 Provider 代码层完成适配，但尚未在系统桌面启动器添加真实小组件实例逐一点击验证。
+
+---
+
 <div align="center">
   <img src="app/src/main/assets/remote/logo.png" width="128" height="128" alt="Ultimate File Manager Pro Logo" />
 
