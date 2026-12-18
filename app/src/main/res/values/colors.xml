@@ -148,7 +148,7 @@
     <color name="bg_glass_card">#FFFFFFFF</color>
     <color name="tv_bg_card_dark">#1A000000</color>
     <color name="mobile_glass_card_thick">#FCFFFFFF</color>
-    <color name="mobile_glass_stroke">#FFE3E8EF</color>
+    <color name="mobile_glass_stroke">#FFD4DCE7</color>
     <color name="quick_bar_bg">#FFEEF2F7</color>
     <color name="quick_bar_stroke">#FFE3E8EF</color>
     <color name="quick_bar_icon_tint">#FF1E293B</color>

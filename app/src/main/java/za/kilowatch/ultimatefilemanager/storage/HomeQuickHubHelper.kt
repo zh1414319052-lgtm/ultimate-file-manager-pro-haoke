@@ -101,7 +101,7 @@ object HomeQuickHubHelper {
         CategoryTile(R.string.cat_lib_videos, R.drawable.ic_file_video, R.color.glacier_cat_vid_bg, R.color.glacier_cat_vid_fg, SortFilterSheet.FilterType.VIDEOS),
         CategoryTile(R.string.cat_lib_audio, R.drawable.ic_file_audio, R.color.glacier_cat_aud_bg, R.color.glacier_cat_aud_fg, SortFilterSheet.FilterType.AUDIO),
         CategoryTile(R.string.cat_lib_documents, R.drawable.ic_file_text, R.color.glacier_cat_doc_bg, R.color.glacier_cat_doc_fg, SortFilterSheet.FilterType.DOCUMENTS),
-        CategoryTile(R.string.cat_lib_archives, R.drawable.ic_file_archive, R.color.glacier_cat_arc_bg, R.color.glacier_cat_arc_fg, SortFilterSheet.FilterType.ARCHIVES),
+        CategoryTile(R.string.cat_lib_archives, R.drawable.ic_glacier_archive, R.color.glacier_cat_arc_bg, R.color.glacier_cat_arc_fg, SortFilterSheet.FilterType.ARCHIVES),
         CategoryTile(R.string.cat_lib_apks, R.drawable.ic_file_apk, R.color.glacier_cat_apk_bg, R.color.glacier_cat_apk_fg, SortFilterSheet.FilterType.APKS)
     )
 
@@ -164,7 +164,7 @@ object HomeQuickHubHelper {
     )
 
     private val networkCloud = listOf(
-        FeaturedEntry("network_tile", R.string.network_tile_title, R.string.home_sub_network, R.drawable.ic_network),
+        FeaturedEntry("network_tile", R.string.network_tile_title, R.string.home_sub_network, R.drawable.ic_share),
         FeaturedEntry("online_storages_tile", R.string.online_storages_title, R.string.home_sub_online, R.drawable.ic_cloud),
         FeaturedEntry("file_server_tile", R.string.file_server_title, R.string.home_sub_server, R.drawable.ic_file_server)
     )
@@ -311,11 +311,11 @@ object HomeQuickHubHelper {
         val side = dp(d, 16f)
 
         // Sub-label: Common Tools
-        container.addView(buildSubLabel(activity, R.string.home_section_common_tools, d, side, topDp = 8f, bottomDp = 8f))
+        container.addView(buildSubLabel(activity, R.string.home_section_common_tools, d, side, topDp = 6f, bottomDp = 6f))
 
         // 2x3 Tool Cards Grid
-        val gutter = dp(d, 10f)
-        val rowGap = dp(d, 9f)
+        val gutter = dp(d, 9f)
+        val rowGap = dp(d, 7f)
         var i = 0
         while (i < commonTools.size) {
             val row = LinearLayout(activity).apply {
@@ -340,7 +340,7 @@ object HomeQuickHubHelper {
         }
 
         // Sub-label: Network & Cloud
-        container.addView(buildSubLabel(activity, R.string.home_section_network_cloud, d, side, topDp = 16f, bottomDp = 8f))
+        container.addView(buildSubLabel(activity, R.string.home_section_network_cloud, d, side, topDp = 11f, bottomDp = 6f))
 
         // Grouped 3-row Inset Card
         val groupCard = LinearLayout(activity).apply {
@@ -417,7 +417,7 @@ object HomeQuickHubHelper {
             isClickable = true
             isFocusable = true
             setPadding(dp(d, 14f), 0, dp(d, 14f), 0)
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(d, 46f)).apply {
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(d, 43f)).apply {
                 marginStart = side
                 marginEnd = side
             }
@@ -453,14 +453,14 @@ object HomeQuickHubHelper {
             background = ContextCompat.getDrawable(activity, R.drawable.bg_glacier_group_card)
             clipToOutline = true
             outlineProvider = ViewOutlineProvider.BACKGROUND
-            setPadding(dp(d, 16f), dp(d, 14f), dp(d, 16f), dp(d, 14f))
+            setPadding(dp(d, 15f), dp(d, 12f), dp(d, 15f), dp(d, 12f))
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply {
                 marginStart = side
                 marginEnd = side
-                topMargin = dp(d, 12f)
+                topMargin = dp(d, 10f)
             }
         }
 
@@ -541,7 +541,7 @@ object HomeQuickHubHelper {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = dp(d, 10f)
+                topMargin = dp(d, 7f)
             }
         }
         val txtUsed = TextView(activity).apply {
@@ -563,8 +563,8 @@ object HomeQuickHubHelper {
         internalRow.addView(metaLine)
 
         val bar = SegmentedStorageBarView(activity).apply {
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(d, 10f)).apply {
-                topMargin = dp(d, 8f)
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(d, 9f)).apply {
+                topMargin = dp(d, 7f)
             }
         }
         internalRow.addView(bar)
@@ -726,10 +726,10 @@ object HomeQuickHubHelper {
             ).apply {
                 marginStart = dp(d, 10f)
                 marginEnd = dp(d, 10f)
-                topMargin = dp(d, 16f)
+                topMargin = dp(d, 12f)
             }
         }
-        val boxSize = dp(d, 46f)
+        val boxSize = dp(d, 44f)
         val iconSize = dp(d, 22f)
         val outVal = TypedValue()
         val hasBorderless = activity.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, outVal, true)
@@ -841,7 +841,7 @@ object HomeQuickHubHelper {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply {
-                topMargin = dp(d, 14f)
+                topMargin = dp(d, 10f)
             }
             addView(inner)
         }
@@ -884,8 +884,8 @@ object HomeQuickHubHelper {
             isClickable = true
             isFocusable = true
             background = ContextCompat.getDrawable(activity, R.drawable.bg_glacier_tool_card)
-            setPadding(dp(d, 12f), dp(d, 11f), dp(d, 10f), dp(d, 11f))
-            minimumHeight = dp(d, 58f)
+            setPadding(dp(d, 11f), dp(d, 8f), dp(d, 10f), dp(d, 8f))
+            minimumHeight = dp(d, 50f)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginEnd = endMargin
             }
@@ -941,7 +941,7 @@ object HomeQuickHubHelper {
             if (hasRipple) {
                 background = ContextCompat.getDrawable(activity, outVal.resourceId)
             }
-            setPadding(dp(d, 14f), dp(d, 12f), dp(d, 12f), dp(d, 12f))
+            setPadding(dp(d, 14f), dp(d, 9f), dp(d, 12f), dp(d, 9f))
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             addView(ImageView(activity).apply {
                 setImageResource(entry.iconRes)
@@ -1014,10 +1014,11 @@ object HomeQuickHubHelper {
         val protectedHint = activity.getString(R.string.quick_folder_protected_hint)
         val labels = group.candidates.map { candidate ->
             val title = activity.getString(candidate.titleRes)
-            if (candidate.isProtected) {
-                "$title\n${candidate.relativePath} ($protectedHint)"
-            } else {
-                "$title\n${candidate.relativePath}"
+            val showPath = !title.contains(candidate.relativePath, ignoreCase = true)
+            when {
+                candidate.isProtected -> "$title\n${candidate.relativePath} ($protectedHint)"
+                showPath -> "$title\n${candidate.relativePath}"
+                else -> title
             }
         }.toTypedArray()
 

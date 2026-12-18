@@ -286,7 +286,7 @@ abstract class BaseOnboardingStepActivity : AppCompatActivity() {
         }
         if (stepIndex < 5) LongPressDurationManager.saveStep(this, LongPressDurationManager.DEFAULT_STEP)
         if (stepIndex < 6 && !isTv) LeftHandedFabPreferenceManager.setLeftHanded(this, false)
-        if (stepIndex < 7 && !isTv) QuickAccessManager.setMode(this, QuickAccessManager.MODE_EDGE_MENU)
+        if (stepIndex < 7 && !isTv) QuickAccessManager.setMode(this, QuickAccessManager.MODE_DISABLED)
         if (stepIndex < 8) RecycleBinSettingsManager.setEnabled(this, false)
         if (stepIndex < 9 && !isReconfigureMode) {
             HiddenFilesManager.init(this)

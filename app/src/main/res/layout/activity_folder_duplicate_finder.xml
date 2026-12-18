@@ -416,7 +416,7 @@
         <FrameLayout
             android:layout_width="72dp"
             android:layout_height="72dp"
-            android:background="@drawable/bg_icon_circle_accent"
+            android:background="@drawable/bg_btn_icon_frosted"
             android:layout_marginBottom="16dp">
 
             <ImageView

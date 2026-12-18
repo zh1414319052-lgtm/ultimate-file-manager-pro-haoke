@@ -28,7 +28,7 @@
             android:contentDescription="@string/cd_back"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/bg_icon_circle_accent"
+            android:background="@drawable/bg_btn_icon_frosted"
             app:tint="@color/mobile_icon_tint" />
 
         <TextView
@@ -117,7 +117,7 @@
                     android:contentDescription="@string/rename_title"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/bg_icon_circle_accent"
+                    android:background="@drawable/bg_btn_icon_frosted"
                     android:visibility="gone"
                     tools:visibility="visible"
                     app:tint="@color/mobile_icon_tint" />

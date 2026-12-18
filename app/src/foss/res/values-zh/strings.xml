@@ -9,6 +9,7 @@
     <string name="foss_donation_title">支持 UFM</string>
     <string name="foss_donation_subtitle">捐赠以支持开源开发</string>
     <string name="foss_donation_explanation">这是 Ultimate File Manager 的自由及开源软件（FOSS）版本，已禁用 Google Play 结算与 Amazon 应用内购买。\n\n如果你觉得这款应用实用，欢迎通过捐赠支持原作者，帮助项目保持持续维护与无广告体验。</string>
+    <string name="foss_donation_choose_platform">选择赞助方式</string>
     <string name="foss_donation_btn_github">在 GitHub 赞助</string>
     <string name="foss_donation_version_format">Android SDK 版本：%1$d（FOSS 版）</string>
 

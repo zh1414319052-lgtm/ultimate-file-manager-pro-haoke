@@ -6331,11 +6331,11 @@ class StorageBrowserActivity : AppCompatActivity() {
                                 it.networkShare == null && it.totalBytes > 0L
                         }?.usedBytes ?: 0L
                         if (internalUsed > 0L) {
-                            heroBreakdownLoadedThisSession = true
                             val snapshot = fullList.toList()
                             lifecycleScope.launch(Dispatchers.IO) {
                                 val bd = HomeQuickHubHelper.queryMediaBreakdown(applicationContext, internalUsed)
                                 if (bd != null && !isFinishing && !isDestroyed) {
+                                    heroBreakdownLoadedThisSession = true
                                     cachedHeroBreakdown = bd
                                     withContext(Dispatchers.Main) {
                                         if (!isFinishing && !isDestroyed) {

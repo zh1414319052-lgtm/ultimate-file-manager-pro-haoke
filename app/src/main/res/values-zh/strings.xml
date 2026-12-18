@@ -180,9 +180,7 @@
     <string name="welcome_select_language_subtitle">
 选择您的首选语言开始
 </string>
-    <string name="welcome_translation_disclaimer">
-所有翻译均基于最大努力，可能包含错误。
-</string>
+    <string name="welcome_translation_disclaimer">界面翻译已尽力校对，仍可能存在疏漏。</string>
     <string name="welcome_change_later_hint">
 您可以稍后在“设置”->“语言”中更改语言
 </string>
@@ -205,9 +203,7 @@
     <string name="btn_continue">
 继续
 </string>
-    <string name="welcome_footer_hint">
-授予所有必需的权限以继续
-</string>
+    <string name="welcome_footer_hint">授予所有必需权限以继续</string>
     <string name="btn_grant">
 授予
 </string>
@@ -217,9 +213,7 @@
 </string>
 
     <!-- Onboarding Quick Setup Wizard Strings -->
-    <string name="onboarding_step_format">
-%2$d 第 %1$d 步
-</string>
+    <string name="onboarding_step_format">第 %1$d / %2$d 步</string>
     <string name="onboarding_btn_next">下一步</string>
     <string name="onboarding_btn_back">返回</string>
     <string name="onboarding_btn_skip_defaults">
@@ -484,9 +478,7 @@
 自动匹配您的设备浅色或深色主题。
 </string>
     <string name="onboarding_appearance_light">浅色</string>
-    <string name="onboarding_appearance_light_desc">
-清洁磨砂明亮表面，以确保白天可读性。
-</string>
+    <string name="onboarding_appearance_light_desc">清爽磨砂浅色表面，白天阅读更清晰。</string>
     <string name="onboarding_appearance_dark">深色</string>
     <string name="onboarding_appearance_dark_desc">
 舒适的低眩光深色界面，适合日常使用。
@@ -716,9 +708,7 @@ USB
     <string name="perm_all_files_title">
 所有文件访问
 </string>
-    <string name="perm_install_apps_title">
-安装应用程序
-</string>
+    <string name="perm_install_apps_title">安装应用</string>
     <string name="perm_query_apps_title">应用管理</string>
 
     <!-- Permission Descriptions (Policy-Aligned) -->
@@ -748,18 +738,12 @@ USB
 </string>
 
     <!-- Permission Status -->
-    <string name="status_granted">
-的确
-</string>
+    <string name="status_granted">已授予</string>
     <string name="status_denied">
 被拒绝
 </string>
-    <string name="status_required">
-必需的
-</string>
-    <string name="status_optional">
-选修的
-</string>
+    <string name="status_required">必需</string>
+    <string name="status_optional">可选</string>
     <string name="status_not_requested">
 未要求
 </string>
@@ -799,9 +783,7 @@ USB 驱动器
     <string name="remote_tile_subtitle">
 远程管理文件
 </string>
-    <string name="storage_free_format">
-%1$s 不含 %2$s
-</string>
+    <string name="storage_free_format">剩余 %1$s / 共 %2$s</string>
     <string name="storage_no_storages">
 未找到存储设备
 </string>
@@ -1860,9 +1842,7 @@ APK
 </string>
 
     <!-- Theme -->
-    <string name="theme_title">
-外貌
-</string>
+    <string name="theme_title">外观</string>
     <string name="theme_tile_subtitle">
 浅色、深色、AMOLED 或自动
 </string>
@@ -2047,9 +2027,7 @@ AMOLED 黑色
     <string name="theme_applied">
 应用主题
 </string>
-    <string name="material_you_title">
-物质的你
-</string>
+    <string name="material_you_title">Material You</string>
     <string name="material_you_summary">
 使用壁纸的颜色打造个性化外观
 </string>
@@ -2195,9 +2173,7 @@ AMOLED 黑色
     <string name="settings_section_appearance">
 外观与自定义
 </string>
-    <string name="settings_section_theme_display">
-主题与展示
-</string>
+    <string name="settings_section_theme_display">主题与显示</string>
     <string name="settings_section_interface_animations">
 界面细节和动画
 </string>
@@ -3221,9 +3197,7 @@ UFM幻灯片放映
 </string>
 
     <!-- Category detail -->
-    <string name="category_files_title">
-%1$s 文件
-</string>
+    <string name="category_files_title">%1$s文件</string>
 
     <!-- Search long-press -->
     <string name="action_open_folder">
@@ -4970,9 +4944,7 @@ UFM 颜色代码
     <string name="layout_size_small_desc">
 高密度紧凑行
 </string>
-    <string name="column_count">
-专栏
-</string>
+    <string name="column_count">列</string>
     <string name="columns_4">
 4 列
 </string>
@@ -5470,9 +5442,7 @@ UFM 电视服务器活跃
     <string name="please_review_and_accept_our">
 请在继续之前查看并接受我们的政策。
 </string>
-    <string name="required">
-必需的
-</string>
+    <string name="required">必需</string>
     <string name="read_and_approve_the_policies">
 阅读并批准政策才能继续。
 </string>
@@ -5633,9 +5603,7 @@ UFM 电视服务器活跃
     <string name="setup_1">
 设置
 </string>
-    <string name="grant_all_required_permissions_to">
-授予所有必需的权限以继续
-</string>
+    <string name="grant_all_required_permissions_to">授予所有必需权限以继续</string>
     <string name="extract_all">全部解压</string>
     <string name="tap_a_tile_to_open">
 点击图块将其打开 · 点击恢复以显示在主屏幕上
@@ -8841,9 +8809,7 @@ XAPK 安装状态：%1$s
     <string name="error_loading_emessage">
 加载时出错：%1$s
 </string>
-    <string name="freestr_free_of_totalstr">
-%1$s 不含 %2$s
-</string>
+    <string name="freestr_free_of_totalstr">剩余 %1$s / 共 %2$s</string>
     <string name="usedpct_used">
 已使用 %1$d%%
 </string>
@@ -10171,9 +10137,7 @@ SHA-256 指纹
 关于
 </string>
     <string name="about_app_name">终极文件管理器专业版</string>
-    <string name="about_email">
-支持@kilowatch.co.za
-</string>
+    <string name="about_email">support@kilowatch.co.za</string>
     <string name="about_more_info_title">
 更多信息
 </string>
@@ -10189,9 +10153,7 @@ SHA-256 指纹
     <string name="about_version_format">
 版本：%1$s (%2$s)
 </string>
-    <string name="flavor_mobile">
-移动的
-</string>
+    <string name="flavor_mobile">手机版</string>
     <string name="flavor_tv">
 安卓电视
 </string>
@@ -11660,9 +11622,7 @@ XML/标记
     <string name="icon_settings_language">
 语言
 </string>
-    <string name="icon_settings_appearance">
-外貌
-</string>
+    <string name="icon_settings_appearance">外观</string>
     <string name="icon_settings_icons">
 图标
 </string>
@@ -14238,9 +14198,7 @@ DLNA渲染器
     <string name="support_section_direct">
 直接联系
 </string>
-    <string name="support_direct_email_title">
-支持@kilowatch.co.za
-</string>
+    <string name="support_direct_email_title">support@kilowatch.co.za</string>
     <string name="support_direct_email_subtitle">
 直接给开发团队发电子邮件
 </string>
@@ -14819,9 +14777,7 @@ SAF 存储
 管理
 </string>
     <!-- Root Detection & Diagnostics (Mobile) -->
-    <string name="root_status_title">
-根状态
-</string>
+    <string name="root_status_title">Root 状态</string>
     <string name="root_status_not_rooted">未获取 Root</string>
     <string name="root_status_detected">已获取 Root (%1$s)</string>
     <string name="root_type_magisk">
@@ -15002,12 +14958,8 @@ root 访问失败
     <string name="settings_foss_update_title">
 检查更新
 </string>
-    <string name="settings_foss_update_subtitle_on">
-应用程序打开时自动发布检查 (GitHub)
-</string>
-    <string name="settings_foss_update_subtitle_off">
-自动释放检查已禁用
-</string>
+    <string name="settings_foss_update_subtitle_on">启动时自动检查更新</string>
+    <string name="settings_foss_update_subtitle_off">自动更新检查已禁用</string>
     <string name="settings_foss_update_check_now">
 检查更新
 </string>
@@ -17374,9 +17326,7 @@ UFM 强制执行严格的零播种。下载完成（100%）后，所有群连接
     <string name="remote_location_update_failed">
 更新电视下载位置失败：%1$s
 </string>
-    <string name="tv_download_free_space">
-%2$s免费%1$s
-</string>
+    <string name="tv_download_free_space">剩余 %1$s / 共 %2$s</string>
 
     <!-- Smart Bookmark Hub (Mobile Only) -->
     <string name="bookmark_hub_title">
@@ -18061,9 +18011,7 @@ Google Play 订单 ID %1$s 已链接到忠诚通行证 (%2$s)。\n\n如果这是
     <string name="tab_guide_menu_item">
 Tab 手势指南
 </string>
-    <string name="tab_guide_step_progress">
-%2$d 第 %1$d 步
-</string>
+    <string name="tab_guide_step_progress">第 %1$d / %2$d 步</string>
     <string name="tab_guide_btn_skip">
 跳过
 </string>
