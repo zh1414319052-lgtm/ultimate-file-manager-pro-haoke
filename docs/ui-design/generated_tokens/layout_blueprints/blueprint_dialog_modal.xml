@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto-generated from .haoke-ui.json board="dialog_modal" (360x792 dp) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/board_dialog_modal_bg">
+    <View android:id="@+id/dialog_modal_dlg_scrim" android:layout_width="360dp" android:layout_height="792dp" android:layout_marginStart="0dp" android:layout_marginTop="0dp" android:background="@drawable/bg_dialog_modal_dlg_scrim" />
+    <View android:id="@+id/dialog_modal_dlg_card" android:layout_width="304dp" android:layout_height="200dp" android:layout_marginStart="28dp" android:layout_marginTop="296dp" android:background="@drawable/bg_dialog_modal_dlg_card" />
+    <TextView android:id="@+id/dialog_modal_dlg_title" android:layout_width="256dp" android:layout_height="24dp" android:layout_marginStart="52dp" android:layout_marginTop="320dp" android:gravity="start|center_vertical" android:text="列表项显示详情" android:textSize="@dimen/dialog_modal_dlg_title_text_sp" android:textColor="@color/dialog_modal_dlg_title_text_color" android:textStyle="bold" />
+</FrameLayout>

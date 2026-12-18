@@ -30,7 +30,7 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:text="@string/widget_ftp_sftp_title"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp"
             android:textStyle="bold"
             android:maxLines="1"
@@ -42,7 +42,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#2A2A4A" />
+        android:background="@color/widget_divider" />
 
     <!-- ── FTP row ──────────────────────────────────────────────── -->
     <LinearLayout
@@ -59,7 +59,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/widget_ftp_sftp_ftp_label"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -82,7 +82,7 @@
             android:paddingEnd="10dp"
             android:textSize="11sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/ufm_on_primary"
             android:background="@drawable/widget_bg_open_btn" />
 
     </LinearLayout>
@@ -92,7 +92,7 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="42dp"
-        android:background="#1A1A30" />
+        android:background="@color/widget_divider" />
 
     <!-- ── SFTP row ─────────────────────────────────────────────── -->
     <LinearLayout
@@ -109,7 +109,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/widget_ftp_sftp_sftp_label"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -132,7 +132,7 @@
             android:paddingEnd="10dp"
             android:textSize="11sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/ufm_on_primary"
             android:background="@drawable/widget_bg_open_btn" />
 
     </LinearLayout>

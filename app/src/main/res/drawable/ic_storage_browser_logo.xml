@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glacier Editorial Light dual-pane cobalt folder emblem matching Style A toolbar & About header -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Rear tab -->
+    <path
+        android:fillColor="#FF60A5FA"
+        android:pathData="M6.0,6.8 C4.9,6.8 4.0,7.7 4.0,8.8 L4.0,13.4 L28.0,13.4 L28.0,10.8 C28.0,9.7 27.1,8.8 26.0,8.8 L15.2,8.8 L13.4,7.2 C13.0,6.9 12.6,6.8 12.1,6.8 Z" />
+    <!-- Mid inner sheet -->
+    <path
+        android:fillColor="#FFBFDBFE"
+        android:pathData="M6.8,10.8 C6.1,10.8 5.5,11.4 5.5,12.1 L5.5,14.2 L26.5,14.2 L26.5,12.1 C26.5,11.4 25.9,10.8 25.2,10.8 Z" />
+    <!-- Left front dual-pane flap -->
+    <path
+        android:fillColor="#FF1D4ED8"
+        android:pathData="M4.8,13.4 C3.7,13.4 2.9,14.3 3.1,15.4 L4.4,24.2 C4.6,25.2 5.4,26.0 6.5,26.0 L15.2,26.0 L15.2,13.4 Z" />
+    <!-- Right front dual-pane flap -->
+    <path
+        android:fillColor="#FF2563EB"
+        android:pathData="M16.8,13.4 L16.8,26.0 L25.5,26.0 C26.6,26.0 27.4,25.2 27.6,24.2 L28.9,15.4 C29.1,14.3 28.3,13.4 27.2,13.4 Z" />
+</vector>

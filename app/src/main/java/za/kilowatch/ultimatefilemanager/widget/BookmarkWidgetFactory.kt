@@ -88,8 +88,12 @@ class BookmarkWidgetFactory(
         }
         views.setInt(R.id.widget_item_icon, "setColorFilter", tintColor)
 
-        // Chevron — fixed dark-slate tint
-        views.setInt(R.id.widget_item_chevron, "setColorFilter", 0xFF3D3D5C.toInt())
+        // Chevron — theme-aware muted tint
+        views.setInt(
+            R.id.widget_item_chevron,
+            "setColorFilter",
+            androidx.core.content.ContextCompat.getColor(context, R.color.mobile_text_hint)
+        )
 
         // ── Fill-in intent for this item ──
         // The system combines this with the PendingIntent template so that

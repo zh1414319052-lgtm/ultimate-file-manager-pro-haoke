@@ -23,10 +23,11 @@
         android:id="@+id/layoutHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/mobile_glass_header"
-        android:elevation="6dp"
-        app:liftOnScroll="true"
-        app:liftOnScrollTargetViewId="@id/recyclerStorage"
+        android:background="@android:color/transparent"
+        android:elevation="0dp"
+        android:stateListAnimator="@null"
+        app:elevation="0dp"
+        app:liftOnScroll="false"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -64,10 +65,10 @@
 
                 <ImageView
                     android:id="@+id/imgToolbarLogo"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:src="@drawable/ic_storage_browser_logo"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="10dp"
                     android:contentDescription="@string/app_name"
                     android:visibility="visible" />
 
@@ -88,13 +89,13 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_gravity="end"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="4dp"
                 android:padding="8dp"
                 android:src="@drawable/ic_tune"
                 android:contentDescription="@string/cd_manage_tiles"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/bg_btn_icon_frosted"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="@color/mobile_icon_tint"
                 android:visibility="gone" />
 
@@ -152,6 +153,35 @@
 
 
     <!-- ══════════════════════════════════════════════════
+         COORDINATED SCROLL REGION — Tip Jar + Quick Hub + Featured Sections + Storage RecyclerView
+         Avoids nested ScrollView + RecyclerView while keeping the top bar pinned cleanly.
+         ══════════════════════════════════════════════════ -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/coordinatorHome"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarHomeScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:elevation="0dp"
+            android:stateListAnimator="@null"
+            app:elevation="0dp"
+            app:liftOnScroll="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_scrollFlags="scroll">
+
+    <!-- ══════════════════════════════════════════════════
          TIP JAR PROGRESS CARD
          ══════════════════════════════════════════════════ -->
     <com.google.android.material.card.MaterialCardView
@@ -159,7 +189,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/margin_md"
-        android:layout_marginTop="@dimen/margin_md"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone"
@@ -168,10 +199,7 @@
         app:cardElevation="0dp"
         app:strokeWidth="1.5dp"
         app:strokeColor="@color/tile_tip_jar_stroke"
-        app:rippleColor="@color/mobile_glass_ripple"
-        app:layout_constraintTop_toBottomOf="@id/layoutHeader"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:rippleColor="@color/mobile_glass_ripple">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -331,18 +359,15 @@
 
 
     <!-- ══════════════════════════════════════════════════
-         QUICK CATEGORY & RECEIVED-FOLDER HUB (mobile only)
+         GLACIER SEARCH + STORAGE HERO + CATEGORIES + QUICK FOLDERS (mobile only)
          ══════════════════════════════════════════════════ -->
     <LinearLayout
         android:id="@+id/layoutHomeQuickHub"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginTop="12dp"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/cardTipJarProgress"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:layout_marginTop="4dp"
+        android:visibility="gone" />
 
     <!-- ══════════════════════════════════════════════════
          SECTION HEADING
@@ -352,9 +377,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/margin_md"
-        android:layout_marginTop="@dimen/margin_md"
-        app:layout_constraintTop_toBottomOf="@id/layoutHomeQuickHub"
-        app:layout_constraintStart_toStartOf="parent">
+        android:layout_marginTop="16dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -368,17 +391,18 @@
                 android:layout_height="wrap_content"
                 android:text="@string/storage_section_devices"
                 android:textColor="@color/mobile_text_primary"
-                android:textSize="22sp"
+                android:textSize="16sp"
                 android:fontFamily="sans-serif-black"
                 android:letterSpacing="0.01" />
 
-            <!-- Accent underline bar -->
+            <!-- Accent underline bar (hidden in Glacier Style A; kept for ID compatibility) -->
             <View
                 android:id="@+id/viewSectionUnderline"
                 android:layout_width="48dp"
                 android:layout_height="4dp"
                 android:layout_marginTop="6dp"
-                android:background="@drawable/bg_section_underline" />
+                android:background="@drawable/bg_section_underline"
+                android:visibility="gone" />
         </LinearLayout>
 
         <!-- View Mode Toggle Container -->
@@ -390,13 +414,13 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:background="@drawable/bg_view_toggle_container"
-            android:padding="3dp">
+            android:padding="2dp">
 
             <ImageView
                 android:id="@+id/btnToggleGrid"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="8dp"
+                android:layout_width="32dp"
+                android:layout_height="28dp"
+                android:padding="6dp"
                 android:src="@drawable/ic_grid_view_custom"
                 android:clickable="true"
                 android:focusable="true"
@@ -405,41 +429,54 @@
 
             <ImageView
                 android:id="@+id/btnToggleList"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="8dp"
+                android:layout_width="32dp"
+                android:layout_height="28dp"
+                android:padding="6dp"
                 android:src="@drawable/ic_list_view_custom"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="@drawable/bg_view_toggle_item_active"
-                app:tint="@color/ufm_on_primary" />
+                app:tint="@color/ufm_primary" />
         </LinearLayout>
 
     </RelativeLayout>
+
+    <!-- ══════════════════════════════════════════════════
+         GLACIER FEATURED TOOLS + NETWORK & CLOUD (mobile only)
+         ══════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutGlacierFeatured"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone" />
+
+            </LinearLayout>
+
+        </com.google.android.material.appbar.AppBarLayout>
 
     <!-- ══════════════════════════════════════════════════
          STORAGE LIST — wrapped in BlurTarget for live BlurView backdrop
          ══════════════════════════════════════════════════ -->
     <eightbitlab.com.blurview.BlurTarget
         android:id="@+id/blurTargetStorage"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/layoutSectionHeader"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerStorage"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingTop="@dimen/margin_sm"
+            android:paddingTop="4dp"
             android:paddingBottom="@dimen/margin_xl"
             tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_storage_card" />
 
     </eightbitlab.com.blurview.BlurTarget>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <!-- Empty State — Lottie animation + label, shown when no storage volumes are found -->
     <LinearLayout

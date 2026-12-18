@@ -27,7 +27,7 @@
             android:id="@+id/widget_item_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp"
             android:maxLines="1"
             android:ellipsize="end" />
@@ -36,7 +36,7 @@
             android:id="@+id/widget_item_path"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#6B6B8E"
+            android:textColor="@color/mobile_text_secondary"
             android:textSize="11sp"
             android:maxLines="1"
             android:ellipsize="middle" />

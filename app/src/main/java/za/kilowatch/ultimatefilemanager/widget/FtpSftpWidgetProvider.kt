@@ -42,14 +42,16 @@ class FtpSftpWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_ftp_status,
                 if (ftpRunning) context.getString(R.string.widget_ftp_sftp_running)
                 else context.getString(R.string.widget_ftp_sftp_stopped))
+            val runningColor = androidx.core.content.ContextCompat.getColor(context, R.color.ufm_indexed_text)
+            val stoppedColor = androidx.core.content.ContextCompat.getColor(context, R.color.mobile_text_secondary)
             views.setInt(R.id.widget_ftp_status, "setTextColor",
-                if (ftpRunning) 0xFF4ADE80.toInt() else 0xFF6B7280.toInt())
+                if (ftpRunning) runningColor else stoppedColor)
 
             views.setTextViewText(R.id.widget_sftp_status,
                 if (sftpRunning) context.getString(R.string.widget_ftp_sftp_running)
                 else context.getString(R.string.widget_ftp_sftp_stopped))
             views.setInt(R.id.widget_sftp_status, "setTextColor",
-                if (sftpRunning) 0xFF4ADE80.toInt() else 0xFF6B7280.toInt())
+                if (sftpRunning) runningColor else stoppedColor)
 
             views.setTextViewText(R.id.widget_ftp_btn,
                 if (ftpRunning) context.getString(R.string.widget_ftp_sftp_stop)

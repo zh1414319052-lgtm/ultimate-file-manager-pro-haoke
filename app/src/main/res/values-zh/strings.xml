@@ -719,9 +719,7 @@ USB
     <string name="perm_install_apps_title">
 安装应用程序
 </string>
-    <string name="perm_query_apps_title">
-应用程序访问
-</string>
+    <string name="perm_query_apps_title">应用管理</string>
 
     <!-- Permission Descriptions (Policy-Aligned) -->
     <string name="perm_notifications_desc">
@@ -1605,9 +1603,7 @@ VPN 处于活动状态时，远程管理器无法工作。 VPN 会阻止检测�
 </string>
 
     <!-- Storage Analyzer -->
-    <string name="analyzer_title">
-存储分析仪
-</string>
+    <string name="analyzer_title">存储分析</string>
     <string name="analyzer_subtitle">
 可视化您的磁盘使用情况
 </string>
@@ -1876,9 +1872,7 @@ APK
     <string name="folder_transitions_subtitle">
 浏览文件夹时的流畅动画
 </string>
-    <string name="vault_title">
-加密保管库
-</string>
+    <string name="vault_title">加密保险库</string>
     <string name="vault_tile_subtitle">
 保护私人文件夹
 </string>
@@ -2234,9 +2228,7 @@ AMOLED 黑色
     <string name="settings_section_media_playback">
 媒体播放
 </string>
-    <string name="settings_section_player_controls">
-玩家控制和手势
-</string>
+    <string name="settings_section_player_controls">播放器控制与手势</string>
     <string name="settings_media_player_title">
 媒体和播放器设置
 </string>
@@ -9302,9 +9294,7 @@ UFM 无法通过您的 Google 云端硬盘帐户进行身份验证。连接令�
 </string>
 
     <!-- Shizuku & Shevery Elevated Access Manager -->
-    <string name="shizuku_title">
-高架访问
-</string>
+    <string name="shizuku_title">Shizuku 提权访问</string>
     <string name="shizuku_subtitle">
 UFM / 波特 / 雫 / 谢弗里
 </string>
@@ -9535,18 +9525,14 @@ ADB/无线调试
     <string name="elevated_download_btn">
 下载并安装（%1$s）
 </string>
-    <string name="elevated_disconnect_confirm_title">
-断开高架访问？
-</string>
+    <string name="elevated_disconnect_confirm_title">断开提权访问？</string>
     <string name="elevated_disconnect_confirm_desc">
 这将断开 UFM 中的 %1$s 提升访问权限。您可以随时重新启用它。
 </string>
     <string name="elevated_btn_disconnect">
 断开
 </string>
-    <string name="shizuku_allow_app_access">
-允许应用程序访问
-</string>
+    <string name="shizuku_allow_app_access">允许应用访问</string>
     <string name="shizuku_app_access_granted_toast">
 已启用 %1$s 的提升访问权限
 </string>
@@ -11318,9 +11304,7 @@ FTP 服务器配置文件
 </string>
     <string name="default_icon_color_section_light">浅色</string>
     <string name="default_icon_color_section_dark">深色</string>
-    <string name="default_icon_color_section_amoled">
-主动式有机发光二极体
-</string>
+    <string name="default_icon_color_section_amoled">AMOLED 纯黑</string>
     <string name="default_icon_color_preview_label">
 预览
 </string>
@@ -12654,9 +12638,7 @@ UFM定制风格
 </string>
 
     <!-- UFM Media Player — Gesture Controls -->
-    <string name="pref_player_gestures_title">
-玩家手势
-</string>
+    <string name="pref_player_gestures_title">播放器手势</string>
     <string name="pref_player_gestures_summary">
 滑动即可调节音量、亮度和搜索。双击进行搜索。
 </string>
@@ -14010,9 +13992,7 @@ ISO感光度
 </string>
 
     <!-- Video Thumbnail Time Modernization -->
-    <string name="vtt_section_options">
-占领点
-</string>
+    <string name="vtt_section_options">截取时间点</string>
     <string name="vtt_info_notice">
 选择用于在整个应用程序中生成视频缩略图的时间戳。设置百分比可以避免视频开头出现空白、黑暗或介绍帧。
 </string>
@@ -14456,9 +14436,7 @@ Vim 导航键
     <string name="keyboard_shortcuts_section_dual_pane">
 双面板
 </string>
-    <string name="keyboard_shortcuts_section_general">
-一般的
-</string>
+    <string name="keyboard_shortcuts_section_general">常规</string>
     <string name="keyboard_shortcuts_help_title">
 键盘快捷键指南
 </string>
@@ -19597,9 +19575,7 @@ Cookie 标头（可选，加密）
 </string>
 
     <!-- mpvRx-Level Dual-Engine Video Player -->
-    <string name="player_quick_menu_title">
-玩家工具
-</string>
+    <string name="player_quick_menu_title">播放器工具</string>
     <string name="player_section_engine">
 播放引擎
 </string>
@@ -20546,6 +20522,47 @@ MD5 校验和：%1$s
     <string name="settings_list_meta_none">仅显示名称</string>
     <string name="folder_item_count">%1$d 项</string>
     <string name="folder_item_count_one">1 项</string>
+
+    <!-- Haoke Style A UI & Signed Client Updates -->
+    <string name="home_search_hint">搜索文件、目录或应用…</string>
+    <string name="home_storage_indexed">已索引</string>
+    <string name="home_storage_used_of">已用 %1$s / %2$s</string>
+    <string name="home_storage_free">剩余 %1$s</string>
+    <string name="home_storage_removable_summary">%1$s / %2$s · 剩余 %3$s</string>
+    <string name="home_section_common_tools">常用工具</string>
+    <string name="home_section_network_cloud">网络与云端</string>
+    <string name="home_section_all_tiles">全部设备与磁贴</string>
+    <string name="home_sub_twin">分屏与差异对比</string>
+    <string name="home_sub_recent">按时间快速回看</string>
+    <string name="home_sub_analyzer">大文件与重复清理</string>
+    <string name="home_sub_apps">APKS / XAPK 导出</string>
+    <string name="home_sub_recycle">支持撤销恢复</string>
+    <string name="home_sub_vault">本地隐私保护</string>
+    <string name="home_sub_network">SMB · FTP · SFTP · NFS</string>
+    <string name="home_sub_online">WebDAV · S3 · Rclone</string>
+    <string name="home_sub_server">FTP · SFTP · DLNA</string>
+    <string name="home_settings_cd">设置</string>
+    <string name="about_section_open_source">开源信息</string>
+    <string name="about_source_code_subtitle">在 GitHub 查看本版对应源码</string>
+    <string name="about_upstream_source_title">上游原版仓库</string>
+    <string name="about_upstream_source_subtitle">Kilowatch / ultimate-file-manager-pro</string>
+    <string name="about_report_bug_subtitle">查看与提交问题反馈</string>
+    <string name="haoke_update_check_title">检查浩科版更新</string>
+    <string name="haoke_update_check_subtitle">通过 haoke.org 校验签名更新</string>
+    <string name="haoke_update_checking">正在检查浩科版更新…</string>
+    <string name="haoke_update_current">当前已是最新浩科版。</string>
+    <string name="haoke_update_unavailable">暂时无法获取更新信息，请稍后再试。</string>
+    <string name="haoke_update_invalid">更新信息签名校验失败，已拦截。</string>
+    <string name="haoke_update_incompatible">发现新版本，但暂不兼容当前设备架构或系统。</string>
+    <string name="haoke_update_unsupported">当前构建不支持浩科版在线更新检查。</string>
+    <string name="haoke_update_dialog_title">发现浩科版更新（%1$s）</string>
+    <string name="haoke_update_dialog_body">新版本 %1$s 已发布。\n\n%2$s</string>
+    <string name="haoke_update_action_view">查看更新页</string>
+    <string name="haoke_update_action_later">稍后</string>
+    <string name="haoke_update_action_ignore">忽略此版本</string>
+    <string name="haoke_tools_site_title">浩科工具站</string>
+    <string name="haoke_tools_site_subtitle">https://www.haoke.org</string>
+    <string name="haoke_tools_link_failed">无法打开浏览器链接。</string>
 </resources>
 
 

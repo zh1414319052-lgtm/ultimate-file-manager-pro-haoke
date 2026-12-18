@@ -31,7 +31,7 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:text="@string/smart_sort_title"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp"
             android:textStyle="bold"
             android:maxLines="1"
@@ -41,7 +41,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#2A2A4A" />
+        android:background="@color/widget_divider" />
 
     <ListView
         android:id="@+id/widget_list"
@@ -73,7 +73,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/smart_sort_widget_empty"
-            android:textColor="#6B6B8E"
+            android:textColor="@color/mobile_text_secondary"
             android:textSize="11sp"
             android:gravity="center" />
     </LinearLayout>

@@ -147,7 +147,7 @@ object LocaleHelper {
         val effectiveLang = resolveEffectiveLanguage(context)
         val locale = resolveLocale(effectiveLang)
 
-        val config = Configuration(context.resources.configuration)
+        val config = Configuration()
         config.setLocale(locale)
         config.setLocales(LocaleList(locale))
 

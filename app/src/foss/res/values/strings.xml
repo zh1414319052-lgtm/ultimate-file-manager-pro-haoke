@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- FOSS About Strings -->
-    <string name="about_foss_gpl_notice">This is a Free and Open Source software (FOSS) build of Ultimate File Manager.\n\nLicensed under the GNU General Public License v3.0 (GPL-3.0). You can view, modify, and redistribute the source code on GitHub.\n\nSource: %s</string>
+    <string name="about_foss_gpl_notice">This is a Haoke-optimized Free and Open Source (FOSS) edition of Ultimate File Manager, based on upstream Ultimate File Manager Pro by Kilowatch.\n\nLicensed under the GNU General Public License v3.0 (GPL-3.0). You can view, modify, and redistribute the corresponding source code on GitHub.\n\nCorresponding source: %s</string>
     <string name="about_source_code">Source Code</string>
     <string name="about_report_bug">Report a Bug</string>
 

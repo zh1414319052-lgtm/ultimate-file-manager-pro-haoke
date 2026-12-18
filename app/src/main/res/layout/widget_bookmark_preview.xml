@@ -34,7 +34,7 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:text="@string/widget_bookmark_title"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -42,7 +42,7 @@
             android:layout_width="wrap_content"
             android:layout_height="28dp"
             android:text="@string/widget_bookmark_open_app"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/ufm_on_primary"
             android:textSize="11sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -55,7 +55,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#2A2A4A" />
+        android:background="@color/widget_divider" />
 
     <!-- ── Mock row 1: Downloads ──────────────────────────────────── -->
     <LinearLayout
@@ -79,7 +79,7 @@
             android:layout_weight="1"
             android:layout_marginStart="10dp"
             android:text="@string/widget_preview_mock_1"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp" />
 
         <ImageView
@@ -94,7 +94,7 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="42dp"
-        android:background="#1A1A30" />
+        android:background="@color/widget_divider" />
 
     <!-- ── Mock row 2: Documents ──────────────────────────────────── -->
     <LinearLayout
@@ -118,7 +118,7 @@
             android:layout_weight="1"
             android:layout_marginStart="10dp"
             android:text="@string/widget_preview_mock_2"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp" />
 
         <ImageView
@@ -133,7 +133,7 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="42dp"
-        android:background="#1A1A30" />
+        android:background="@color/widget_divider" />
 
     <!-- ── Mock row 3: DCIM ───────────────────────────────────────── -->
     <LinearLayout
@@ -157,7 +157,7 @@
             android:layout_weight="1"
             android:layout_marginStart="10dp"
             android:text="@string/widget_preview_mock_3"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp" />
 
         <ImageView
@@ -172,7 +172,7 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="42dp"
-        android:background="#1A1A30" />
+        android:background="@color/widget_divider" />
 
     <!-- ── Mock row 4: Network share ──────────────────────────────── -->
     <LinearLayout
@@ -196,7 +196,7 @@
             android:layout_weight="1"
             android:layout_marginStart="10dp"
             android:text="@string/widget_preview_mock_network"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp" />
 
         <ImageView

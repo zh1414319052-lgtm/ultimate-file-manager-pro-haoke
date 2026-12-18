@@ -3,40 +3,49 @@
     <!-- Brand Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="ic_launcher_background">#FF12306C</color>
-    <color name="splash_background">#FF002039</color>
+    <color name="ic_launcher_background">#FF1D4ED8</color>
+    <color name="splash_background">#FFF4F6F9</color>
+    <color name="mobile_bg_gradient_start">#FFEEF2F7</color>
+    <color name="mobile_bg_gradient_end">#FFF6F7FA</color>
 
 
-    <!-- Premium Light Theme Palette -->
-    <color name="ufm_primary">#FF00897B</color>
-    <color name="ufm_primary_dark">#FF00695C</color>
-    <color name="ufm_primary_light">#FF4DB6AC</color>
-    <color name="ufm_accent">#FF1565C0</color>
-    <color name="ufm_accent_light">#FF42A5F5</color>
-    <color name="ufm_accent_dark">#FF0D47A1</color>
-    <!-- Theme Accent Primary Colors (Matches DefaultIconColorManager) -->
-    <color name="theme_primary">#FF1C2B3A</color>
-    <color name="theme_primary_light">#FF1C2B3A</color>
-    <color name="theme_primary_dark">#FF7DAECC</color>
-    <color name="theme_primary_amoled">#FFE8C98A</color>
+    <!-- Glacier Editorial Light Palette (Style A) -->
+    <color name="ufm_primary">#FF1D4ED8</color>
+    <color name="ufm_primary_dark">#FF1E40AF</color>
+    <color name="ufm_primary_light">#FFDBEAFE</color>
+    <color name="ufm_accent">#FF2563EB</color>
+    <color name="ufm_accent_light">#FFDBEAFE</color>
+    <color name="ufm_accent_dark">#FF1E3A8A</color>
+    <!-- Theme Accent Primary Colors -->
+    <color name="theme_primary">#FF1D4ED8</color>
+    <color name="theme_primary_light">#FF1D4ED8</color>
+    <color name="theme_primary_dark">#FF60A5FA</color>
+    <color name="theme_primary_amoled">#FF93C5FD</color>
 
-    <!-- Original brand blue (#0084FF, the list/grid toggle highlight) -->
-    <color name="ufm_primary_blue">#FF0084FF</color>
+    <!-- Primary cobalt blue (list/grid toggle highlight & controls) -->
+    <color name="ufm_primary_blue">#FF1D4ED8</color>
     <color name="ufm_on_primary">#FFFFFFFF</color>
-    <color name="ufm_primary_blue_light">#FFCFE8FF</color>
-    <color name="ufm_primary_blue_dark">#FF0369A1</color>
-    <color name="ufm_active_blue">#FF1565C0</color>
+    <color name="ufm_primary_blue_light">#FFE0EAFF</color>
+    <color name="ufm_primary_blue_dark">#FF1E40AF</color>
+    <color name="ufm_active_blue">#FF1D4ED8</color>
 
-    <!-- Backgrounds (Light) -->
-    <color name="ufm_background">#FFF5F5F5</color>
+    <!-- Backgrounds & Material 3 Surface Containers (Light — zero lavender tint) -->
+    <color name="ufm_background">#FFF4F6F9</color>
     <color name="ufm_surface">#FFFFFFFF</color>
-    <color name="ufm_surface_variant">#FFECEFF1</color>
+    <color name="ufm_surface_variant">#FFEBF0F6</color>
     <color name="ufm_card_background">#FFFFFFFF</color>
+    <color name="ufm_surface_container_lowest">#FFFFFFFF</color>
+    <color name="ufm_surface_container_low">#FFF8FAFC</color>
+    <color name="ufm_surface_container">#FFF1F5F9</color>
+    <color name="ufm_surface_container_high">#FFFFFFFF</color>
+    <color name="ufm_surface_container_highest">#FFE8EEF5</color>
+    <color name="ufm_outline">#FFCBD5E1</color>
+    <color name="ufm_outline_variant">#FFE3E8EF</color>
 
-    <!-- Text (Dark on Light) -->
-    <color name="ufm_text_primary">#FF1B1B1F</color>
-    <color name="ufm_text_secondary">#FF49454F</color>
-    <color name="ufm_text_hint">#FF79747E</color>
+    <!-- Text (Dark slate ink on Light) -->
+    <color name="ufm_text_primary">#FF0F172A</color>
+    <color name="ufm_text_secondary">#FF526071</color>
+    <color name="ufm_text_hint">#FF64748B</color>
 
     <!-- Status Colors -->
     <color name="ufm_granted">#FF2E7D32</color>
@@ -56,15 +65,15 @@
     <color name="ufm_focus_glow">#3300897B</color>
 
     <!-- Progress Bar -->
-    <color name="ufm_progress_bg">#FFE0E0E0</color>
-    <color name="ufm_progress_fill">#FF00897B</color>
-    <color name="ufm_progress_warning">#FFEF6C00</color>
-    <color name="ufm_progress_critical">#FFC62828</color>
+    <color name="ufm_progress_bg">#FFE6EBF2</color>
+    <color name="ufm_progress_fill">#FF1D4ED8</color>
+    <color name="ufm_progress_warning">#FFD97706</color>
+    <color name="ufm_progress_critical">#FFDC2626</color>
 
     <!-- Selection -->
-    <color name="ufm_selection_highlight">#4800897B</color>
-    <color name="text_selection_highlight">#4033B5E5</color>
-    <color name="ufm_delete_tint">#1AC62828</color>
+    <color name="ufm_selection_highlight">#241D4ED8</color>
+    <color name="text_selection_highlight">#332563EB</color>
+    <color name="ufm_delete_tint">#1ADC2626</color>
 
     <!-- Analyzer Category Colors -->
     <color name="ufm_analyzer_images">#FF42A5F5</color>
@@ -132,51 +141,38 @@
     <color name="tv_button_focused_blue">#FF3B82F6</color>
     <color name="tv_button_focused_blue_glow">#993B82F6</color>
 
-    <!-- Mobile Glass UI — Light Theme (deep gradient bg, white glass cards) -->
-    <!-- Header bar: semi-transparent light gray on light gradient -->
-    <color name="mobile_glass_header">#1A000000</color>
-    <!-- Solid opaque toolbar for screens where content scrolls underneath -->
-    <color name="mobile_toolbar_solid">#FFF0F4FF</color>
-    <!-- Card background: crisp white frosted surface -->
-    <color name="mobile_glass_card">#DDFFFFFF</color>
-    <color name="bg_glass_card">#DDFFFFFF</color>
+    <!-- Mobile Glacier Editorial UI — Light Theme (mineral off-white canvas, crisp white cards) -->
+    <color name="mobile_glass_header">#F5EEF2F7</color>
+    <color name="mobile_toolbar_solid">#FFF1F4F8</color>
+    <color name="mobile_glass_card">#FFFFFFFF</color>
+    <color name="bg_glass_card">#FFFFFFFF</color>
     <color name="tv_bg_card_dark">#1A000000</color>
-    <!-- Thicker glass overlay (selection bar, modals) -->
-    <color name="mobile_glass_card_thick">#EEFFFFFF</color>
-    <!-- Card stroke / border: subtle gray edge -->
-    <color name="mobile_glass_stroke">#26000000</color>
-    <!-- Floating Quick Action Bar — Solid light grey pill background -->
-    <color name="quick_bar_bg">#FFE5E7EB</color>
-    <color name="quick_bar_stroke">#26000000</color>
-    <color name="quick_bar_icon_tint">#FF1F2937</color>
+    <color name="mobile_glass_card_thick">#FCFFFFFF</color>
+    <color name="mobile_glass_stroke">#FFE3E8EF</color>
+    <color name="quick_bar_bg">#FFEEF2F7</color>
+    <color name="quick_bar_stroke">#FFE3E8EF</color>
+    <color name="quick_bar_icon_tint">#FF1E293B</color>
     <!-- Mobile File Item & Navigation Styling -->
-    <color name="file_icon_bubble_bg">#FFF0F4F8</color>
-    <color name="file_icon_bubble_stroke">#FFE0E7EE</color>
-    <color name="mobile_file_divider">#14000000</color>
-    <color name="breadcrumb_bar_bg">#FFF0F4F8</color>
-    <color name="storage_badge_bg">#FFE3EEFA</color>
-    <color name="storage_badge_stroke">#FF90CAF9</color>
-    <color name="storage_badge_text">#FF1565C0</color>
-    <!-- Floating Bottom Dock — 100% opaque composite matching mobile tile surface -->
-    <color name="floating_bar_bg">#FFFBFDFE</color>
-    <color name="floating_bar_stroke">#FFE0E0E0</color>
-    <!-- Primary text: slate/ink (toolbar sits on light gradient) -->
-    <color name="mobile_text_primary">#FF1C2B3A</color>
-    <!-- Secondary text: slate (on light background) -->
-    <color name="mobile_text_secondary">#FF546E7A</color>
-    <color name="mobile_text_hint">#FF546E7A</color>
-    <!-- Icons on header: slate -->
-    <color name="mobile_icon_tint">#FF1C2B3A</color>
-    <!-- Card primary text: near-black (on white card surface) -->
-    <color name="mobile_card_text_primary">#FF0D1B2A</color>
-    <!-- Card secondary text: dark grey -->
-    <color name="mobile_card_text_secondary">#99000000</color>
-    <!-- Dimmed empty-state icon tint -->
-    <color name="mobile_empty_icon_tint">#661C2B3A</color>
-    <!-- Ripple on glass cards -->
-    <color name="mobile_glass_ripple">#33000000</color>
-    <color name="mobile_glass_white_10">#1A000000</color>
-    <color name="mobile_glass_white_20">#33000000</color>
+    <color name="file_icon_bubble_bg">#FFF1F5F9</color>
+    <color name="file_icon_bubble_stroke">#FFE2E8F0</color>
+    <color name="mobile_file_divider">#FFE8EDF3</color>
+    <color name="breadcrumb_bar_bg">#FFEEF2F7</color>
+    <color name="storage_badge_bg">#FFE0EAFF</color>
+    <color name="storage_badge_stroke">#FFBFDBFE</color>
+    <color name="storage_badge_text">#FF1D4ED8</color>
+    <!-- Floating Bottom Dock -->
+    <color name="floating_bar_bg">#FAFFFFFF</color>
+    <color name="floating_bar_stroke">#FFE2E8F0</color>
+    <color name="mobile_text_primary">#FF0F172A</color>
+    <color name="mobile_text_secondary">#FF526071</color>
+    <color name="mobile_text_hint">#FF64748B</color>
+    <color name="mobile_icon_tint">#FF1E293B</color>
+    <color name="mobile_card_text_primary">#FF0F172A</color>
+    <color name="mobile_card_text_secondary">#FF526071</color>
+    <color name="mobile_empty_icon_tint">#66526071</color>
+    <color name="mobile_glass_ripple">#1A1D4ED8</color>
+    <color name="mobile_glass_white_10">#FFFFFFFF</color>
+    <color name="mobile_glass_white_20">#FFE8EEF5</color>
     <!-- Stop/danger button: dark red in light theme -->
     <color name="mobile_stop_btn">#FFB71C1C</color>
 
@@ -225,8 +221,9 @@
     <color name="checksum_btn_light_green">#4CAF50</color>
     <color name="checksum_btn_light_green_text">#FFFFFF</color>
 
-    <!-- Dialog / Premium Gloss Surface (95% opaque white) -->
-    <color name="dialog_glass_bg">#F2FFFFFF</color>
+    <!-- Dialog / Popup Surface (99% opaque crisp white — zero bleed-through) -->
+    <color name="dialog_glass_bg">#FCFFFFFF</color>
+    <color name="popup_menu_bg">#FCFFFFFF</color>
 
     <!-- Online Storages Tile Reactive Theme Colors -->
     <color name="tile_online_storages_accent">#0078D4</color>
@@ -243,19 +240,13 @@
 
     <color name="ufm_success">#4CAF50</color>
 
-    <!-- Date Group Header Banner — Light Theme -->
-    <!-- Solid background: teal-tinted frosted surface -->
-    <color name="date_group_header_bg">#FFEAF6F4</color>
-    <!-- Left accent stripe -->
-    <color name="date_group_header_stripe">#FF00897B</color>
-    <!-- Year text: bold near-black -->
-    <color name="date_group_header_year_text">#FF1B1B1F</color>
-    <!-- Month text: teal primary -->
-    <color name="date_group_header_month_text">#FF00695C</color>
-    <!-- Count badge text: secondary slate -->
-    <color name="date_group_header_count_text">#FF49454F</color>
-    <!-- Card stroke -->
-    <color name="date_group_header_stroke">#2600897B</color>
+    <!-- Date Group Header Banner — Glacier Light Theme -->
+    <color name="date_group_header_bg">#FFEEF3FB</color>
+    <color name="date_group_header_stripe">#FF1D4ED8</color>
+    <color name="date_group_header_year_text">#FF0F172A</color>
+    <color name="date_group_header_month_text">#FF1E40AF</color>
+    <color name="date_group_header_count_text">#FF526071</color>
+    <color name="date_group_header_stroke">#FFD6E2F5</color>
 
     <!-- ════════════════════════════════════════════════════════════════
          Syntax Highlighting Colors (Light Theme)
@@ -289,5 +280,31 @@
     <!-- Viewer Transfer Action Buttons -->
     <color name="viewer_btn_move_light_red">#EF5350</color>
     <color name="viewer_btn_copy_green">#4CAF50</color>
+
+    <!-- Style A: Glacier Editorial Light Home & Widget Tokens -->
+    <color name="ufm_indexed_bg">#FFDCFCE7</color>
+    <color name="ufm_indexed_text">#FF15803D</color>
+    <color name="glacier_seg_1">#FF4F74E0</color>
+    <color name="glacier_seg_2">#FF5AA9E6</color>
+    <color name="glacier_seg_3">#FF49B5A8</color>
+    <color name="glacier_seg_4">#FFF0B44C</color>
+    <color name="glacier_cat_img_bg">#FFE0EAFF</color>
+    <color name="glacier_cat_img_fg">#FF2563EB</color>
+    <color name="glacier_cat_vid_bg">#FFFDE2E4</color>
+    <color name="glacier_cat_vid_fg">#FFDC2626</color>
+    <color name="glacier_cat_aud_bg">#FFFEF3C7</color>
+    <color name="glacier_cat_aud_fg">#FFD97706</color>
+    <color name="glacier_cat_doc_bg">#FFD9F3F0</color>
+    <color name="glacier_cat_doc_fg">#FF0D9488</color>
+    <color name="glacier_cat_arc_bg">#FFEDE9FE</color>
+    <color name="glacier_cat_arc_fg">#FF7C3AED</color>
+    <color name="glacier_cat_apk_bg">#FFDCFCE7</color>
+    <color name="glacier_cat_apk_fg">#FF16A34A</color>
+    <color name="widget_card_bg">#FAFFFFFF</color>
+    <color name="widget_card_stroke">#FFE3E8EF</color>
+    <color name="widget_header_start">#FFF4F6F9</color>
+    <color name="widget_header_end">#FFEEF2F7</color>
+    <color name="widget_header_text">#FF0F172A</color>
+    <color name="widget_divider">#FFE3E8EF</color>
 
 </resources>

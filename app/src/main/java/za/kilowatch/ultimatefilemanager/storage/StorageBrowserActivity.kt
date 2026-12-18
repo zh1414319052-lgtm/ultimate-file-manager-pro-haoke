@@ -1371,6 +1371,12 @@ class StorageBrowserActivity : AppCompatActivity() {
             setContentView(R.layout.activity_storage_browser_tv)
         } else {
             setContentView(R.layout.activity_storage_browser)
+            val isLight = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) !=
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+            androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).apply {
+                isAppearanceLightStatusBars = isLight
+                isAppearanceLightNavigationBars = isLight
+            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -1447,6 +1453,9 @@ class StorageBrowserActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
+        if (!isTv && BuildConfig.IS_FOSS) {
+            za.kilowatch.ultimatefilemanager.updates.HaokeUpdateController.onForegroundHomePaused()
+        }
         captureCurrentScrollAndFocus()
     }
 
@@ -1628,11 +1637,10 @@ class StorageBrowserActivity : AppCompatActivity() {
             CrashReportDialogHelper.maybeShowCrashReportDialog(this, lifecycleScope)
         }
 
-        // Check for FOSS updates on app launch / re-open (at most once per activity session).
-        // Non-FOSS builds use a no-op stub, so no guard is needed.
-        if (!hasCheckedFossUpdateThisSession) {
-            hasCheckedFossUpdateThisSession = true
-            za.kilowatch.ultimatefilemanager.update.FossUpdateManager.checkOnAppOpen(this)
+        // Haoke signed client-update quiet foreground check (replaces upstream auto-check on
+        // FOSS builds so incompatible upstream signatures are never offered for in-place upgrade).
+        if (BuildConfig.IS_FOSS && !isTv && !isAnyPickerActive && !isSearchFolderPicker) {
+            za.kilowatch.ultimatefilemanager.updates.HaokeUpdateController.onForegroundHomeResumed(this)
         }
     }
 
@@ -2033,10 +2041,20 @@ class StorageBrowserActivity : AppCompatActivity() {
         btnToggleGrid = findViewById(R.id.btnToggleGrid)
         btnToggleList = findViewById(R.id.btnToggleList)
 
+        val showGlacierHub = !isTv && !isAnyPickerMode && !isSearchFolderPicker && !isEditMode
         HomeQuickHubHelper.bind(
             activity = this,
             container = findViewById(R.id.layoutHomeQuickHub),
-            visible = !isTv && !isAnyPickerMode && !isSearchFolderPicker && !isEditMode
+            visible = showGlacierHub,
+            onSearchClick = { startActivity(Intent(this, SearchActivity::class.java)) },
+            onInternalClick = { openPrimaryInternalFromHero() }
+        )
+        HomeQuickHubHelper.bindFeaturedSection(
+            activity = this,
+            container = findViewById(R.id.layoutGlacierFeatured),
+            visible = showGlacierHub,
+            onTileIdClick = { tileId -> openTileById(tileId) },
+            onAddTileClick = { showAddOptionsDialog() }
         )
 
         btnToggleGrid?.setOnClickListener {
@@ -2214,18 +2232,24 @@ class StorageBrowserActivity : AppCompatActivity() {
                 setOnClickListener { showAddOptionsDialog() }
             }
             btnSettingsGear = ImageView(this).apply {
-                setImageResource(R.drawable.ic_gear)
-                contentDescription = getString(R.string.settings)
+                setImageResource(R.drawable.ic_settings)
+                contentDescription = getString(R.string.home_settings_cd)
                 val gearPad = (8 * density).toInt()
+                val gearSize = (40 * density).toInt()
                 setPadding(gearPad, gearPad, gearPad, gearPad)
-                setBackgroundResource(R.drawable.bg_btn_icon_frosted)
+                val outVal = android.util.TypedValue()
+                if (theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, outVal, true)) {
+                    setBackgroundResource(outVal.resourceId)
+                } else {
+                    setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                }
                 setColorFilter(iconTint)
                 visibility = View.GONE
                 layoutParams = androidx.appcompat.widget.Toolbar.LayoutParams(
-                    androidx.appcompat.widget.Toolbar.LayoutParams.WRAP_CONTENT,
-                    androidx.appcompat.widget.Toolbar.LayoutParams.WRAP_CONTENT,
+                    gearSize,
+                    gearSize,
                     android.view.Gravity.END
-                ).apply { this.marginEnd = margin }
+                ).apply { this.marginEnd = (4 * density).toInt() }
                 setOnClickListener {
                     startActivity(
                         Intent(
@@ -2235,7 +2259,8 @@ class StorageBrowserActivity : AppCompatActivity() {
                     )
                 }
             }
-            toolbar?.addView(btnSettingsGear)
+            btnAddCustomTile?.visibility = View.GONE
+            toolbar?.addView(btnSettingsGear, 0)
             toolbar?.addView(btnAddCustomTile)
 
             imgToolbarLogo = findViewById(R.id.imgToolbarLogo)
@@ -2279,6 +2304,8 @@ class StorageBrowserActivity : AppCompatActivity() {
         btnManageTiles.setOnClickListener {
             if (isEditMode) {
                 exitEditMode()
+            } else if (!isTv && TileOrderManager.loadHidden(this).isEmpty()) {
+                enterEditMode()
             } else {
                 showManageHiddenTilesSheet()
             }
@@ -2721,7 +2748,7 @@ class StorageBrowserActivity : AppCompatActivity() {
         } else {
             btnAddCustomTile?.imageTintList = android.content.res.ColorStateList.valueOf(iconTint)
         }
-        btnSettingsGear?.imageTintList = android.content.res.ColorStateList.valueOf(iconTint)
+        btnSettingsGear?.imageTintList = android.content.res.ColorStateList.valueOf(if (isTv) iconTint else getColor(R.color.mobile_icon_tint))
         btnEdgeMenuLeft?.imageTintList = android.content.res.ColorStateList.valueOf(if (isTv) iconTint else getColor(R.color.mobile_icon_tint))
         btnEdgeMenuRight?.imageTintList = android.content.res.ColorStateList.valueOf(if (isTv) iconTint else getColor(R.color.mobile_icon_tint))
         if (!isTv) {
@@ -4272,7 +4299,7 @@ class StorageBrowserActivity : AppCompatActivity() {
             btnEdgeMenuRight?.visibility = View.GONE
             imgToolbarLogo?.visibility = View.GONE
         } else {
-            btnAddCustomTile?.visibility = View.VISIBLE
+            btnAddCustomTile?.visibility = View.GONE
             val isEdgeMenu = QuickAccessManager.getMode(this) == QuickAccessManager.MODE_EDGE_MENU
             if (isEdgeMenu) {
                 val isLeft = QuickAccessManager.getEdgePosition(this) == QuickAccessManager.EDGE_LEFT
@@ -4328,9 +4355,14 @@ class StorageBrowserActivity : AppCompatActivity() {
                 val isEdgeMenu = za.kilowatch.ultimatefilemanager.storage.QuickAccessManager.getMode(this) ==
                         za.kilowatch.ultimatefilemanager.storage.QuickAccessManager.MODE_EDGE_MENU
                 btnManageTiles.setImageResource(R.drawable.ic_tune)
-                btnManageTiles.visibility = if (!isEdgeMenu && hiddenCount > 0) View.VISIBLE else View.GONE
+                btnManageTiles.visibility = if (!isEdgeMenu && !isAnyPickerMode && !isSearchFolderPicker) View.VISIBLE else View.GONE
                 btnManageTiles.clearColorFilter()
-                btnManageTiles.setBackgroundResource(R.drawable.bg_btn_icon_frosted)
+                val outVal = android.util.TypedValue()
+                if (theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, outVal, true)) {
+                    btnManageTiles.setBackgroundResource(outVal.resourceId)
+                } else {
+                    btnManageTiles.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                }
                 // Hide color button in normal mode
                 btnColorTile?.visibility = View.GONE
                 btnImportColorCode?.visibility = View.GONE
@@ -4356,6 +4388,7 @@ class StorageBrowserActivity : AppCompatActivity() {
         isEditMode = true
         storageAdapter.isEditMode = true
         findViewById<View?>(R.id.layoutHomeQuickHub)?.visibility = View.GONE
+        findViewById<View?>(R.id.layoutGlacierFeatured)?.visibility = View.GONE
         updateHiddenBadge()
         
         if (isTv) {
@@ -4394,6 +4427,7 @@ class StorageBrowserActivity : AppCompatActivity() {
         storageAdapter.isEditMode = false
         if (!isTv && !isAnyPickerMode && !isSearchFolderPicker) {
             findViewById<View?>(R.id.layoutHomeQuickHub)?.visibility = View.VISIBLE
+            findViewById<View?>(R.id.layoutGlacierFeatured)?.visibility = View.VISIBLE
         }
         updateHiddenBadge()
         if (::recyclerStorage.isInitialized) {
@@ -4430,6 +4464,47 @@ class StorageBrowserActivity : AppCompatActivity() {
      * This is a lightweight snapshot â€” no storage I/O, just the current adapter list
      * combined with hidden tiles reconstructed from saved IDs.
      */
+    private var cachedHeroBreakdown: HomeQuickHubHelper.StorageBreakdown? = null
+    private var heroBreakdownLoadedThisSession: Boolean = false
+
+    private fun openPrimaryInternalFromHero(item: StorageItem? = null) {
+        val target = item ?: lastFullTileList.firstOrNull {
+            !it.isRemovable && it.isActualStorage && !it.isOnlineStorage &&
+                it.networkShare == null && !it.isSafCustomLocation && !it.isDocumentProviderTile
+        }
+        if (target != null) {
+            onStorageTileClicked(target)
+        } else {
+            val root = runCatching { android.os.Environment.getExternalStorageDirectory()?.absolutePath }
+                .getOrNull()?.takeIf { it.isNotBlank() } ?: "/storage/emulated/0"
+            startActivity(Intent(this, FileBrowserActivity::class.java).apply {
+                putExtra(FileBrowserActivity.EXTRA_MOUNT_PATH, root)
+                putExtra(FileBrowserActivity.EXTRA_STORAGE_LABEL, getString(R.string.internal_storage))
+            })
+        }
+    }
+
+    private fun openTileById(tileId: String) {
+        val match = lastFullTileList.firstOrNull { it.id == tileId }
+        if (match != null) {
+            onStorageTileClicked(match)
+            return
+        }
+        val synthetic = when (tileId) {
+            "twin_window_tile" -> StorageItem(id = tileId, label = getString(R.string.twin_window_title), iconRes = R.drawable.ic_twin_window, totalBytes = 0, usedBytes = 0, mountPath = "", isTwinWindowTile = true)
+            "recent_files_tile" -> StorageItem(id = tileId, label = getString(R.string.recent_files_title), iconRes = R.drawable.ic_history, totalBytes = 0, usedBytes = 0, mountPath = "", isRecentFilesTile = true)
+            "analyzer_tile" -> StorageItem(id = tileId, label = getString(R.string.analyzer_title), iconRes = R.drawable.ic_analyzer, totalBytes = 0, usedBytes = 0, mountPath = "", isAnalyzerTile = true)
+            "apps_tile" -> StorageItem(id = tileId, label = getString(R.string.perm_query_apps_title), iconRes = R.drawable.ic_apps, totalBytes = 0, usedBytes = 0, mountPath = "", isAppsTile = true)
+            "recycle_bin_tile" -> StorageItem(id = tileId, label = getString(R.string.recycle_bin_title), iconRes = R.drawable.ic_delete, totalBytes = 0, usedBytes = 0, mountPath = "", isRecycleBinTile = true)
+            "vault_tile" -> StorageItem(id = tileId, label = getString(R.string.vault_title), iconRes = R.drawable.ic_lock, totalBytes = 0, usedBytes = 0, mountPath = "", isVaultTile = true)
+            "network_tile" -> StorageItem(id = tileId, label = getString(R.string.network_tile_title), iconRes = R.drawable.ic_network, totalBytes = 0, usedBytes = 0, mountPath = "", isNetworkTile = true)
+            "online_storages_tile" -> StorageItem(id = tileId, label = getString(R.string.online_storages_title), iconRes = R.drawable.ic_cloud, totalBytes = 0, usedBytes = 0, mountPath = "", isOnlineStoragesTile = true)
+            "file_server_tile" -> StorageItem(id = tileId, label = getString(R.string.file_server_title), iconRes = R.drawable.ic_file_server, totalBytes = 0, usedBytes = 0, mountPath = "", isFileServerTile = true)
+            else -> null
+        }
+        if (synthetic != null) onStorageTileClicked(synthetic)
+    }
+
     private fun buildAllTilesForSheet(): List<StorageItem> {
         return lastFullTileList
     }
@@ -6240,6 +6315,45 @@ class StorageBrowserActivity : AppCompatActivity() {
                 }
 
                 storageAdapter.submitList(displayItems, this@StorageBrowserActivity)
+                if (!capturedIsTv && !isAnyPickerMode && !isSearchFolderPicker) {
+                    val hubContainer = findViewById<android.widget.LinearLayout?>(R.id.layoutHomeQuickHub)
+                    HomeQuickHubHelper.updateStorageHero(
+                        activity = this@StorageBrowserActivity,
+                        container = hubContainer,
+                        volumes = fullList,
+                        breakdown = cachedHeroBreakdown,
+                        onInternalClick = { internal -> openPrimaryInternalFromHero(internal) },
+                        onRemovableClick = { rem -> onStorageTileClicked(rem) }
+                    )
+                    if (!heroBreakdownLoadedThisSession) {
+                        val internalUsed = fullList.firstOrNull {
+                            !it.isRemovable && it.isActualStorage && !it.isOnlineStorage &&
+                                it.networkShare == null && it.totalBytes > 0L
+                        }?.usedBytes ?: 0L
+                        if (internalUsed > 0L) {
+                            heroBreakdownLoadedThisSession = true
+                            val snapshot = fullList.toList()
+                            lifecycleScope.launch(Dispatchers.IO) {
+                                val bd = HomeQuickHubHelper.queryMediaBreakdown(applicationContext, internalUsed)
+                                if (bd != null && !isFinishing && !isDestroyed) {
+                                    cachedHeroBreakdown = bd
+                                    withContext(Dispatchers.Main) {
+                                        if (!isFinishing && !isDestroyed) {
+                                            HomeQuickHubHelper.updateStorageHero(
+                                                activity = this@StorageBrowserActivity,
+                                                container = findViewById(R.id.layoutHomeQuickHub),
+                                                volumes = snapshot,
+                                                breakdown = bd,
+                                                onInternalClick = { internal -> openPrimaryInternalFromHero(internal) },
+                                                onRemovableClick = { rem -> onStorageTileClicked(rem) }
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 updateEmptyState(storageItems.isEmpty())
                 restoreSelectionAndScroll()
                 if (!capturedIsTv) {
@@ -6850,15 +6964,15 @@ class StorageBrowserActivity : AppCompatActivity() {
     private fun updateToggleVisuals() {
         val currentMode = MainMenuViewModeManager.loadViewMode(this)
         val isGrid = currentMode == MainMenuViewModeManager.ViewMode.GRID
-        val activeColor = if (isTv) getColor(R.color.tv_accent) else DefaultIconColorManager.getMobileIconTint(this)
-        val activeIconTint = if (isTv) getColor(R.color.white) else getColor(R.color.ufm_on_primary)
+        val activeColor = if (isTv) getColor(R.color.tv_accent) else getColor(R.color.ufm_primary_blue_light)
+        val activeIconTint = if (isTv) getColor(R.color.white) else getColor(R.color.ufm_primary)
         val inactiveTint = if (isTv) getColor(R.color.tv_text_secondary) else getColor(R.color.mobile_text_secondary)
 
         fun createActiveDrawable(): android.graphics.drawable.Drawable {
             val density = resources.displayMetrics.density
             return android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-                cornerRadius = 9 * density
+                cornerRadius = (if (isTv) 9 else 7) * density
                 setColor(activeColor)
             }
         }

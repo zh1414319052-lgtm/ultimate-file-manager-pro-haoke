@@ -39,7 +39,7 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:text="@string/widget_bookmark_title"
-            android:textColor="#E2E8F0"
+            android:textColor="@color/widget_header_text"
             android:textSize="13sp"
             android:textStyle="bold"
             android:maxLines="1"
@@ -51,7 +51,7 @@
             android:layout_width="wrap_content"
             android:layout_height="28dp"
             android:text="@string/widget_bookmark_open_app"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/ufm_on_primary"
             android:textSize="11sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -65,7 +65,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#2A2A4A" />
+        android:background="@color/widget_divider" />
 
     <!-- ── Bookmark list ────────────────────────────────────────── -->
     <ListView
@@ -99,7 +99,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/widget_bookmark_empty"
-            android:textColor="#6B6B8E"
+            android:textColor="@color/mobile_text_secondary"
             android:textSize="11sp"
             android:gravity="center" />
 

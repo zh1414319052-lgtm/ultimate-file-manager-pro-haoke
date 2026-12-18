@@ -38,8 +38,9 @@ import za.kilowatch.ultimatefilemanager.settings.ColorblindPalette
 class AboutActivity : AppCompatActivity() {
 
     companion object {
-        const val GITHUB_REPO_URL   = "https://github.com/Kilowatch/ultimate-file-manager-pro"
-        const val GITHUB_ISSUES_URL = "https://github.com/Kilowatch/ultimate-file-manager-pro/issues"
+        const val HAOKE_GITHUB_REPO_URL = "https://github.com/zh1414319052-lgtm/ultimate-file-manager-pro-haoke"
+        const val GITHUB_REPO_URL       = "https://github.com/Kilowatch/ultimate-file-manager-pro"
+        const val GITHUB_ISSUES_URL     = "https://github.com/Kilowatch/ultimate-file-manager-pro/issues"
     }
 
     private var isTv = false
@@ -58,6 +59,12 @@ class AboutActivity : AppCompatActivity() {
             setContentView(R.layout.activity_about_tv)
         } else {
             setContentView(R.layout.activity_about)
+            val isLight = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) !=
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+            androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).apply {
+                isAppearanceLightStatusBars = isLight
+                isAppearanceLightNavigationBars = isLight
+            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -82,12 +89,12 @@ class AboutActivity : AppCompatActivity() {
         val txtVersion  = findViewById<TextView>(R.id.txtVersion)
         txtVersion.text = versionStr + fossBadge
         txtVersion.setOnClickListener {
-            za.kilowatch.ultimatefilemanager.update.FossUpdateManager.checkManually(this)
+            za.kilowatch.ultimatefilemanager.updates.HaokeUpdateController.checkManually(this)
         }
 
         // GPL-3.0 notice — satisfies GPL-3.0 §4 user notification requirement
         val txtLicense = findViewById<TextView?>(R.id.txtFossLicense)
-        txtLicense?.text = getString(R.string.about_foss_gpl_notice, GITHUB_REPO_URL)
+        txtLicense?.text = getString(R.string.about_foss_gpl_notice, HAOKE_GITHUB_REPO_URL)
 
         // Back button
         val btnBack = findViewById<ImageView?>(R.id.btnBack)
@@ -119,9 +126,14 @@ class AboutActivity : AppCompatActivity() {
             }
         }
 
-        // Check for Updates row
+        // Check for Haoke Updates row (signed Android v1)
         findViewById<View?>(R.id.cardCheckUpdates)?.setOnClickListener {
-            za.kilowatch.ultimatefilemanager.update.FossUpdateManager.checkManually(this)
+            za.kilowatch.ultimatefilemanager.updates.HaokeUpdateController.checkManually(this)
+        }
+
+        // Haoke Tools website row
+        findViewById<View?>(R.id.btnHaokeSite)?.setOnClickListener {
+            openUrl(za.kilowatch.ultimatefilemanager.updates.HaokeUpdateController.HAOKE_TOOLS_URL)
         }
 
         // Help & Support row
@@ -139,9 +151,12 @@ class AboutActivity : AppCompatActivity() {
             startActivity(Intent(this, PolicySelectionActivity::class.java))
         }
 
-        // Source Code button — links to GitHub repository
+        // Source Code button — links to this modified Haoke edition's GitHub repository
         val btnSourceCode = findViewById<View?>(R.id.btnSourceCode)
-        btnSourceCode?.setOnClickListener { openUrl(GITHUB_REPO_URL) }
+        btnSourceCode?.setOnClickListener { openUrl(HAOKE_GITHUB_REPO_URL) }
+
+        // Upstream Source button — preserves original author attribution
+        findViewById<View?>(R.id.btnUpstreamSource)?.setOnClickListener { openUrl(GITHUB_REPO_URL) }
 
         // Report a Bug button — links to GitHub Issues
         val btnReportBug = findViewById<View?>(R.id.btnReportBug)

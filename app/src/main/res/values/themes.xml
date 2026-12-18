@@ -20,14 +20,29 @@
         <item name="colorSecondaryContainer">@color/ufm_accent_light</item>
         <item name="colorOnSecondaryContainer">@color/ufm_accent_dark</item>
 
-        <!-- Surfaces -->
+        <!-- Surfaces & Material 3 Surface Containers (zero default lavender tint) -->
         <item name="colorSurface">@color/ufm_surface</item>
         <item name="colorOnSurface">@color/ufm_text_primary</item>
         <item name="colorSurfaceVariant">@color/ufm_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/ufm_text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/ufm_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/ufm_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/ufm_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/ufm_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ufm_surface_container_highest</item>
+        <item name="colorOutline">@color/ufm_outline</item>
+        <item name="colorOutlineVariant">@color/ufm_outline_variant</item>
         <item name="android:colorBackground">@color/ufm_background</item>
         <item name="android:windowBackground">@color/ufm_background</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/splash_background</item>
+
+        <!-- Unified Popup Menus & Dialogs (Glacier Style A, no nested android:background) -->
+        <item name="actionBarPopupTheme">@style/UFM.PopupOverlay</item>
+        <item name="popupMenuStyle">@style/UFM.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/UFM.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/UFM.OverflowMenu</item>
+        <item name="materialAlertDialogTheme">@style/UFM.Dialog</item>
+        <item name="alertDialogTheme">@style/UFM.Dialog</item>
 
         <!-- Text -->
         <item name="android:textColorPrimary">@color/ufm_text_primary</item>
@@ -376,7 +391,37 @@
          OFF (teal -> theme_primary), and that is intended. It is the one place
          this feature alters the mode-off appearance, and it is recorded as such
          rather than folded silently into the colour conversions. -->
-    <style name="UFM.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog" />
+    <style name="UFM.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/ufm_surface_container_high</item>
+        <item name="colorSurfaceContainerHigh">@color/ufm_surface_container_high</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="alertDialogStyle">@style/UFM.Dialog.Style</item>
+    </style>
+
+    <style name="UFM.Dialog.Style" parent="MaterialAlertDialog.Material3">
+        <item name="shapeAppearance">@style/UFM.Dialog.Shape</item>
+    </style>
+
+    <style name="UFM.Dialog.Shape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="UFM.PopupOverlay" parent="ThemeOverlay.Material3.Light">
+        <item name="colorSurface">@color/popup_menu_bg</item>
+        <item name="colorSurfaceContainer">@color/popup_menu_bg</item>
+        <item name="colorOnSurface">@color/ufm_text_primary</item>
+    </style>
+
+    <style name="UFM.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu_glacier</item>
+        <item name="android:popupElevation">6dp</item>
+    </style>
+
+    <style name="UFM.OverflowMenu" parent="Widget.Material3.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/bg_popup_menu_glacier</item>
+        <item name="android:popupElevation">6dp</item>
+    </style>
 
     <!-- Premium Transparent Bottom Sheet -->
     <style name="TransparentBottomSheetDialog" parent="Theme.Material3.DayNight.BottomSheetDialog">

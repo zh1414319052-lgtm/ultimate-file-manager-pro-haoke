@@ -7525,6 +7525,47 @@
     <string name="settings_list_meta_none">Name only</string>
     <string name="folder_item_count">%1$d items</string>
     <string name="folder_item_count_one">1 item</string>
+
+    <!-- Haoke Style A UI & Signed Client Updates -->
+    <string name="home_search_hint">Search files, folders, or apps…</string>
+    <string name="home_storage_indexed">Indexed</string>
+    <string name="home_storage_used_of">Used %1$s / %2$s</string>
+    <string name="home_storage_free">%1$s free</string>
+    <string name="home_storage_removable_summary">%1$s / %2$s · %3$s free</string>
+    <string name="home_section_common_tools">Common Tools</string>
+    <string name="home_section_network_cloud">Network &amp; Cloud</string>
+    <string name="home_section_all_tiles">All Devices &amp; Tiles</string>
+    <string name="home_sub_twin">Split screen &amp; diff</string>
+    <string name="home_sub_recent">Quick recent access</string>
+    <string name="home_sub_analyzer">Large &amp; duplicate files</string>
+    <string name="home_sub_apps">APKS / XAPK export</string>
+    <string name="home_sub_recycle">Undo restore ready</string>
+    <string name="home_sub_vault">Local privacy protection</string>
+    <string name="home_sub_network">SMB · FTP · SFTP · NFS</string>
+    <string name="home_sub_online">WebDAV · S3 · Rclone</string>
+    <string name="home_sub_server">FTP · SFTP · DLNA</string>
+    <string name="home_settings_cd">Settings</string>
+    <string name="about_section_open_source">Open Source</string>
+    <string name="about_source_code_subtitle">View Haoke edition source on GitHub</string>
+    <string name="about_upstream_source_title">Upstream Repository</string>
+    <string name="about_upstream_source_subtitle">Kilowatch / ultimate-file-manager-pro</string>
+    <string name="about_report_bug_subtitle">Open issues &amp; tracker</string>
+    <string name="haoke_update_check_title">Check for Haoke updates</string>
+    <string name="haoke_update_check_subtitle">Verify signed updates via haoke.org</string>
+    <string name="haoke_update_checking">Checking for updates…</string>
+    <string name="haoke_update_current">You are on the latest version.</string>
+    <string name="haoke_update_unavailable">Unable to check for updates right now.</string>
+    <string name="haoke_update_invalid">Update information failed verification.</string>
+    <string name="haoke_update_incompatible">A newer release exists, but it is not compatible with this device.</string>
+    <string name="haoke_update_unsupported">Update checking is not available for this build.</string>
+    <string name="haoke_update_dialog_title">Update available (%1$s)</string>
+    <string name="haoke_update_dialog_body">Version %1$s is ready.\n\n%2$s</string>
+    <string name="haoke_update_action_view">View update</string>
+    <string name="haoke_update_action_later">Later</string>
+    <string name="haoke_update_action_ignore">Ignore this version</string>
+    <string name="haoke_tools_site_title">Haoke Tools</string>
+    <string name="haoke_tools_site_subtitle">https://www.haoke.org</string>
+    <string name="haoke_tools_link_failed">Unable to open browser link.</string>
 </resources>
 
 

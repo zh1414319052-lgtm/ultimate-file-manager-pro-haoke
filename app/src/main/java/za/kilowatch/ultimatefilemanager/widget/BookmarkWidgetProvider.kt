@@ -82,8 +82,12 @@ class BookmarkWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_header, openAppIntent)
 
             // ── Programmatic tints (android:tint is unsupported in RemoteViews XML) ──
-            // Header star icon → white
-            views.setInt(R.id.widget_header_icon, "setColorFilter", 0xFFFFFFFF.toInt())
+            // Header star icon → theme-aware widget header tint
+            views.setInt(
+                R.id.widget_header_icon,
+                "setColorFilter",
+                androidx.core.content.ContextCompat.getColor(context, R.color.ufm_primary)
+            )
 
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }

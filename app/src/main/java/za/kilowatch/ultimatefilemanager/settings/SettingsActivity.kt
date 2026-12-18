@@ -337,7 +337,7 @@ class SettingsActivity : AppCompatActivity() {
                 if (!FossUpdatePreferenceManager.isAutoCheckEnabled(this)) {
                     toggleFossAutoCheck()
                 } else {
-                    za.kilowatch.ultimatefilemanager.update.FossUpdateManager.checkManually(this)
+                    za.kilowatch.ultimatefilemanager.updates.HaokeUpdateController.checkManually(this)
                 }
             }
 
@@ -1467,7 +1467,7 @@ class SettingsActivity : AppCompatActivity() {
             FossUpdatePreferenceManager.setAutoCheckEnabled(this, true)
             switchFossUpdateCheck?.isChecked = true
             updateFossUpdateSubtitle(true)
-            za.kilowatch.ultimatefilemanager.update.FossUpdateManager.checkManually(this)
+            za.kilowatch.ultimatefilemanager.updates.HaokeUpdateController.checkManually(this)
         }
 
         val btnCancel = dialogView.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnDialogNegative)

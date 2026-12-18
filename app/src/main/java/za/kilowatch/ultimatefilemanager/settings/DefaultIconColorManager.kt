@@ -32,10 +32,10 @@ object DefaultIconColorManager {
 
     // ── Built-in fallback constants ──────────────────────────────────────────
 
-    const val DEFAULT_LIGHT: Int       = 0xFF1C2B3A.toInt()
-    const val DEFAULT_DARK: Int        = 0xFF80D0F5.toInt()
+    const val DEFAULT_LIGHT: Int       = 0xFF1E293B.toInt()
+    const val DEFAULT_DARK: Int        = 0xFF60A5FA.toInt()
     const val DEFAULT_TV_DARK: Int     = 0xFF7DAECC.toInt()
-    const val DEFAULT_AMOLED: Int      = 0xFF80D0F5.toInt()
+    const val DEFAULT_AMOLED: Int      = 0xFF93C5FD.toInt()
     const val DEFAULT_AMOLED_TV: Int   = 0xFFE8C98A.toInt()
 
     // ── Preference keys ─────────────────────────────────────────────────────

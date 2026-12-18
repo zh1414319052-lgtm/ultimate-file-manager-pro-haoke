@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- FOSS 关于页文案 -->
-    <string name="about_foss_gpl_notice">这是 Ultimate File Manager 的自由及开源软件（FOSS）版本。\n\n本软件基于 GNU 通用公共许可证第 3 版（GPL-3.0）发布，你可以在 GitHub 上查看、修改和再分发源代码。\n\n源码地址：%s</string>
+    <string name="about_foss_gpl_notice">这是基于 Kilowatch 开源项目 Ultimate File Manager Pro 制作的浩科优化自由开源（FOSS）版本。\n\n本软件继续基于 GNU 通用公共许可证第 3 版（GPL-3.0）发布，你可以在 GitHub 上查看、修改和再分发本版对应源代码。\n\n本版源码地址：%s</string>
     <string name="about_source_code">源代码</string>
     <string name="about_report_bug">反馈问题</string>
 

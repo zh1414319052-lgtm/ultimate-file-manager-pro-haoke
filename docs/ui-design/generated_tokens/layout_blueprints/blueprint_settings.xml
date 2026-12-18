@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto-generated from .haoke-ui.json board="settings" (360x792 dp) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/board_settings_bg">
+    <View android:id="@+id/settings_st_header" android:layout_width="360dp" android:layout_height="88dp" android:layout_marginStart="0dp" android:layout_marginTop="0dp" android:background="@drawable/bg_settings_st_header" />
+    <TextView android:id="@+id/settings_st_title" android:layout_width="200dp" android:layout_height="24dp" android:layout_marginStart="56dp" android:layout_marginTop="44dp" android:gravity="start|center_vertical" android:text="设置" android:textSize="@dimen/settings_st_title_text_sp" android:textColor="@color/settings_st_title_text_color" android:textStyle="bold" />
+    <View android:id="@+id/settings_st_card_1" android:layout_width="328dp" android:layout_height="120dp" android:layout_marginStart="16dp" android:layout_marginTop="104dp" android:background="@drawable/bg_settings_st_card_1" />
+</FrameLayout>

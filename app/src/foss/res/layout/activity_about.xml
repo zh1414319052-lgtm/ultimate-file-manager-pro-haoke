@@ -306,7 +306,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/settings_foss_update_title"
+                                android:text="@string/haoke_update_check_title"
                                 android:textColor="@color/mobile_card_text_primary"
                                 android:textSize="15sp"
                                 android:fontFamily="sans-serif-bold" />
@@ -314,7 +314,73 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/settings_foss_update_check_now"
+                                android:text="@string/haoke_update_check_subtitle"
+                                android:textColor="@color/mobile_card_text_secondary"
+                                android:textSize="12sp"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_arrow_forward"
+                            app:tint="@color/mobile_card_text_secondary"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mobile_glass_stroke" />
+
+                    <!-- Haoke Tools Website Row -->
+                    <LinearLayout
+                        android:id="@+id/btnHaokeSite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="13dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground">
+
+                        <FrameLayout
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_btn_icon_frosted">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_language"
+                                app:tint="?attr/colorPrimary"
+                                android:contentDescription="@null" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/haoke_tools_site_title"
+                                android:textColor="@color/mobile_card_text_primary"
+                                android:textSize="15sp"
+                                android:fontFamily="sans-serif-bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/haoke_tools_site_subtitle"
                                 android:textColor="@color/mobile_card_text_secondary"
                                 android:textSize="12sp"
                                 android:layout_marginTop="2dp" />
@@ -423,7 +489,7 @@
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_message"
-                                app:tint="#00E676"
+                                app:tint="@color/glacier_cat_apk_fg"
                                 android:contentDescription="@null" />
                         </FrameLayout>
 
@@ -489,7 +555,7 @@
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_star"
-                                app:tint="#FFD700"
+                                app:tint="@color/glacier_cat_aud_fg"
                                 android:contentDescription="@null" />
                         </FrameLayout>
 
@@ -533,7 +599,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Open Source"
+                android:text="@string/about_section_open_source"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="13sp"
                 android:fontFamily="sans-serif-black"
@@ -606,7 +672,73 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="View repository on GitHub"
+                                android:text="@string/about_source_code_subtitle"
+                                android:textColor="@color/mobile_card_text_secondary"
+                                android:textSize="12sp"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_arrow_forward"
+                            app:tint="@color/mobile_card_text_secondary"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mobile_glass_stroke" />
+
+                    <!-- Upstream Source Code Row -->
+                    <LinearLayout
+                        android:id="@+id/btnUpstreamSource"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="13dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground">
+
+                        <FrameLayout
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_btn_icon_frosted">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_file_code"
+                                app:tint="@color/glacier_cat_doc_fg"
+                                android:contentDescription="@null" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/about_upstream_source_title"
+                                android:textColor="@color/mobile_card_text_primary"
+                                android:textSize="15sp"
+                                android:fontFamily="sans-serif-bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/about_upstream_source_subtitle"
                                 android:textColor="@color/mobile_card_text_secondary"
                                 android:textSize="12sp"
                                 android:layout_marginTop="2dp" />
@@ -649,7 +781,7 @@
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_bug_report"
-                                app:tint="#FF5252"
+                                app:tint="@color/glacier_cat_vid_fg"
                                 android:contentDescription="@null" />
                         </FrameLayout>
 
@@ -672,7 +804,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Open issues &amp; tracker"
+                                android:text="@string/about_report_bug_subtitle"
                                 android:textColor="@color/mobile_card_text_secondary"
                                 android:textSize="12sp"
                                 android:layout_marginTop="2dp" />
@@ -754,7 +886,7 @@
                             android:layout_height="22dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_policy"
-                            app:tint="#00B0FF"
+                            app:tint="@color/glacier_cat_img_fg"
                             android:contentDescription="@null" />
                     </FrameLayout>
 

@@ -17,7 +17,7 @@
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="@color/mobile_glass_card"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
     app:strokeWidth="1dp"
     app:strokeColor="@color/mobile_glass_stroke"
@@ -32,19 +32,19 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:padding="@dimen/margin_md">
+            android:padding="14dp">
 
             <!-- Frosted glass icon -->
             <FrameLayout
                 android:id="@+id/iconContainer"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="@drawable/bg_btn_icon_frosted">
 
                 <ImageView
                     android:id="@+id/imgStorageIcon"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/cd_storage_icon"
                     app:tint="@color/mobile_icon_tint"

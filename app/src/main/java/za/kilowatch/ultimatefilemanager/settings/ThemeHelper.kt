@@ -194,8 +194,9 @@ object ThemeHelper {
     }
 
     fun getSavedTheme(context: Context): Int {
+        val defaultTheme = if (DeviceUtils.isTvDevice(context)) THEME_DARK else THEME_LIGHT
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getInt(KEY_THEME, THEME_DARK)
+            .getInt(KEY_THEME, defaultTheme)
     }
 
     fun isAmoled(context: Context): Boolean = getSavedTheme(context) == THEME_AMOLED
